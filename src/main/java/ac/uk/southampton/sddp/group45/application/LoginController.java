@@ -9,8 +9,12 @@ public class LoginController extends Controller {
     @FXML
     private TextField password;
 
+    public LoginController(ViewController viewController) {
+        super(viewController);
+    }
+
     @FXML
     private void login() {
-        System.out.println("Hello");
+        viewController.activateView("home");
     }
 }
