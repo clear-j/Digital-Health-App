@@ -10,7 +10,5 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
 
-    <TextField fx:id="username" promptText="Username"/>
-    <TextField fx:id="password" promptText="Password"/>
     <Button text="Login" onMouseClicked="#login"/>
 </VBox>

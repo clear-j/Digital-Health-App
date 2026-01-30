@@ -1,4 +1,4 @@
 package ac.uk.southampton.sddp.group45.application;
 
-public class Model {
+public interface Model {
 }

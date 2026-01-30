@@ -11,6 +11,7 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         ViewController viewController = new ViewController(stage);
+        UserModel userModel = new UserModel();
 
         FXMLLoader loginLoader = new FXMLLoader(getClass().getResource("login-view.fxml"));
         loginLoader.setControllerFactory(_ -> new LoginController(viewController));
