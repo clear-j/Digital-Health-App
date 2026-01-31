@@ -11,7 +11,7 @@ public class RegisterController extends Controller {
     @FXML
     private TextField password;
 
-    public RegisterController(ViewController viewController) {
-        super(viewController);
+    public RegisterController(ViewController viewController, APIController apiController) {
+        super(viewController, apiController);
     }
 }

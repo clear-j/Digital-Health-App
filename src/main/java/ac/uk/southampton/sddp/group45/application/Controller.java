@@ -4,8 +4,10 @@ import javafx.scene.Scene;
 
 public abstract class Controller {
     protected ViewController viewController;
+    protected APIController apiController;
 
-    public Controller(ViewController viewController) {
+    public Controller(ViewController viewController, APIController apiController) {
         this.viewController = viewController;
+        this.apiController = apiController;
     }
 }

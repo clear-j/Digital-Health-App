@@ -10,6 +10,7 @@ import javafx.stage.Stage;
 import java.net.URI;
 import java.net.URL;
 import java.security.NoSuchAlgorithmException;
+import java.util.concurrent.ExecutionException;
 
 public class LoginController extends Controller {
     @FXML
@@ -17,13 +18,16 @@ public class LoginController extends Controller {
     @FXML
     private TextField password;
 
-    public LoginController(ViewController viewController) {
-        super(viewController);
+    public LoginController(ViewController viewController, APIController apiController) {
+        super(viewController, apiController);
     }
 
     @FXML
-    private void login() throws NoSuchAlgorithmException {
+    private void login() throws NoSuchAlgorithmException, ExecutionException, InterruptedException {
         Authentication auth = new Authentication();
-        auth.oauthLogin();
+        auth.oauthLogin().thenAccept(token -> {
+            apiController.setToken(token);
+            viewController.activateView("home");
+        });
     }
 }

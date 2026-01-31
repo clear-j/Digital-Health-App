@@ -4,14 +4,17 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.util.HashMap;
+import java.util.Objects;
 
 public class ViewController {
     private HashMap<String, Scene> views = new HashMap<>();
     private Stage stage;
+    private APIController apiController;
     private String prevScene;
 
-    public ViewController(Stage stage) {
+    public ViewController(Stage stage, APIController apiController) {
         this.stage = stage;
+        this.apiController = apiController;
     }
 
     public void addView(String name, Scene scene) {
@@ -25,9 +28,15 @@ public class ViewController {
     }
 
     public void activateView(String name) {
-        stage.setScene(views.get(name));
-        stage.show();
+        if (!name.equals("login") && apiController.isAuthenticated()) {
+            stage.setScene(views.get(name));
+            stage.show();
 
-        prevScene = name;
+            prevScene = name;
+        } else {
+            stage.setScene(views.get("login"));
+            stage.show();
+            prevScene = null;
+        }
     }
 }
