@@ -6,10 +6,11 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
 
 public class Main extends Application {
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) throws IOException, NoSuchAlgorithmException {
         APIController apiController = new APIController();
         ViewController viewController = new ViewController(stage, apiController);
         UserModel userModel = new UserModel();

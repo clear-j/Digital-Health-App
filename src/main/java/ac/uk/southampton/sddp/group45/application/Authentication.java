@@ -19,29 +19,24 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Future;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.RunnableFuture;
 
 public class Authentication {
     static final String AB = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private SecureRandom rnd = new SecureRandom();
-    private final String REDIRECT_URL = "https://dev-56m3hydg7j1wyybd.us.auth0.com/mobile";
-    private final String CLIENT_ID = "h5scZirS6shBR9wkygtFXFTiQT5hjIlB";
-    private final String BASE_URL = "https://dev-56m3hydg7j1wyybd.us.auth0.com";
+    private final String REDIRECT_URL = "http://svm00633.ecs.soton.ac.uk/application/o/sddp/redirect";
+    private final String CLIENT_ID = "wY8rLYTYjpkTINL1WdaCLAy6wfdClmcv95M8xtKq";
+    private final String BASE_URL = "http://svm00633.ecs.soton.ac.uk/application/o/authorize";
 
     private String verifier;
     private String challenge;
     private String state;
 
     public Authentication() throws NoSuchAlgorithmException {
-        this.verifier = createCodeVerifier();
-        this.challenge = createCodeChallenge(this.verifier);
-        this.state = randomString(8);
+
     }
 
     private String getURL() throws NoSuchAlgorithmException {
-        return String.format("%s/authorize?response_type=code&client_id=%s&redirect_uri=%s&code_challenge_method=S256&code_challenge=%s&scope=openid profile email&audience=fKTmJQk8jryozSBLIXN77t85ePyIa7&state=%s", BASE_URL, CLIENT_ID, REDIRECT_URL, challenge, state);
+        return String.format("%s/?response_type=code&client_id=%s&redirect_uri=%s&code_challenge_method=S256&code_challenge=%s&scope=openid profile email&state=%s", BASE_URL, CLIENT_ID, REDIRECT_URL, challenge, state);
     }
 
     public String randomString(int len){
@@ -77,7 +72,7 @@ public class Authentication {
                 .add("redirect_uri", REDIRECT_URL)
                 .build();
 
-        Request request = new Request.Builder().post(body).url("https://dev-56m3hydg7j1wyybd.us.auth0.com/oauth/token").build();
+        Request request = new Request.Builder().post(body).url("http://svm00633.ecs.soton.ac.uk/application/o/token/").build();
 
         try (Response response = client.newCall(request).execute()) {
             return response.body().string();
@@ -86,6 +81,9 @@ public class Authentication {
 
     public CompletableFuture<String> oauthLogin() throws NoSuchAlgorithmException {
         final CompletableFuture<String> future = new CompletableFuture<>();
+        verifier = createCodeVerifier();
+        challenge = createCodeChallenge(verifier);
+        state = randomString(8);
 
         Platform.runLater(() -> {
             Stage stage = new Stage();
@@ -98,6 +96,7 @@ public class Authentication {
                     String location = engine.getLocation();
                     if (location.contains("code") && location.startsWith(REDIRECT_URL)) {
                         String accessCode = location.substring(location.indexOf("code=") + 5, location.indexOf("&state="));
+
                         stage.close();
 
                         try {
@@ -106,12 +105,8 @@ public class Authentication {
                             String token = (String) ((JSONObject) JSONValue.parse(tokenJson)).get("access_token");
 
                             future.complete(token);
-                        } catch (URISyntaxException e) {
-                            throw new RuntimeException(e);
-                        } catch (IOException e) {
-                            throw new RuntimeException(e);
-                        } catch (InterruptedException e) {
-                            throw new RuntimeException(e);
+                        } catch (URISyntaxException | InterruptedException | IOException e) {
+                            future.complete("");
                         }
                     }
                 }

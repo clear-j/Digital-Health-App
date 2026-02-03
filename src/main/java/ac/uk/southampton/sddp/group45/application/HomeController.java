@@ -10,6 +10,7 @@ public class HomeController extends Controller {
     @FXML
     private void clearToken() {
         apiController.setToken(null);
+        viewController.activateView("home");
     }
 
     @FXML

@@ -1,4 +1,3 @@
 package ac.uk.southampton.sddp.group45.application;
 
-public class AuthenticationInfo {
-}
+public record UserInfo(String token, String name) {}
