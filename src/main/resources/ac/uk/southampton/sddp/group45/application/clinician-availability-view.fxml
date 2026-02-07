@@ -1,85 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
 
-<VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      spacing="15" 
-      alignment="CENTER"
-      style="-fx-background-color: #f5f5f5;">
-    
-    <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
-    </padding>
-    
-    <!-- Title -->
-    <Label text="Add Availability (Clinician)" style="-fx-text-fill: #2c3e50;">
-        <font>
-            <Font name="System Bold" size="20"/>
-        </font>
-    </Label>
-    
-    <Separator prefWidth="300"/>
-    
-    <!-- Form -->
-    <GridPane hgap="10" vgap="15" alignment="CENTER">
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.ClinicianController" spacing="15" alignment="CENTER" style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+
+    <Label text="Add Availability (Clinician)" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Separator prefWidth="380"/>
+
+    <GridPane hgap="10" vgap="12" alignment="CENTER">
         <columnConstraints>
-            <ColumnConstraints minWidth="120" prefWidth="120"/>
-            <ColumnConstraints minWidth="200" prefWidth="200"/>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints minWidth="220"/>
         </columnConstraints>
-        
-        <!-- Doctor Name -->
-        <Label text="Doctor Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-        <TextField fx:id="doctorNameField" 
-                   promptText="e.g., Dr. Smith"
-                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-        
-        <!-- Date -->
-        <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-        <DatePicker fx:id="datePicker" 
-                    promptText="Select date"
-                    prefWidth="200"
-                    GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-        
-        <!-- Start Time -->
-        <Label text="Start Time:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-        <TextField fx:id="startTimeField" 
-                   promptText="HH:mm (e.g., 14:00)"
-                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-        
-        <!-- End Time -->
-        <Label text="End Time:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-        <TextField fx:id="endTimeField" 
-                   promptText="HH:mm (e.g., 15:00)"
-                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Doctor Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="doctorNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="e.g., Dr. Smith"/>
+
+        <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="datePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="220" promptText="Select date"/>
+
+        <Label text="Start Time:" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <Spinner fx:id="startTimeSpinner" GridPane.columnIndex="1" GridPane.rowIndex="2" editable="true" prefWidth="220"/>
+
+        <Label text="End Time:" GridPane.columnIndex="0" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+        <Spinner fx:id="endTimeSpinner" GridPane.columnIndex="1" GridPane.rowIndex="3" editable="true" prefWidth="220"/>
     </GridPane>
-    
-    <!-- Help Text -->
-    <Label text="Time format: 24-hour (e.g., 14:00 for 2:00 PM)" 
-           style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px; -fx-font-style: italic;"/>
-    
-    <!-- Buttons -->
-    <HBox spacing="15" alignment="CENTER">
-        <padding>
-            <Insets top="10"/>
-        </padding>
-        
-        <Button text="Add Availability" 
-                onAction="#onAddAvailability"
-                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"
-                prefWidth="150"
-                prefHeight="35">
-        </Button>
-        
-        <Button text="Go Back" 
-                onAction="#onGoBack"
-                style="-fx-background-color: #95a5a6; -fx-text-fill: white;"
-                prefWidth="100"
-                prefHeight="35">
-        </Button>
+
+    <Label text="Use arrow buttons or scroll to select time (Working hours: 08:00 - 18:00)" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px; -fx-font-style: italic;"/>
+
+    <HBox spacing="12" alignment="CENTER">
+        <Button text="Add Availability" onAction="#onAddAvailability" prefWidth="150" prefHeight="40" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Go Back" onAction="#onGoBack" prefWidth="100" prefHeight="40" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
     </HBox>
-    
+
 </VBox>
