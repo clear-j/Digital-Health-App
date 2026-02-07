@@ -30,7 +30,7 @@ public class TimeSlot {
         this.type = null;
     }
 
-    // Book this time slot (synchronized for thread safety)
+    // Main booking methods
     public synchronized boolean book(String patientName, String type) {
         if (booked) {
             return false;
@@ -41,19 +41,21 @@ public class TimeSlot {
         return true;
     }
 
-    // Cancel booking
     public synchronized void cancel() {
         this.booked = false;
         this.patientName = null;
         this.type = null;
     }
 
-    // Check if available
+    // Status check methods
     public boolean isAvailable() {
         return !booked;
     }
 
-    // Check if this slot conflicts with another
+    public boolean isBooked() {
+        return booked;
+    }
+
     public boolean conflictsWith(TimeSlot other) {
         return this.startTime.isBefore(other.endTime) &&
                 this.endTime.isAfter(other.startTime);
@@ -76,10 +78,6 @@ public class TimeSlot {
         return doctorName;
     }
 
-    public boolean isBooked() {
-        return booked;
-    }
-
     public String getPatientName() {
         return patientName;
     }
@@ -88,27 +86,33 @@ public class TimeSlot {
         return type;
     }
 
-    // Format time for display (e.g., "2025-02-04 14:00 - 15:00")
+    // Formatting methods
     public String formatTime() {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         return startTime.format(fmt) + " - " + endTime.format(fmt);
     }
 
-    // Format time only (e.g., "14:00 - 15:00")
     public String formatTimeOnly() {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("HH:mm");
         return startTime.format(fmt) + " - " + endTime.format(fmt);
     }
 
-    // Format date only (e.g., "2025-02-04")
     public String formatDate() {
         return startTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
     }
 
-    // Override toString for ListView display in JavaFX
+    public String formatDateShort() {
+        return startTime.format(DateTimeFormatter.ofPattern("MMM dd"));
+    }
+
     @Override
     public String toString() {
         String status = booked ? "[BOOKED]" : "[AVAILABLE]";
-        return formatTimeOnly() + " - Dr. " + doctorName + " " + status;
+        String date = formatDateShort();
+        String time = formatTimeOnly();
+        String doctor = "Dr. " + doctorName;
+
+        // Combine all parts
+        return date + " " + time + " - " + doctor + " " + status;
     }
 }

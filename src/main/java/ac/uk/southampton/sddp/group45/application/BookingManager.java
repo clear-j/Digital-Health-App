@@ -7,7 +7,7 @@ import java.util.List;
 // BookingManager - Singleton pattern to manage all bookings (User Story #1 & #5)
 public class BookingManager {
 
-    // ===== Singleton Pattern =====
+    // Singleton Pattern
     private static BookingManager instance;
 
     // Get the unique instance (thread-safe)
@@ -22,7 +22,7 @@ public class BookingManager {
         return instance;
     }
 
-    // ===== Data Storage =====
+    // Data Storage
     private List<TimeSlot> slots;
 
     // Private constructor - Prevents external instantiation, pre-loads test data
@@ -31,43 +31,60 @@ public class BookingManager {
         loadTestData();
     }
 
-    // Pre-load test data
+    // Pre-load test data for demonstration
     private void loadTestData() {
         LocalDateTime now = LocalDateTime.now();
 
-        // Tomorrow 10:00 AM
+        // Tomorrow 10:00 AM - 11:00 AM
         LocalDateTime slot1 = now.plusDays(1).withHour(10).withMinute(0).withSecond(0);
         slots.add(new TimeSlot(slot1, slot1.plusHours(1), "Dr. Smith"));
 
-        // Tomorrow 2:00 PM
+        // Tomorrow 2:00 PM - 3:00 PM
         LocalDateTime slot2 = now.plusDays(1).withHour(14).withMinute(0).withSecond(0);
         slots.add(new TimeSlot(slot2, slot2.plusHours(1), "Dr. Johnson"));
 
-        // Day after tomorrow 9:00 AM
+        // Day after tomorrow 9:00 AM - 10:00 AM
         LocalDateTime slot3 = now.plusDays(2).withHour(9).withMinute(0).withSecond(0);
         slots.add(new TimeSlot(slot3, slot3.plusHours(1), "Dr. Lee"));
     }
 
     // Clinician adds availability, returns true if successful
     public synchronized boolean addSlot(LocalDateTime start, LocalDateTime end, String doctorName) {
+        // Check for null inputs
         if (start == null || end == null || doctorName == null) {
             return false;
         }
 
-        if (start.isAfter(end) || start.isBefore(LocalDateTime.now())) {
+        // Slot must be at least 1 hour in the future
+        LocalDateTime minimumTime = LocalDateTime.now().plusHours(1);
+        if (start.isBefore(minimumTime)) {
+            return false;
+        }
+
+        // End time must be after start time
+        if (!end.isAfter(start)) {
+            return false;
+        }
+
+        // Check maximum duration (4 hours)
+        long durationHours = java.time.Duration.between(start, end).toHours();
+        if (durationHours > 4) {
             return false;
         }
 
         TimeSlot newSlot = new TimeSlot(start, end, doctorName);
 
-        // Check for conflicts with same clinician
+        // Look for conflicts with existing slots for the same doctor
         for (TimeSlot existing : slots) {
-            if (existing.getDoctorName().equals(doctorName) &&
-                    existing.conflictsWith(newSlot)) {
-                return false;
+            boolean sameDoctor = existing.getDoctorName().equals(doctorName);
+            boolean hasConflict = existing.conflictsWith(newSlot);
+
+            if (sameDoctor && hasConflict) {
+                return false;  // Found a conflict
             }
         }
 
+        // No conflicts found, add the slot
         slots.add(newSlot);
         return true;
     }
@@ -93,7 +110,8 @@ public class BookingManager {
         return result;
     }
 
-    // ===== User Functions (User Story #1) =====
+
+    // User Functions (User Story #1)
 
     // Get all available slots (future, unbooked)
     public synchronized List<TimeSlot> getAvailableSlots() {
@@ -163,7 +181,7 @@ public class BookingManager {
         return bookings;
     }
 
-    // ===== Helper Methods =====
+    // Helper Methods
 
     // Find slot by ID
     private TimeSlot findById(int id) {
