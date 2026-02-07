@@ -1,4 +1,4 @@
-package ac.uk.southampton.sddp.group45.application;
+package ac.uk.southampton.sddp.group45.application.controllers;
 
 import javafx.application.Platform;
 import javafx.beans.value.ObservableValue;
@@ -20,9 +20,9 @@ import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.concurrent.CompletableFuture;
 
-public class Authentication {
+public class AuthenticationController {
     static final String AB = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-    private SecureRandom rnd = new SecureRandom();
+    private final SecureRandom rnd = new SecureRandom();
     private final String REDIRECT_URL = "http://svm00633.ecs.soton.ac.uk/application/o/sddp/redirect";
     private final String CLIENT_ID = "wY8rLYTYjpkTINL1WdaCLAy6wfdClmcv95M8xtKq";
     private final String BASE_URL = "http://svm00633.ecs.soton.ac.uk/application/o/authorize";
@@ -30,10 +30,6 @@ public class Authentication {
     private String verifier;
     private String challenge;
     private String state;
-
-    public Authentication() throws NoSuchAlgorithmException {
-
-    }
 
     private String getURL() throws NoSuchAlgorithmException {
         return String.format("%s/?response_type=code&client_id=%s&redirect_uri=%s&code_challenge_method=S256&code_challenge=%s&scope=openid profile email&state=%s", BASE_URL, CLIENT_ID, REDIRECT_URL, challenge, state);

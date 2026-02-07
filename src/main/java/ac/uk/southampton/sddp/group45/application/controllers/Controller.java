@@ -1,6 +1,4 @@
-package ac.uk.southampton.sddp.group45.application;
-
-import javafx.scene.Scene;
+package ac.uk.southampton.sddp.group45.application.controllers;
 
 public abstract class Controller {
     protected ViewController viewController;
@@ -10,4 +8,6 @@ public abstract class Controller {
         this.viewController = viewController;
         this.apiController = apiController;
     }
+
+    abstract void load();
 }

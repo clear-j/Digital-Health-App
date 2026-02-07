@@ -5,12 +5,13 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.HomeController">
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.HomeController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
 
-    <Button onMouseClicked="#clearToken" text="Clear Token" />
-    <Button onMouseClicked="#goHome" text="Go Home" />
-    <Text text="Hello there" />
+    <Button onMouseClicked="#logout" text="Logout" />
+    <Button onMouseClicked="#getUserInfo" text="Get User Info" />
+    <Text fx:id="name" />
+    <Text fx:id="email" />
 </VBox>

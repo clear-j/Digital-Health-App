@@ -1,35 +1,40 @@
 package ac.uk.southampton.sddp.group45.application;
 
+import ac.uk.southampton.sddp.group45.application.controllers.APIController;
+import ac.uk.southampton.sddp.group45.application.controllers.HomeController;
+import ac.uk.southampton.sddp.group45.application.controllers.LoginController;
+import ac.uk.southampton.sddp.group45.application.controllers.ViewController;
+import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.CookieHandler;
+import java.net.CookieManager;
 import java.security.NoSuchAlgorithmException;
 
 public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException, NoSuchAlgorithmException {
+        CookieManager cookieManager = new CookieManager();
+        CookieHandler.setDefault(cookieManager);
+
         APIController apiController = new APIController();
         ViewController viewController = new ViewController(stage, apiController);
         UserModel userModel = new UserModel();
 
+        // Load FXML views and register them with the ViewController
         FXMLLoader loginLoader = new FXMLLoader(getClass().getResource("login-view.fxml"));
         loginLoader.setControllerFactory(_ -> new LoginController(viewController, apiController));
-        Scene loginScene =  new Scene(loginLoader.load(), 320, 240);
-        viewController.addView("login", loginScene);
-
-        FXMLLoader registerLoader = new FXMLLoader(getClass().getResource("register-view.fxml"));
-        registerLoader.setControllerFactory(_ -> new RegisterController(viewController, apiController));
-        Scene registerScene =  new Scene(registerLoader.load(), 320, 240);
-        viewController.addView("register", registerScene);
+        viewController.addView("login", new SceneControllerPair(new Scene(loginLoader.load(), 500, 400), loginLoader.getController()));
 
         FXMLLoader homeLoader = new FXMLLoader(getClass().getResource("home-view.fxml"));
-        homeLoader.setControllerFactory(_ -> new HomeController(viewController, apiController));
-        Scene homeScene =  new Scene(homeLoader.load(), 320, 240);
-        viewController.addView("home", homeScene);
+        homeLoader.setControllerFactory(_ -> new HomeController(viewController, apiController, userModel));
+        viewController.addView("home", new SceneControllerPair(new Scene(homeLoader.load(), 500, 400), homeLoader.getController()));
 
+        // Send user to login page
         viewController.activateView("login");
     }
 }
