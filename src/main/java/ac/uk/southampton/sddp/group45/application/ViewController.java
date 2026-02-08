@@ -4,7 +4,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.util.HashMap;
-import java.util.Objects;
 
 public class ViewController {
     private HashMap<String, Scene> views = new HashMap<>();
@@ -21,6 +20,7 @@ public class ViewController {
         views.put(name, scene);
     }
 
+
     public void back() {
         if (views.containsKey(prevScene)) {
             stage.setScene(views.get(prevScene));
@@ -28,15 +28,26 @@ public class ViewController {
     }
 
     public void activateView(String name) {
-        if (!name.equals("login") && apiController.isAuthenticated()) {
+        // TEMPORARY: Skip authentication for Sprint 1 frontend testing
+        // TODO: Restore authentication check when backend is ready
+        stage.setScene(views.get(name));
+        stage.show();
+        prevScene = name;
+
+        /* PRODUCTION CODE (restore when backend is ready):
+        if (name.equals("login") || name.equals("register")) {
             stage.setScene(views.get(name));
             stage.show();
-
+            prevScene = name;
+        } else if (apiController.isAuthenticated()) {
+            stage.setScene(views.get(name));
+            stage.show();
             prevScene = name;
         } else {
             stage.setScene(views.get("login"));
             stage.show();
             prevScene = null;
         }
+        */
     }
 }

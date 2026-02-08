@@ -10,8 +10,14 @@ public class LoginController extends Controller {
 
     @FXML
     private void login() throws NoSuchAlgorithmException {
+        // TEMPORARY: Skip backend authentication for Sprint 1 frontend testing
+        // TODO: Restore authentication when backend is ready
+        viewController.activateView("home");
+
+        /* PRODUCTION CODE (restore when backend is ready):
         apiController.authenticate().thenRun(() -> {
             viewController.activateView("home");
         });
+        */
     }
 }
