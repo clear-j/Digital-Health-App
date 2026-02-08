@@ -2,6 +2,7 @@ package ac.uk.southampton.sddp.group45.application;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 // TimeSlot class - Represents a bookable appointment slot (User Story #1 & #5)
 public class TimeSlot {
@@ -102,7 +103,9 @@ public class TimeSlot {
     }
 
     public String formatDateShort() {
-        return startTime.format(DateTimeFormatter.ofPattern("MMM dd"));
+        // Force English locale for consistent date format across all systems
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MMM dd", Locale.ENGLISH);
+        return startTime.format(fmt);
     }
 
     @Override
