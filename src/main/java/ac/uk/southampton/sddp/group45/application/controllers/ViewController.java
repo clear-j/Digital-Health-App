@@ -27,9 +27,9 @@ public class ViewController {
     }
 
     public void activateView(String name) {
-        if (!apiController.isAuthenticated() && !name.equals("login")) {
-            name = "login";
-        }
+        //if (!apiController.isAuthenticated() && !name.equals("login")) {
+        //    name = "login";
+        //}
 
         SceneControllerPair view = views.get(name);
         stage.setScene(view.getScene());
