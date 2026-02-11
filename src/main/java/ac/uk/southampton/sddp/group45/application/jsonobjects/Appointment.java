@@ -1,5 +1,6 @@
 package ac.uk.southampton.sddp.group45.application.jsonobjects;
 
+import java.sql.Date;
 import java.sql.Timestamp;
 
 public class Appointment {

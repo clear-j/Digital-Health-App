@@ -71,8 +71,20 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getAvailableAppointments() throws IOException {
+    public List<Appointment> getAvailableAppointments() {
         try (Response response = makeGetRequest("/availableAppointments")) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<Appointment> getAvailableAppointmentsByDate(Date date) {
+        try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?date=%s", date))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -96,7 +108,7 @@ public class APIController {
     }
 
     public List<Appointment> getAppointmentsByDate(Date date) {
-        try (Response response = makeGetRequest(String.format("/appointments?date=%s", date.toString()))) {
+        try (Response response = makeGetRequest(String.format("/appointmentsByDate?date=%s", date.toString()))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -111,8 +123,6 @@ public class APIController {
         try (Response response = makeGetRequest("/userinfo")) {
             String body = response.body().string();
 
-            System.out.println(body);
-
             return gson.fromJson(body, UserInfo.class);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -120,7 +130,9 @@ public class APIController {
     }
 
     public boolean registerUser(String nhsNumber) {
-        RequestBody body = new FormBody.Builder().add("nhsNumber", nhsNumber).build();
+        RequestBody body = new FormBody.Builder()
+                .add("nhsNumber", nhsNumber)
+                .build();
 
         Response response = makePostRequest("/register", body);
         response.close();

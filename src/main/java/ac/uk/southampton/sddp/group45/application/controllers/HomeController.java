@@ -40,7 +40,7 @@ public class HomeController extends Controller {
 
     @FXML
     private void getUserInfo() throws IOException {
-        System.out.println(apiController.getAppointmentsByDate(new Date(2026, 12, 2)).get(0).getId());
+        System.out.println(apiController.getAvailableAppointmentsByDate(new Date(126, 2, 11)));
     }
 
     @FXML
@@ -51,7 +51,6 @@ public class HomeController extends Controller {
     }
 
     public void load() {
-        System.out.println("Thing");
         userModel.setValues(apiController.getUser(), apiController.getUserInfo());
     }
 }
