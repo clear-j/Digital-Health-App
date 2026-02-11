@@ -14,4 +14,5 @@
     <Button onMouseClicked="#getUserInfo" text="Get User Info" />
     <Text fx:id="name" />
     <Text fx:id="email" />
+    <Text fx:id="nhsNumber" />
 </VBox>
