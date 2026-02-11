@@ -35,7 +35,11 @@ public class Main extends Application {
         homeLoader.setControllerFactory(_ -> new HomeController(viewController, apiController, userModel));
         viewController.addView("home", new SceneControllerPair(new Scene(homeLoader.load(), 500, 400), homeLoader.getController()));
 
+        FXMLLoader calendarLoader = new FXMLLoader(getClass().getResource("calendar-view.fxml"));
+        calendarLoader.setControllerFactory(_ -> new CalendarController(viewController, apiController));
+        viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 400), calendarLoader.getController()));
+
         // Send user to login page
-        viewController.activateView("login");
+        viewController.activateView("calendar");
     }
 }
