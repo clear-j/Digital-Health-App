@@ -1,0 +1,56 @@
+package ac.uk.southampton.sddp.group45.application.jsonobjects;
+
+import java.sql.Date;
+import java.sql.Timestamp;
+
+public class Appointment {
+    private Integer id;
+
+    private String physicianId;
+
+    private String patientId;
+
+    private Timestamp start;
+
+    private Integer duration;
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getPhysicianId() {
+        return physicianId;
+    }
+
+    public void setPhysicianId(String physicianId) {
+        this.physicianId = physicianId;
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public void setPatientId(String patientId) {
+        this.patientId = patientId;
+    }
+
+    public Timestamp getStart() {
+        return start;
+    }
+
+    public void setStart(Timestamp start) {
+        this.start = start;
+    }
+
+    public Integer getDuration() {
+        return duration;
+    }
+
+    public Integer duration() {
+        return duration;
+    }
+
+    public void setDuration(Integer duration) {
+        this.duration = duration;
+    }
+}

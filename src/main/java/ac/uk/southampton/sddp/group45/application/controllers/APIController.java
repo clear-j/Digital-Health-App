@@ -1,12 +1,19 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
 import okhttp3.*;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
+import java.sql.Date;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class APIController {
@@ -54,7 +61,7 @@ public class APIController {
         }
     }
 
-    public User getUserInfo() {
+    public User getUser() {
         try (Response response = makeGetRequest("/user")) {
             String body = response.body().string();
 
@@ -64,22 +71,73 @@ public class APIController {
         }
     }
 
-    public void createAppointment(String physicianId, String start, Integer duration) {
-        RequestBody body = new FormBody.Builder()
-                .add("physicianId", physicianId)
-                .add("start", start)
-                .add("duration", String.valueOf(duration))
-                .build();
-        Response response = makePostRequest("/appointment", body);
-        response.close();
-    }
-
-    public String getAppointments() {
+    public List<Appointment> getAvailableAppointments() {
         try (Response response = makeGetRequest("/availableAppointments")) {
-            return response.body().string();
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public List<Appointment> getAvailableAppointmentsByDate(Date date) {
+        try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?date=%s", date))) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<Appointment> getAppointments() {
+        try (Response response = makeGetRequest("/appointments")) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<Appointment> getAppointmentsByDate(Date date) {
+        try (Response response = makeGetRequest(String.format("/appointmentsByDate?date=%s", date.toString()))) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public UserInfo getUserInfo() {
+        try (Response response = makeGetRequest("/userinfo")) {
+            String body = response.body().string();
+
+            return gson.fromJson(body, UserInfo.class);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean registerUser(String nhsNumber) {
+        RequestBody body = new FormBody.Builder()
+                .add("nhsNumber", nhsNumber)
+                .build();
+
+        Response response = makePostRequest("/register", body);
+        response.close();
+
+        return response.isSuccessful();
     }
 
     public boolean isAuthenticated() {

@@ -1,10 +1,6 @@
 package ac.uk.southampton.sddp.group45.application;
 
-import ac.uk.southampton.sddp.group45.application.controllers.APIController;
-import ac.uk.southampton.sddp.group45.application.controllers.HomeController;
-import ac.uk.southampton.sddp.group45.application.controllers.LoginController;
-import ac.uk.southampton.sddp.group45.application.controllers.ViewController;
-import ac.uk.southampton.sddp.group45.application.controllers.CalendarController;
+import ac.uk.southampton.sddp.group45.application.controllers.*;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -30,6 +26,10 @@ public class Main extends Application {
         FXMLLoader loginLoader = new FXMLLoader(getClass().getResource("login-view.fxml"));
         loginLoader.setControllerFactory(_ -> new LoginController(viewController, apiController));
         viewController.addView("login", new SceneControllerPair(new Scene(loginLoader.load(), 500, 400), loginLoader.getController()));
+
+        FXMLLoader registerLoader = new FXMLLoader(getClass().getResource("register-view.fxml"));
+        registerLoader.setControllerFactory(_ -> new RegisterController(viewController, apiController));
+        viewController.addView("register", new SceneControllerPair(new Scene(registerLoader.load(), 500, 400), registerLoader.getController()));
 
         FXMLLoader homeLoader = new FXMLLoader(getClass().getResource("home-view.fxml"));
         homeLoader.setControllerFactory(_ -> new HomeController(viewController, apiController, userModel));
