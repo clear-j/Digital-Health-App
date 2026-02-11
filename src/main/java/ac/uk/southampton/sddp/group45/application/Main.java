@@ -13,6 +13,7 @@ import java.net.CookieManager;
 import java.security.NoSuchAlgorithmException;
 
 public class Main extends Application {
+
     @Override
     public void start(Stage stage) throws IOException, NoSuchAlgorithmException {
         CookieManager cookieManager = new CookieManager();
@@ -27,13 +28,32 @@ public class Main extends Application {
         loginLoader.setControllerFactory(_ -> new LoginController(viewController, apiController));
         viewController.addView("login", new SceneControllerPair(new Scene(loginLoader.load(), 500, 400), loginLoader.getController()));
 
+
+        // Register View
         FXMLLoader registerLoader = new FXMLLoader(getClass().getResource("register-view.fxml"));
         registerLoader.setControllerFactory(_ -> new RegisterController(viewController, apiController));
         viewController.addView("register", new SceneControllerPair(new Scene(registerLoader.load(), 500, 400), registerLoader.getController()));
 
+
+        // Home View
         FXMLLoader homeLoader = new FXMLLoader(getClass().getResource("home-view.fxml"));
         homeLoader.setControllerFactory(_ -> new HomeController(viewController, apiController, userModel));
         viewController.addView("home", new SceneControllerPair(new Scene(homeLoader.load(), 500, 400), homeLoader.getController()));
+
+
+        // Sprint 1: User Booking View (User Story #1)
+        FXMLLoader userBookingLoader = new FXMLLoader(getClass().getResource("user-booking-view.fxml"));
+        userBookingLoader.setControllerFactory(param -> new BookingController(viewController, apiController));
+        Scene userBookingScene = new Scene(userBookingLoader.load(), 450, 600);
+        viewController.addView("user-booking", userBookingScene);
+
+
+        // Sprint 1: Clinician Availability View (User Story #5)
+        FXMLLoader clinicianLoader = new FXMLLoader(getClass().getResource("clinician-availability-view.fxml"));
+        clinicianLoader.setControllerFactory(param -> new ClinicianController(viewController, apiController));
+        Scene clinicianScene = new Scene(clinicianLoader.load(), 450, 550);
+        viewController.addView("clinician-availability", clinicianScene);
+
 
         FXMLLoader calendarLoader = new FXMLLoader(getClass().getResource("calendar-view.fxml"));
         calendarLoader.setControllerFactory(_ -> new CalendarController(viewController, apiController));

@@ -1,4 +1,4 @@
-package ac.uk.southampton.sddp.group45.application.controllers;
+package ac.uk.southampton.sddp.group45.application;
 
 import javafx.fxml.FXML;
 import java.security.NoSuchAlgorithmException;
@@ -10,14 +10,14 @@ public class LoginController extends Controller {
 
     @FXML
     private void login() throws NoSuchAlgorithmException {
-        apiController.authenticate().thenRun(() -> {
-            if (apiController.getUser().registered()) {
-                viewController.activateView("home");
-            } else {
-                viewController.activateView("register");
-            }
-        });
-    }
+        // TEMPORARY: Skip backend authentication for Sprint 1 frontend testing
+        // TODO: Restore authentication when backend is ready
+        viewController.activateView("home");
 
-    public void load() {}
+        /* PRODUCTION CODE (restore when backend is ready):
+        apiController.authenticate().thenRun(() -> {
+            viewController.activateView("home");
+        });
+        */
+    }
 }
