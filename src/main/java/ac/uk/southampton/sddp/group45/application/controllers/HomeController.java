@@ -7,6 +7,7 @@ import javafx.scene.text.Text;
 import java.io.IOException;
 import java.net.CookieHandler;
 import java.net.CookieManager;
+import java.sql.Date;
 
 public class HomeController extends Controller {
     @FXML
@@ -39,7 +40,7 @@ public class HomeController extends Controller {
 
     @FXML
     private void getUserInfo() throws IOException {
-        System.out.println(apiController.getAppointments().get(0).getId());
+        System.out.println(apiController.getAppointmentsByDate(new Date(2026, 12, 2)).get(0).getId());
     }
 
     @FXML

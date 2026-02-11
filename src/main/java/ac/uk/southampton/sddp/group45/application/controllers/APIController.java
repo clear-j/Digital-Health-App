@@ -11,6 +11,7 @@ import okhttp3.*;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
+import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -84,6 +85,18 @@ public class APIController {
 
     public List<Appointment> getAppointments() {
         try (Response response = makeGetRequest("/appointments")) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<Appointment> getAppointmentsByDate(Date date) {
+        try (Response response = makeGetRequest(String.format("/appointments?date=%s", date.toString()))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
