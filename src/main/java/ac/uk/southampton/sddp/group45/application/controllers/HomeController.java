@@ -40,7 +40,7 @@ public class HomeController extends Controller {
 
     @FXML
     private void getUserInfo() throws IOException {
-        System.out.println(apiController.getAvailableAppointmentsByDate(new Date(126, 2, 11)));
+        viewController.activateView("calendar");
     }
 
     @FXML

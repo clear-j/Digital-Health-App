@@ -40,6 +40,6 @@ public class Main extends Application {
         viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 400), calendarLoader.getController()));
 
         // Send user to login page
-        viewController.activateView("calendar");
+        viewController.activateView("login");
     }
 }

@@ -12,6 +12,8 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Date;
+import java.sql.Time;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -19,7 +21,9 @@ import java.util.concurrent.CompletableFuture;
 public class APIController {
     private final OkHttpClient client = new OkHttpClient();
     private final AuthenticationController authentication = new AuthenticationController();
-    private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+    private final Gson gson = new GsonBuilder()
+            .setPrettyPrinting()
+            .create();
 
     private String token = null;
     private final String API_BASE_URL = "http://127.0.0.1:8080";
@@ -83,7 +87,7 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getAvailableAppointmentsByDate(Date date) {
+    public List<Appointment> getAvailableAppointmentsByDate(Timestamp date) {
         try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?date=%s", date))) {
             String body = response.body().string();
 
@@ -99,6 +103,8 @@ public class APIController {
         try (Response response = makeGetRequest("/appointments")) {
             String body = response.body().string();
 
+            System.out.println(body);
+
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
 
             return gson.fromJson(body, appointmentList);
@@ -107,7 +113,7 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getAppointmentsByDate(Date date) {
+    public List<Appointment> getAppointmentsByDate(Timestamp date) {
         try (Response response = makeGetRequest(String.format("/appointmentsByDate?date=%s", date.toString()))) {
             String body = response.body().string();
 

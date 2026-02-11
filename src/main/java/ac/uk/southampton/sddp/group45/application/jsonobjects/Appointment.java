@@ -1,6 +1,7 @@
 package ac.uk.southampton.sddp.group45.application.jsonobjects;
 
 import java.sql.Date;
+import java.sql.Time;
 import java.sql.Timestamp;
 
 public class Appointment {
@@ -13,6 +14,14 @@ public class Appointment {
     private Timestamp start;
 
     private Integer duration;
+
+    public Timestamp getStart() {
+        return start;
+    }
+
+    public void setStart(Timestamp start) {
+        this.start = start;
+    }
 
     public Integer getId() {
         return id;
@@ -32,14 +41,6 @@ public class Appointment {
 
     public void setPatientId(String patientId) {
         this.patientId = patientId;
-    }
-
-    public Timestamp getStart() {
-        return start;
-    }
-
-    public void setStart(Timestamp start) {
-        this.start = start;
     }
 
     public Integer getDuration() {
