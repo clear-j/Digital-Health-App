@@ -1,17 +1,16 @@
-package ac.uk.southampton.sddp.group45.application;
+package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
-
-import java.util.List;
-import java.util.Optional;
 
 // BookingController - Handles User Story #1, allows users to view and book appointments
 public class BookingController extends Controller {
 
     @FXML
-    private ListView<TimeSlot> slotListView;
+    private ListView<Appointment> slotListView;
 
     @FXML
     private TextField patientNameField;
@@ -19,20 +18,24 @@ public class BookingController extends Controller {
     @FXML
     private ComboBox<String> appointmentTypeComboBox;
 
-    private BookingManager bookingManager;
+    private AppointmentModel appointmentModel;
 
     // Constructor
-    public BookingController(ViewController viewController, APIController apiController) {
+    public BookingController(ViewController viewController, APIController apiController, AppointmentModel appointmentModel) {
         super(viewController, apiController);
-        this.bookingManager = BookingManager.getInstance();
+        this.appointmentModel = appointmentModel;
+    }
+
+    @Override
+    protected void load() {
+        patientNameField.setText(apiController.getUser().name());
+
+        appointmentModel.setValues(apiController.getAvailableAppointments());
     }
 
     // Called when FXML loads
     @FXML
     public void initialize() {
-        // Set default patient name
-        patientNameField.setText("Patient User");
-
         // Setup appointment types with ComboBox for better UX
         appointmentTypeComboBox.setItems(FXCollections.observableArrayList(
                 "Initial Consultation",
@@ -44,124 +47,63 @@ public class BookingController extends Controller {
         ));
         appointmentTypeComboBox.setValue("Initial Consultation");
 
-        // Load available slots
-        refreshSlots();
+        slotListView.setItems(appointmentModel.availableAppointments());
     }
 
     // Refresh the list of available slots
     @FXML
     private void refreshSlots() {
-        List<TimeSlot> availableSlots = bookingManager.getAvailableSlots();
-        slotListView.setItems(FXCollections.observableArrayList(availableSlots));
-
-        if (availableSlots.isEmpty()) {
-            showAlert("Info", "No available slots at the moment.\nPlease check back later.", Alert.AlertType.INFORMATION);
-        }
+        load();
     }
 
     // Book selected slot button handler
     @FXML
     private void onBookSlot() {
-        // Get selected slot
-        TimeSlot selected = slotListView.getSelectionModel().getSelectedItem();
+        Appointment selected = slotListView.getSelectionModel().getSelectedItem();
 
-        if (selected == null) {
-            showAlert("Error", "Please select a time slot first", Alert.AlertType.WARNING);
-            return;
-        }
-
-        // Get patient info
-        String patientName = patientNameField.getText().trim();
-        String type = appointmentTypeComboBox.getValue();
-
-        // Validate inputs
-        if (patientName.isEmpty() || type == null) {
-            showAlert("Error", "Please fill in patient name and select appointment type", Alert.AlertType.ERROR);
-            return;
-        }
-
-        // Try to book the slot
-        int slotId = selected.getId();
-        boolean success = bookingManager.bookSlot(slotId, patientName, type);
-
-        if (success) {
-            // Build confirmation message
-            String confirmMsg = String.format(
-                    "Appointment Confirmed!\n\n" +
-                            "Patient: %s\n" +
-                            "Type: %s\n" +
-                            "Date: %s\n" +
-                            "Time: %s\n" +
-                            "Doctor: %s\n\n" +
-                            "Please arrive 10 minutes early.",
-                    patientName,
-                    type,
-                    selected.formatDate(),
-                    selected.formatTimeOnly(),
-                    selected.getDoctorName()
-            );
-            showAlert("Success", confirmMsg, Alert.AlertType.INFORMATION);
-
-            // Refresh the list to show updated availability
-            refreshSlots();
+        if (apiController.bookAppointment(selected.getId())) {
+            showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);
         } else {
-            showAlert("Error",
-                    "Booking failed.\nThe slot may have been booked by someone else.\n\nPlease select another slot.",
-                    Alert.AlertType.ERROR);
-            refreshSlots();
+            showAlert("Error", "Booking failed", Alert.AlertType.ERROR);
         }
+
+        load();
     }
 
     // View my bookings button handler
     @FXML
     private void onViewMyBookings() {
-        String patientName = patientNameField.getText().trim();
-        List<TimeSlot> myBookings = bookingManager.getPatientBookings(patientName);
-
-        if (myBookings.isEmpty()) {
-            showAlert("Info", "You have no bookings yet.", Alert.AlertType.INFORMATION);
-        } else {
-            StringBuilder message = new StringBuilder("Your Bookings:\n\n");
-            for (TimeSlot slot : myBookings) {
-                 message.append("- ").append(slot.formatDate())
-                        .append(" at ").append(slot.formatTimeOnly())
-                        .append(" with ").append(slot.getDoctorName())
-                        .append("\n  Type: ").append(slot.getType())
-                        .append("\n\n");
-            }
-            showAlert("My Bookings", message.toString(), Alert.AlertType.INFORMATION);
-        }
+        viewController.activateView("calendar");
     }
 
     // Cancel booking button handler
     @FXML
     private void onCancelBooking() {
-        String patientName = patientNameField.getText().trim();
-        List<TimeSlot> myBookings = bookingManager.getPatientBookings(patientName);
-
-        if (myBookings.isEmpty()) {
-            showAlert("Info", "You have no bookings to cancel.", Alert.AlertType.INFORMATION);
-            return;
-        }
-
-        // Show dialog to select which booking to cancel
-        ChoiceDialog<TimeSlot> dialog = new ChoiceDialog<>(myBookings.get(0), myBookings);
-        dialog.setTitle("Cancel Booking");
-        dialog.setHeaderText("Select a booking to cancel:");
-        dialog.setContentText("Booking:");
-
-        Optional<TimeSlot> result = dialog.showAndWait();
-        result.ifPresent(slot -> {
-            boolean success = bookingManager.cancelBooking(slot.getId());
-            if (success) {
-                showAlert("Success", "Booking cancelled successfully.", Alert.AlertType.INFORMATION);
-                refreshSlots();
-            } else {
-                showAlert("Error", "Failed to cancel booking.", Alert.AlertType.ERROR);
-            }
-        });
+//        String patientName = patientNameField.getText().trim();
+//        List<Appointment> myBookings = bookingManager.getPatientBookings(patientName);
+//
+//        if (myBookings.isEmpty()) {
+//            showAlert("Info", "You have no bookings to cancel.", Alert.AlertType.INFORMATION);
+//            return;
+//        }
+//
+//        // Show dialog to select which booking to cancel
+//        ChoiceDialog<Appointment> dialog = new ChoiceDialog<>(myBookings.get(0), myBookings);
+//        dialog.setTitle("Cancel Booking");
+//        dialog.setHeaderText("Select a booking to cancel:");
+//        dialog.setContentText("Booking:");
+//
+//        Optional<Appointment> result = dialog.showAndWait();
+//        result.ifPresent(slot -> {
+//            boolean success = bookingManager.cancelBooking(slot.getId());
+//            if (success) {
+//                showAlert("Success", "Booking cancelled successfully.", Alert.AlertType.INFORMATION);
+//                refreshSlots();
+//            } else {
+//                showAlert("Error", "Failed to cancel booking.", Alert.AlertType.ERROR);
+//            }
+//        });
     }
-
 
     // Go back button handler
     @FXML

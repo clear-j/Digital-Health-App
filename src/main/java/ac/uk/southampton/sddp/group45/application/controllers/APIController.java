@@ -113,6 +113,17 @@ public class APIController {
         }
     }
 
+    public boolean bookAppointment(Integer id) {
+        RequestBody body = new FormBody.Builder()
+                .add("id", String.valueOf(id))
+                .build();
+
+        Response response = makePostRequest("/bookAppointment", body);
+        response.close();
+
+        return response.isSuccessful();
+    }
+
     public List<Appointment> getAppointmentsByDate(Timestamp date) {
         try (Response response = makeGetRequest(String.format("/appointmentsByDate?date=%s", date.toString()))) {
             String body = response.body().string();

@@ -9,5 +9,5 @@ public abstract class Controller {
         this.apiController = apiController;
     }
 
-    abstract void load();
+    protected abstract void load();
 }

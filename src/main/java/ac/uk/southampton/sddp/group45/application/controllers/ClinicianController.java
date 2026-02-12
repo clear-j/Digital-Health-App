@@ -1,4 +1,4 @@
-package ac.uk.southampton.sddp.group45.application;
+package ac.uk.southampton.sddp.group45.application.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -26,12 +26,17 @@ public class ClinicianController extends Controller {
     @FXML
     private TextField doctorNameField;
 
-    private BookingManager bookingManager;
+//    private BookingManager bookingManager;
 
     // Constructor
     public ClinicianController(ViewController viewController, APIController apiController) {
         super(viewController, apiController);
-        this.bookingManager = BookingManager.getInstance();
+//        this.bookingManager = BookingManager.getInstance();
+    }
+
+    @Override
+    protected void load() {
+
     }
 
     // Called when FXML loads
@@ -85,56 +90,56 @@ public class ClinicianController extends Controller {
     // Add availability button handler
     @FXML
     private void onAddAvailability() {
-        try {
-            // Get inputs
-            LocalDate date = datePicker.getValue();
-            String startTimeStr = startTimeSpinner.getValue();
-            String endTimeStr = endTimeSpinner.getValue();
-            String doctorName = doctorNameField.getText().trim();
-
-            // Validate
-            if (date == null || startTimeStr == null || endTimeStr == null || doctorName.isEmpty()) {
-                showAlert("Error", "Please fill all fields", Alert.AlertType.ERROR);
-                return;
-            }
-
-            // Parse time
-            LocalTime startTime = LocalTime.parse(startTimeStr);
-            LocalTime endTime = LocalTime.parse(endTimeStr);
-
-            // Validate time order
-            if (!endTime.isAfter(startTime)) {
-                showAlert("Error", "End time must be after start time", Alert.AlertType.ERROR);
-                return;
-            }
-
-            // Combine date and time
-            LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
-            LocalDateTime endDateTime = LocalDateTime.of(date, endTime);
-
-            // Add to booking manager
-            boolean success = bookingManager.addSlot(startDateTime, endDateTime, doctorName);
-
-            if (success) {
-                showAlert("Success",
-                        "Availability added successfully!\n\n" +
-                                "Date: " + date + "\n" +
-                                "Time: " + startTimeStr + " - " + endTimeStr + "\n" +
-                                "Doctor: " + doctorName,
-                        Alert.AlertType.INFORMATION);
-                clearFields();
-            } else {
-                showAlert("Error",
-                        "Failed to add availability.\n\nPossible reasons:\n" +
-                                "- Time conflict with existing slot\n" +
-                                "- Time is in the past\n" +
-                                "- Duration exceeds maximum allowed",
-                        Alert.AlertType.ERROR);
-            }
-
-        } catch (Exception e) {
-            showAlert("Error", "Invalid input: " + e.getMessage(), Alert.AlertType.ERROR);
-        }
+//        try {
+//            // Get inputs
+//            LocalDate date = datePicker.getValue();
+//            String startTimeStr = startTimeSpinner.getValue();
+//            String endTimeStr = endTimeSpinner.getValue();
+//            String doctorName = doctorNameField.getText().trim();
+//
+//            // Validate
+//            if (date == null || startTimeStr == null || endTimeStr == null || doctorName.isEmpty()) {
+//                showAlert("Error", "Please fill all fields", Alert.AlertType.ERROR);
+//                return;
+//            }
+//
+//            // Parse time
+//            LocalTime startTime = LocalTime.parse(startTimeStr);
+//            LocalTime endTime = LocalTime.parse(endTimeStr);
+//
+//            // Validate time order
+//            if (!endTime.isAfter(startTime)) {
+//                showAlert("Error", "End time must be after start time", Alert.AlertType.ERROR);
+//                return;
+//            }
+//
+//            // Combine date and time
+//            LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
+//            LocalDateTime endDateTime = LocalDateTime.of(date, endTime);
+//
+//            // Add to booking manager
+////            boolean success = bookingManager.addSlot(startDateTime, endDateTime, doctorName);
+//
+//            if (success) {
+//                showAlert("Success",
+//                        "Availability added successfully!\n\n" +
+//                                "Date: " + date + "\n" +
+//                                "Time: " + startTimeStr + " - " + endTimeStr + "\n" +
+//                                "Doctor: " + doctorName,
+//                        Alert.AlertType.INFORMATION);
+//                clearFields();
+//            } else {
+//                showAlert("Error",
+//                        "Failed to add availability.\n\nPossible reasons:\n" +
+//                                "- Time conflict with existing slot\n" +
+//                                "- Time is in the past\n" +
+//                                "- Duration exceeds maximum allowed",
+//                        Alert.AlertType.ERROR);
+//            }
+//
+//        } catch (Exception e) {
+//            showAlert("Error", "Invalid input: " + e.getMessage(), Alert.AlertType.ERROR);
+//        }
     }
 
     // Clear input fields

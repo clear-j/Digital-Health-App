@@ -54,4 +54,8 @@ public class Appointment {
     public void setDuration(Integer duration) {
         this.duration = duration;
     }
+
+    public String toString() {
+        return start.toString() + " - " + duration + " - " + physicianId;
+    }
 }

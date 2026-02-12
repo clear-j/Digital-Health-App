@@ -1,6 +1,7 @@
 package ac.uk.southampton.sddp.group45.application;
 
 import ac.uk.southampton.sddp.group45.application.controllers.*;
+import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -15,13 +16,14 @@ import java.security.NoSuchAlgorithmException;
 public class Main extends Application {
 
     @Override
-    public void start(Stage stage) throws IOException, NoSuchAlgorithmException {
+    public void start(Stage stage) throws IOException {
         CookieManager cookieManager = new CookieManager();
         CookieHandler.setDefault(cookieManager);
 
         APIController apiController = new APIController();
         ViewController viewController = new ViewController(stage, apiController);
         UserModel userModel = new UserModel();
+        AppointmentModel appointmentModel = new AppointmentModel();
 
         // Load FXML views and register them with the ViewController
         FXMLLoader loginLoader = new FXMLLoader(getClass().getResource("login-view.fxml"));
@@ -43,16 +45,14 @@ public class Main extends Application {
 
         // Sprint 1: User Booking View (User Story #1)
         FXMLLoader userBookingLoader = new FXMLLoader(getClass().getResource("user-booking-view.fxml"));
-        userBookingLoader.setControllerFactory(param -> new BookingController(viewController, apiController));
-        Scene userBookingScene = new Scene(userBookingLoader.load(), 450, 600);
-        viewController.addView("user-booking", userBookingScene);
+        userBookingLoader.setControllerFactory(param -> new BookingController(viewController, apiController, appointmentModel));
+        viewController.addView("user-booking", new SceneControllerPair(new Scene(userBookingLoader.load(), 500, 400), userBookingLoader.getController()));
 
 
         // Sprint 1: Clinician Availability View (User Story #5)
         FXMLLoader clinicianLoader = new FXMLLoader(getClass().getResource("clinician-availability-view.fxml"));
         clinicianLoader.setControllerFactory(param -> new ClinicianController(viewController, apiController));
-        Scene clinicianScene = new Scene(clinicianLoader.load(), 450, 550);
-        viewController.addView("clinician-availability", clinicianScene);
+        viewController.addView("clinician-availability", new SceneControllerPair(new Scene(clinicianLoader.load(), 500, 400), clinicianLoader.getController()));
 
 
         FXMLLoader calendarLoader = new FXMLLoader(getClass().getResource("calendar-view.fxml"));
