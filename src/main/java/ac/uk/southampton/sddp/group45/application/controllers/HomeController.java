@@ -70,6 +70,15 @@ public class HomeController extends Controller {
         viewController.activateView("clinician-availability");
     }
 
+    @FXML
+    private void goToChatBooking() {
+        viewController.activateView("chat-booking");
+    }
+
+    @FXML
+    private void goToPreferences() {
+        viewController.activateView("preferences");
+    }
 
     public void load() {
         userModel.setValues(apiController.getUser(), apiController.getUserInfo());

@@ -19,6 +19,10 @@
 
     <Button text="Booked Appointments" onAction="#goToCalendar" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
 
+    <Button text="Chat booking" onAction="#goToChatBooking"/>
+
+    <Button text="Preferences" onAction="#goToPreferences"/>
+
     <Separator prefWidth="260"/>
 
     <Button text="Home" onAction="#goHome" prefWidth="260" prefHeight="40" style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
