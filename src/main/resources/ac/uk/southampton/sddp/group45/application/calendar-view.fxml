@@ -71,4 +71,8 @@
             </VBox>
         </VBox>
     </right>
+
+    <bottom>
+        <Button alignment="CENTER" onAction="#goBack" text="Go Back"/>
+    </bottom>
 </BorderPane>

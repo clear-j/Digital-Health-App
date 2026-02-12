@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
+import java.util.ArrayList;
 import java.util.List;
 
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
@@ -34,9 +35,6 @@ public class CalendarController extends Controller{
     @FXML
     private Label dateLabel;
 
-    @FXML
-    private Label infoLabel;
-
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
@@ -62,6 +60,12 @@ public class CalendarController extends Controller{
     }
 
     private void fillCalendar(YearMonth yearMonth){
+
+        List<Appointment> apts = apiController.getAppointments();
+        if (apts == null) apts = new ArrayList<>();
+
+        System.out.println(apts);
+
         int daysInMonth = yearMonth.lengthOfMonth();
         String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault())
                 + " " + yearMonth.getYear();
@@ -83,12 +87,22 @@ public class CalendarController extends Controller{
         int monthStartDay = monthStart.getDayOfWeek().getValue();
 
         // Fill calendar with dates
-        for (int day = 1; day <= daysInMonth; day++){
+        for (int day = 1; day <= daysInMonth; day++) {
             Button dayButton = new Button(String.valueOf(day));
             dayButton.setStyle("-fx-border-color: black; -fx-border-width: 0.5;");
             dayButton.setMaxWidth(Double.MAX_VALUE);
             dayButton.setMaxHeight(Double.MAX_VALUE);
             dayButton.setAlignment(Pos.CENTER);
+
+            LocalDate date = yearMonth.atDay(day);
+            for (Appointment apt : apts) {
+                if(apt.getStart().toLocalDateTime().toLocalDate().equals(date)){
+                    dayButton.setStyle("-fx-background-color: lightblue;");
+                }
+                else {
+                    dayButton.setStyle("-fx-background-color: lightgrey;");
+                }
+            }
 
             dayButton.setOnAction(_ -> {
                 selectedDay = Integer.parseInt(dayButton.getText());
@@ -100,7 +114,6 @@ public class CalendarController extends Controller{
 
             calendarGrid.add(dayButton, column, row);
         }
-
     }
 
     private void updateInfo(YearMonth yearMonth, int day){
@@ -111,14 +124,24 @@ public class CalendarController extends Controller{
 
         Timestamp date = Timestamp.valueOf(LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0));
 
+        System.out.println(date);
+
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
+
+        System.out.println(patientAppointments);
 
         for (Appointment patientAppointment : patientAppointments) {
             appointments.getChildren().addAll(new Label(patientAppointment.getStart().toString()));
         }
     }
 
+    @FXML
+    private void goBack(){
+        viewController.activateView("home");
+    }
+
     public void load()  {
+        fillCalendar(selectedMonth);
         updateInfo(selectedMonth, selectedDay);
     }
 }

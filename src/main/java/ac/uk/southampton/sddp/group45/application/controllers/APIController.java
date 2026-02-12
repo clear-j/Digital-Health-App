@@ -14,6 +14,7 @@ import java.security.NoSuchAlgorithmException;
 import java.sql.Date;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -125,7 +126,9 @@ public class APIController {
     }
 
     public List<Appointment> getAppointmentsByDate(Timestamp date) {
-        try (Response response = makeGetRequest(String.format("/appointmentsByDate?date=%s", date.toString()))) {
+        try (Response response = makeGetRequest(String.format("/appointmentsByDate?dateStart=%s&dateEnd=%s",
+                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
+                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
