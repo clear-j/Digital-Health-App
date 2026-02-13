@@ -11,39 +11,56 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.BookingController" spacing="15" alignment="CENTER" style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+<?import java.net.URL?>
+<?import java.lang.String?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.BookingController">
+    <stylesheets>
+        <URL value="@global-style.css" />
+    </stylesheets>
 
-    <Label text="Book Appointment" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <fx:include source="menu-view.fxml" />
+    <VBox spacing="15" alignment="CENTER" styleClass="content">
+        <Label text="Book Appointment" styleClass="title"/>
 
-    <Separator prefWidth="420"/>
+        <Separator prefWidth="420"/>
 
-    <GridPane hgap="10" vgap="10" alignment="CENTER">
-        <columnConstraints>
-            <ColumnConstraints minWidth="140"/>
-            <ColumnConstraints minWidth="260"/>
-        </columnConstraints>
+        <GridPane hgap="10" vgap="10" alignment="CENTER">
+            <columnConstraints>
+                <ColumnConstraints minWidth="140"/>
+                <ColumnConstraints minWidth="260"/>
+            </columnConstraints>
 
-        <Label text="Patient Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
-        <TextField fx:id="patientNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="Enter your name"/>
+            <Label text="Patient Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label"/>
+            <Label fx:id="patientNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-        <Label text="Appointment Type:" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
-        <ComboBox fx:id="appointmentTypeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="260"/>
-    </GridPane>
+            <Label text="Appointment Type:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label"/>
+            <ComboBox fx:id="appointmentTypeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="260"/>
+        </GridPane>
 
-    <Label text="Available Time Slots:" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
-    <Label text="Select a time slot from the list below" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+        <Label text="Available Time Slots:" styleClass="label"/>
+        <Label text="Select a time slot from the list below" styleClass="info"/>
 
-    <ListView fx:id="slotListView" prefHeight="220" prefWidth="420" style="-fx-border-color: #bdc3c7; -fx-border-width: 2; -fx-border-radius: 5;"/>
+        <ListView fx:id="slotListView" prefHeight="220" prefWidth="420" />
 
-    <HBox spacing="10" alignment="CENTER">
-        <Button text="Book Selected" onAction="#onBookSlot" prefWidth="125" prefHeight="35" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
-        <Button text="Refresh List" onAction="#refreshSlots" prefWidth="125" prefHeight="35" style="-fx-background-color: #16a085; -fx-text-fill: white; -fx-font-weight: bold;"/>
-        <Button text="My Bookings" onAction="#onViewMyBookings" prefWidth="125" prefHeight="35" style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold;"/>
-    </HBox>
-
-    <HBox spacing="10" alignment="CENTER">
-        <Button text="Cancel Booking" onAction="#onCancelBooking" prefWidth="180" prefHeight="35" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold;"/>
-        <Button text="Go Back" onAction="#onGoBack" prefWidth="100" prefHeight="35" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
-    </HBox>
-
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Book Selected" onAction="#onBookSlot" prefWidth="125" prefHeight="35">
+                <styleClass>
+                    <String fx:value="button" />
+                    <String fx:value="blue-button" />
+                </styleClass>
+            </Button>
+            <Button text="Refresh List" onAction="#refreshSlots" prefWidth="125" prefHeight="35">
+                <styleClass>
+                    <String fx:value="button" />
+                    <String fx:value="green-button" />
+                </styleClass>
+            </Button>
+            <Button text="My Bookings" onAction="#onViewMyBookings" prefWidth="125" prefHeight="35">
+                <styleClass>
+                    <String fx:value="button" />
+                    <String fx:value="purple-button" />
+                </styleClass>
+            </Button>
+        </HBox>
+    </VBox>
 </VBox>

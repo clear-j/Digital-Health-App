@@ -11,9 +11,8 @@ import okhttp3.*;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
-import java.sql.Date;
-import java.sql.Time;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,9 +47,8 @@ public class APIController {
         Request request = new Request.Builder().url(API_BASE_URL + url).header("Authorization", String.format("Bearer %s", token)).build();
 
         try {
-            Response response = client.newCall(request).execute();
 
-            return response;
+            return client.newCall(request).execute();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -89,7 +87,9 @@ public class APIController {
     }
 
     public List<Appointment> getAvailableAppointmentsByDate(Timestamp date) {
-        try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?date=%s", date))) {
+        try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
+                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
+                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -103,8 +103,6 @@ public class APIController {
     public List<Appointment> getAppointments() {
         try (Response response = makeGetRequest("/appointments")) {
             String body = response.body().string();
-
-            System.out.println(body);
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
 
@@ -155,6 +153,18 @@ public class APIController {
                 .build();
 
         Response response = makePostRequest("/register", body);
+        response.close();
+
+        return response.isSuccessful();
+    }
+
+    public boolean addAppointment(Timestamp start, Integer duration) {
+        RequestBody body = new FormBody.Builder()
+                .add("start", start.toString())
+                .add("duration", String.valueOf(duration))
+                .build();
+
+        Response response = makePostRequest("/addAppointment", body);
         response.close();
 
         return response.isSuccessful();

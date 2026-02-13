@@ -45,6 +45,8 @@ public class CalendarController extends Controller{
 
     @FXML
     private void prevMonth(){
+        // Turn calendar back a month
+
         selectedMonth = selectedMonth.minusMonths(1);
         selectedDay = 1;
         fillCalendar(selectedMonth);
@@ -53,6 +55,8 @@ public class CalendarController extends Controller{
 
     @FXML
     private void nextMonth(){
+        // Turn calendar forward a month
+
         selectedMonth = selectedMonth.plusMonths(1);
         selectedDay = 1;
         fillCalendar(selectedMonth);
@@ -60,11 +64,11 @@ public class CalendarController extends Controller{
     }
 
     private void fillCalendar(YearMonth yearMonth){
+        // Fill calendar with dates and appointments
+
 
         List<Appointment> apts = apiController.getAppointments();
         if (apts == null) apts = new ArrayList<>();
-
-        System.out.println(apts);
 
         int daysInMonth = yearMonth.lengthOfMonth();
         String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault())
@@ -86,7 +90,7 @@ public class CalendarController extends Controller{
         LocalDate monthStart = yearMonth.atDay(1);
         int monthStartDay = monthStart.getDayOfWeek().getValue();
 
-        // Fill calendar with dates
+        // Populate calendar with dates
         for (int day = 1; day <= daysInMonth; day++) {
             Button dayButton = new Button(String.valueOf(day));
             dayButton.setStyle("-fx-border-color: black; -fx-border-width: 0.5;");
@@ -124,20 +128,11 @@ public class CalendarController extends Controller{
 
         Timestamp date = Timestamp.valueOf(LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0));
 
-        System.out.println(date);
-
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
-
-        System.out.println(patientAppointments);
 
         for (Appointment patientAppointment : patientAppointments) {
             appointments.getChildren().addAll(new Label(patientAppointment.getStart().toString()));
         }
-    }
-
-    @FXML
-    private void goBack(){
-        viewController.activateView("home");
     }
 
     public void load()  {
