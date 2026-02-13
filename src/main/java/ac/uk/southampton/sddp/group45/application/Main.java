@@ -24,8 +24,8 @@ public class Main extends Application {
 
         APIController apiController = new APIController();
         ViewController viewController = new ViewController(stage, apiController);
-        UserModel userModel = new UserModel();
-        AppointmentModel appointmentModel = new AppointmentModel();
+        UserModel userModel = new UserModel(apiController);
+        AppointmentModel appointmentModel = new AppointmentModel(apiController);
 
         Callback<Class<?>, Object> controllerFactory = type -> {
             if (type == MenuController.class) {

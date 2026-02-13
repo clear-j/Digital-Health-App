@@ -9,7 +9,12 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.control.Label?>
 <?import javafx.geometry.Insets?>
+<?import java.net.URL?>
 <GridPane xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.MenuController">
+    <stylesheets>
+        <URL value="@global-style.css" />
+    </stylesheets>
+
     <padding>
         <Insets topRightBottomLeft="10" />
     </padding>
@@ -20,9 +25,19 @@
         <ColumnConstraints percentWidth="30" />
     </columnConstraints>
 
-    <Button onMouseClicked="#goBack" GridPane.columnIndex="0" text="Back" style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
+    <Button onMouseClicked="#goBack" GridPane.columnIndex="0" text="Back">
+        <styleClass>
+            <String fx:value="button" />
+            <String fx:value="gray-button" />
+        </styleClass>
+    </Button>
 
     <Label GridPane.columnIndex="1" GridPane.halignment="CENTER" text="Sexual Health App"/>
 
-    <Button onMouseClicked="#logout" GridPane.columnIndex="2" GridPane.halignment="RIGHT" text="Logout" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+    <Button onMouseClicked="#logout" GridPane.columnIndex="2" GridPane.halignment="RIGHT" text="Logout">
+            <styleClass>
+                <String fx:value="button" />
+                <String fx:value="red-button" />
+            </styleClass>
+    </Button>
 </GridPane>

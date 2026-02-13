@@ -8,14 +8,15 @@
 <?import java.net.URL?>
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.HomeController">
     <stylesheets>
+        <URL value="@global-style.css" />
         <URL value="@home-view.css" />
     </stylesheets>
 
     <fx:include source="menu-view.fxml" />
     <VBox spacing="15" alignment="CENTER" id="home-container">
-        <Label text="Sexual Health App" id="title"/>
+        <Label text="Sexual Health App" styleClass="title"/>
 
-        <Label text="Home"/>
+        <Label text="Home" styleClass="subtitle"/>
 
         <Separator prefWidth="320"/>
 

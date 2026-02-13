@@ -40,7 +40,7 @@ public class ClinicianController extends Controller {
 
     @Override
     protected void load() {
-        userModel.setValues(apiController.getUser(), apiController.getUserInfo());
+        userModel.update();
     }
 
     // Called when FXML loads
@@ -105,6 +105,8 @@ public class ClinicianController extends Controller {
         } else {
             showAlert("Failure", "Appointment could not be added", Alert.AlertType.ERROR);
         }
+
+        clearFields();
     }
 
     // Clear input fields

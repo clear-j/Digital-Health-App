@@ -31,8 +31,8 @@ public class BookingController extends Controller {
 
     @Override
     protected void load() {
-        appointmentModel.setValues(apiController.getAvailableAppointments());
-        userModel.setValues(apiController.getUser(), apiController.getUserInfo());
+        appointmentModel.update();
+        userModel.update();
     }
 
     // Called when FXML loads

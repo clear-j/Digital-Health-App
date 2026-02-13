@@ -6,11 +6,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.text.Text;
 
-import java.io.IOException;
-import java.net.CookieHandler;
-import java.net.CookieManager;
-import java.sql.Date;
-
 public class HomeController extends Controller {
     @FXML
     private Text name;
@@ -61,6 +56,6 @@ public class HomeController extends Controller {
 
 
     public void load() {
-        userModel.setValues(apiController.getUser(), apiController.getUserInfo());
+        userModel.update();
     }
 }
