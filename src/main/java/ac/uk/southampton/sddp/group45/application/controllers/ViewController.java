@@ -3,13 +3,15 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 import ac.uk.southampton.sddp.group45.application.SceneControllerPair;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class ViewController {
     private final HashMap<String, SceneControllerPair> views = new HashMap<>();
     private final Stage stage;
     private final APIController apiController;
-    private String prevScene;
+    private List<String> prevScene = new ArrayList<>();
     private String currentScene;
 
     public ViewController(Stage stage, APIController apiController) {
@@ -22,8 +24,11 @@ public class ViewController {
     }
 
     public void back() {
-        if (views.containsKey(prevScene)) {
-            activateView(prevScene);
+        if (views.containsKey(prevScene.getLast()) && !prevScene.getLast().equals("login")) {
+            activateView(prevScene.getLast());
+            if (prevScene.size() > 2) {
+                prevScene.subList(prevScene.size() - 2, prevScene.size()).clear();
+            }
         }
     }
 
@@ -32,7 +37,7 @@ public class ViewController {
             name = "login";
         }
 
-        prevScene = currentScene;
+        prevScene.add(currentScene);
         currentScene = name;
 
         SceneControllerPair view = views.get(name);

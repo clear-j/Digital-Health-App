@@ -14,7 +14,6 @@
 
     <fx:include source="menu-view.fxml" />
     <VBox spacing="15" alignment="CENTER" id="home-container">
-        <Label text="Sexual Health App" styleClass="title"/>
 
         <Label text="Home" styleClass="subtitle"/>
 
