@@ -45,6 +45,8 @@ public class CalendarController extends Controller{
 
     @FXML
     private void prevMonth(){
+        // Turn calendar back a month
+
         selectedMonth = selectedMonth.minusMonths(1);
         selectedDay = 1;
         fillCalendar(selectedMonth);
@@ -53,6 +55,8 @@ public class CalendarController extends Controller{
 
     @FXML
     private void nextMonth(){
+        // Turn calendar forward a month
+
         selectedMonth = selectedMonth.plusMonths(1);
         selectedDay = 1;
         fillCalendar(selectedMonth);
@@ -60,6 +64,8 @@ public class CalendarController extends Controller{
     }
 
     private void fillCalendar(YearMonth yearMonth){
+        // Fill calendar with dates and appointments
+
 
         List<Appointment> apts = apiController.getAppointments();
         if (apts == null) apts = new ArrayList<>();
@@ -84,7 +90,7 @@ public class CalendarController extends Controller{
         LocalDate monthStart = yearMonth.atDay(1);
         int monthStartDay = monthStart.getDayOfWeek().getValue();
 
-        // Fill calendar with dates
+        // Populate calendar with dates
         for (int day = 1; day <= daysInMonth; day++) {
             Button dayButton = new Button(String.valueOf(day));
             dayButton.setStyle("-fx-border-color: black; -fx-border-width: 0.5;");
@@ -127,11 +133,6 @@ public class CalendarController extends Controller{
         for (Appointment patientAppointment : patientAppointments) {
             appointments.getChildren().addAll(new Label(patientAppointment.getStart().toString()));
         }
-    }
-
-    @FXML
-    private void goBack(){
-        viewController.activateView("home");
     }
 
     public void load()  {

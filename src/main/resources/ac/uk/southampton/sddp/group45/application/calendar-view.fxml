@@ -65,7 +65,7 @@
 
         <!--Appointment Information for day selected-->
         <right>
-            <VBox alignment="TOP_CENTER" minWidth="100">
+            <VBox alignment="TOP_CENTER" minWidth="120">
                 <Label fx:id="dateLabel" text="Day"/>
                 <Separator/>
                 <Label text="Appointments:"/>
