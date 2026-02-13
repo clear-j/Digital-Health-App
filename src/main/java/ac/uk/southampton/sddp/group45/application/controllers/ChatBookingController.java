@@ -55,7 +55,7 @@ public class ChatBookingController extends Controller {
 
     @Override
     public void load() {
-        appointmentModel.setValues(apiController.getAvailableAppointments());
+        appointmentModel.update();
     }
 
 

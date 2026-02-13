@@ -17,7 +17,7 @@ public class PreferencesController extends Controller {
 
     @FXML
     private void initialize() {
-        genBox.getItems().addAll("Any","Male","Female");
+        genBox.getItems().addAll("Any","Male","Female","Non-binary");
         genBox.setValue("Any");
     }
 
