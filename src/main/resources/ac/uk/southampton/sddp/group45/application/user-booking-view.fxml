@@ -30,14 +30,14 @@
                 <ColumnConstraints minWidth="260"/>
             </columnConstraints>
 
-            <Label text="Patient Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label"/>
+            <Label text="Patient Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="tag"/>
             <Label fx:id="patientNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-            <Label text="Appointment Type:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label"/>
+            <Label text="Appointment Type:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="tag"/>
             <ComboBox fx:id="appointmentTypeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="260"/>
         </GridPane>
 
-        <Label text="Available Time Slots:" styleClass="label"/>
+        <Label text="Available Time Slots:" styleClass="tag"/>
         <Label text="Select a time slot from the list below" styleClass="info"/>
 
         <ListView fx:id="slotListView" prefHeight="220" prefWidth="420" />

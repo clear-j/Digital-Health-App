@@ -24,10 +24,10 @@
 
     <Separator prefWidth="320"/>
 
-    <Label text="NHS Number" styleClass="label" />
+    <Label text="NHS Number" styleClass="tag" />
     <TextField fx:id="nhsNumber" maxWidth="200" />
 
-    <Label text="Gender" styleClass="label" />
+    <Label text="Gender" styleClass="tag" />
     <ComboBox fx:id="genderSelection" promptText="Please select your gender identity" />
 
     <Button text="Submit" onAction="#register" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>

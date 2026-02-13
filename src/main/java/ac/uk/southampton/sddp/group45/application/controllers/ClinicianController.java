@@ -98,6 +98,11 @@ public class ClinicianController extends Controller {
         LocalTime startTime = LocalTime.parse(startTimeSpinner.getValue());
         LocalTime endTime = LocalTime.parse(endTimeSpinner.getValue());
 
+        if (MINUTES.between(startTime, endTime) < 0) {
+            showAlert("Error", "End time must be after start time", Alert.AlertType.ERROR);
+            return;
+        }
+
         LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
 
         if (apiController.addAppointment(Timestamp.valueOf(startDateTime), (int) MINUTES.between(startTime, endTime))) {

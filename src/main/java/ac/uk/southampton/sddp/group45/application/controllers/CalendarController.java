@@ -10,9 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -27,7 +29,7 @@ public class CalendarController extends Controller{
     private Label monthLabel;
 
     @FXML
-    private VBox appointments;
+    private ListView<Appointment> appointments;
 
     @FXML
     private GridPane calendarGrid;
@@ -87,7 +89,6 @@ public class CalendarController extends Controller{
         // Fill calendar with dates
         for (int day = 1; day <= daysInMonth; day++) {
             Button dayButton = new Button(String.valueOf(day));
-            dayButton.setStyle("-fx-border-color: black; -fx-border-width: 0.5;");
             dayButton.setMaxWidth(Double.MAX_VALUE);
             dayButton.setMaxHeight(Double.MAX_VALUE);
             dayButton.setAlignment(Pos.CENTER);
@@ -95,10 +96,10 @@ public class CalendarController extends Controller{
             LocalDate date = yearMonth.atDay(day);
             for (Appointment apt : apts) {
                 if(apt.getStart().toLocalDateTime().toLocalDate().equals(date)){
-                    dayButton.setStyle("-fx-background-color: lightblue;");
+                    dayButton.getStyleClass().add("button-green");
                 }
                 else {
-                    dayButton.setStyle("-fx-background-color: lightgrey;");
+                    dayButton.getStyleClass().add("button-red");
                 }
             }
 
@@ -118,15 +119,13 @@ public class CalendarController extends Controller{
         dateLabel.setText(String.format("%d %s %d", day,
                 yearMonth.getMonth().getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault()), yearMonth.getYear()));
 
-        appointments.getChildren().clear();
+        appointments.getItems().clear();
 
         Timestamp date = Timestamp.valueOf(LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0));
 
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
 
-        for (Appointment patientAppointment : patientAppointments) {
-            appointments.getChildren().addAll(new Label(patientAppointment.getStart().toString()));
-        }
+        appointments.setItems(FXCollections.observableList(patientAppointments));
     }
 
     @FXML

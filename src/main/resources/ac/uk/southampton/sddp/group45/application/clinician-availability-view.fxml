@@ -31,16 +31,16 @@
                 <ColumnConstraints minWidth="220"/>
             </columnConstraints>
 
-            <Label text="Doctor Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label"/>
+            <Label text="Doctor Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="tag"/>
             <Label fx:id="doctorNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-            <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label"/>
+            <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="tag"/>
             <DatePicker fx:id="datePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="220" promptText="Select date"/>
 
-            <Label text="Start Time:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label"/>
+            <Label text="Start Time:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="tag"/>
             <Spinner fx:id="startTimeSpinner" GridPane.columnIndex="1" GridPane.rowIndex="2" editable="true" prefWidth="220"/>
 
-            <Label text="End Time:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="label"/>
+            <Label text="End Time:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="tag"/>
             <Spinner fx:id="endTimeSpinner" GridPane.columnIndex="1" GridPane.rowIndex="3" editable="true" prefWidth="220"/>
         </GridPane>
 
