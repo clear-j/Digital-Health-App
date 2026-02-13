@@ -82,7 +82,7 @@ public class Main extends Application {
 
         FXMLLoader calendarLoader = new FXMLLoader(getClass().getResource("calendar-view.fxml"));
         calendarLoader.setControllerFactory(controllerFactory);
-        viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 400), calendarLoader.getController()));
+        viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 600), calendarLoader.getController()));
 
         FXMLLoader chatBookingLoader = new FXMLLoader(getClass().getResource("chat-booking-view.fxml"));
         chatBookingLoader.setControllerFactory(_ -> new ChatBookingController(viewController, apiController, appointmentModel));

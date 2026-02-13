@@ -32,7 +32,7 @@
         </styleClass>
     </Button>
 
-    <Label GridPane.columnIndex="1" GridPane.halignment="CENTER" text="Sexual Health App"/>
+    <Label GridPane.columnIndex="1" GridPane.halignment="CENTER" text="Sexual Health App" styleClass="tag"/>
 
     <Button onMouseClicked="#logout" GridPane.columnIndex="2" GridPane.halignment="RIGHT" text="Logout">
             <styleClass>

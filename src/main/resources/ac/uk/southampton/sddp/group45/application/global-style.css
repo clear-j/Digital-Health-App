@@ -12,16 +12,12 @@ ListView {
     -fx-font-size: 20;
     -fx-font-weight: bold;
     -fx-text-fill: #2c3e50;
+    -fx-text-align: center;
 }
 
 .subtitle {
     -fx-font-size: 14px;
     -fx-text-fill: #7f8c8d;
-}
-
-.label {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
 }
 
 .content {
@@ -36,6 +32,11 @@ ListView {
     -fx-text-fill: #7f8c8d;
     -fx-font-size: 11px;
     -fx-font-style: italic;
+}
+
+.tag {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
 }
 
 .green-button {
