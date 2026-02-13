@@ -2,6 +2,7 @@ package ac.uk.southampton.sddp.group45.application;
 
 import ac.uk.southampton.sddp.group45.application.controllers.*;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.controllers.*;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -82,6 +83,14 @@ public class Main extends Application {
         FXMLLoader calendarLoader = new FXMLLoader(getClass().getResource("calendar-view.fxml"));
         calendarLoader.setControllerFactory(controllerFactory);
         viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 600), calendarLoader.getController()));
+
+        FXMLLoader chatBookingLoader = new FXMLLoader(getClass().getResource("chat-booking-view.fxml"));
+        chatBookingLoader.setControllerFactory(_ -> new ChatBookingController(viewController, apiController, appointmentModel));
+        viewController.addView("chat-booking", new SceneControllerPair(new Scene(chatBookingLoader.load(), 500, 400), chatBookingLoader.getController()));
+
+        FXMLLoader preferencesLoader = new FXMLLoader(getClass().getResource("preferences-view.fxml"));
+        preferencesLoader.setControllerFactory(_ -> new PreferencesController(viewController, apiController));
+        viewController.addView("preferences", new SceneControllerPair(new Scene(preferencesLoader.load(), 500, 400), preferencesLoader.getController()));
 
         // Send user to login page
         viewController.activateView("login");

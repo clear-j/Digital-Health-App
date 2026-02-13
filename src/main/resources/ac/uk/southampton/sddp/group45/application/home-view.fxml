@@ -23,6 +23,10 @@
 
         <Button text="Add Availability (Clinician)"  fx:id="availabilityButton" onAction="#goToClinicianAvailability" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
 
+        <Button text="Chat booking" onAction="#goToChatBooking" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+
         <Button text="Booked Appointments" onAction="#goToCalendar" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+        <Button text="Preferences" onAction="#goToPreferences" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
     </VBox>
 </VBox>
