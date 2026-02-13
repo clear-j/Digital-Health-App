@@ -2,6 +2,7 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
@@ -13,24 +14,25 @@ public class BookingController extends Controller {
     private ListView<Appointment> slotListView;
 
     @FXML
-    private TextField patientNameField;
+    private Label patientNameField;
 
     @FXML
     private ComboBox<String> appointmentTypeComboBox;
 
     private AppointmentModel appointmentModel;
+    private UserModel userModel;
 
     // Constructor
-    public BookingController(ViewController viewController, APIController apiController, AppointmentModel appointmentModel) {
+    public BookingController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
         super(viewController, apiController);
         this.appointmentModel = appointmentModel;
+        this.userModel = userModel;
     }
 
     @Override
     protected void load() {
-        patientNameField.setText(apiController.getUser().name());
-
         appointmentModel.setValues(apiController.getAvailableAppointments());
+        userModel.setValues(apiController.getUser(), apiController.getUserInfo());
     }
 
     // Called when FXML loads
@@ -48,6 +50,7 @@ public class BookingController extends Controller {
         appointmentTypeComboBox.setValue("Initial Consultation");
 
         slotListView.setItems(appointmentModel.availableAppointments());
+        patientNameField.textProperty().bind(userModel.nameProperty());
     }
 
     // Refresh the list of available slots
@@ -74,41 +77,6 @@ public class BookingController extends Controller {
     @FXML
     private void onViewMyBookings() {
         viewController.activateView("calendar");
-    }
-
-    // Cancel booking button handler
-    @FXML
-    private void onCancelBooking() {
-//        String patientName = patientNameField.getText().trim();
-//        List<Appointment> myBookings = bookingManager.getPatientBookings(patientName);
-//
-//        if (myBookings.isEmpty()) {
-//            showAlert("Info", "You have no bookings to cancel.", Alert.AlertType.INFORMATION);
-//            return;
-//        }
-//
-//        // Show dialog to select which booking to cancel
-//        ChoiceDialog<Appointment> dialog = new ChoiceDialog<>(myBookings.get(0), myBookings);
-//        dialog.setTitle("Cancel Booking");
-//        dialog.setHeaderText("Select a booking to cancel:");
-//        dialog.setContentText("Booking:");
-//
-//        Optional<Appointment> result = dialog.showAndWait();
-//        result.ifPresent(slot -> {
-//            boolean success = bookingManager.cancelBooking(slot.getId());
-//            if (success) {
-//                showAlert("Success", "Booking cancelled successfully.", Alert.AlertType.INFORMATION);
-//                refreshSlots();
-//            } else {
-//                showAlert("Error", "Failed to cancel booking.", Alert.AlertType.ERROR);
-//            }
-//        });
-    }
-
-    // Go back button handler
-    @FXML
-    private void onGoBack() {
-        viewController.activateView("home");
     }
 
     // Show alert dialog

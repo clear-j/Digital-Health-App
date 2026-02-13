@@ -64,8 +64,6 @@ public class CalendarController extends Controller{
         List<Appointment> apts = apiController.getAppointments();
         if (apts == null) apts = new ArrayList<>();
 
-        System.out.println(apts);
-
         int daysInMonth = yearMonth.lengthOfMonth();
         String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault())
                 + " " + yearMonth.getYear();
@@ -124,11 +122,7 @@ public class CalendarController extends Controller{
 
         Timestamp date = Timestamp.valueOf(LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0));
 
-        System.out.println(date);
-
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
-
-        System.out.println(patientAppointments);
 
         for (Appointment patientAppointment : patientAppointments) {
             appointments.getChildren().addAll(new Label(patientAppointment.getStart().toString()));

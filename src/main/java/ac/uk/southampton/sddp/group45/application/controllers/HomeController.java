@@ -43,17 +43,6 @@ public class HomeController extends Controller {
     }
 
     @FXML
-    private void clearToken() {
-        apiController.setToken(null);
-        viewController.activateView("login");
-    }
-
-    @FXML
-    private void goHome() {
-        viewController.activateView("home");
-    }
-
-    @FXML
     private void goToBooking() {
         // TODO: Check if user has permission to book appointments
         viewController.activateView("user-booking");

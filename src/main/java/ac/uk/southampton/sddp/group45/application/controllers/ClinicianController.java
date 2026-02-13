@@ -1,15 +1,19 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import static java.time.temporal.ChronoUnit.MINUTES;
 
 // ClinicianController - Handles User Story #5, allows clinicians to add availability
 public class ClinicianController extends Controller {
@@ -24,26 +28,26 @@ public class ClinicianController extends Controller {
     private Spinner<String> endTimeSpinner;
 
     @FXML
-    private TextField doctorNameField;
+    private Label doctorNameField;
 
-//    private BookingManager bookingManager;
+    private UserModel userModel;
 
     // Constructor
-    public ClinicianController(ViewController viewController, APIController apiController) {
+    public ClinicianController(ViewController viewController, APIController apiController, UserModel userModel) {
         super(viewController, apiController);
-//        this.bookingManager = BookingManager.getInstance();
+        this.userModel = userModel;
     }
 
     @Override
     protected void load() {
-
+        userModel.setValues(apiController.getUser(), apiController.getUserInfo());
     }
 
     // Called when FXML loads
     @FXML
     public void initialize() {
         // Set default doctor name
-        doctorNameField.setText("Dr. CurrentUser");
+        doctorNameField.textProperty().bind(userModel.nameProperty());
 
         // Set default date to tomorrow
         datePicker.setValue(LocalDate.now().plusDays(1));
@@ -90,56 +94,17 @@ public class ClinicianController extends Controller {
     // Add availability button handler
     @FXML
     private void onAddAvailability() {
-//        try {
-//            // Get inputs
-//            LocalDate date = datePicker.getValue();
-//            String startTimeStr = startTimeSpinner.getValue();
-//            String endTimeStr = endTimeSpinner.getValue();
-//            String doctorName = doctorNameField.getText().trim();
-//
-//            // Validate
-//            if (date == null || startTimeStr == null || endTimeStr == null || doctorName.isEmpty()) {
-//                showAlert("Error", "Please fill all fields", Alert.AlertType.ERROR);
-//                return;
-//            }
-//
-//            // Parse time
-//            LocalTime startTime = LocalTime.parse(startTimeStr);
-//            LocalTime endTime = LocalTime.parse(endTimeStr);
-//
-//            // Validate time order
-//            if (!endTime.isAfter(startTime)) {
-//                showAlert("Error", "End time must be after start time", Alert.AlertType.ERROR);
-//                return;
-//            }
-//
-//            // Combine date and time
-//            LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
-//            LocalDateTime endDateTime = LocalDateTime.of(date, endTime);
-//
-//            // Add to booking manager
-////            boolean success = bookingManager.addSlot(startDateTime, endDateTime, doctorName);
-//
-//            if (success) {
-//                showAlert("Success",
-//                        "Availability added successfully!\n\n" +
-//                                "Date: " + date + "\n" +
-//                                "Time: " + startTimeStr + " - " + endTimeStr + "\n" +
-//                                "Doctor: " + doctorName,
-//                        Alert.AlertType.INFORMATION);
-//                clearFields();
-//            } else {
-//                showAlert("Error",
-//                        "Failed to add availability.\n\nPossible reasons:\n" +
-//                                "- Time conflict with existing slot\n" +
-//                                "- Time is in the past\n" +
-//                                "- Duration exceeds maximum allowed",
-//                        Alert.AlertType.ERROR);
-//            }
-//
-//        } catch (Exception e) {
-//            showAlert("Error", "Invalid input: " + e.getMessage(), Alert.AlertType.ERROR);
-//        }
+        LocalDate date = datePicker.getValue();
+        LocalTime startTime = LocalTime.parse(startTimeSpinner.getValue());
+        LocalTime endTime = LocalTime.parse(endTimeSpinner.getValue());
+
+        LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
+
+        if (apiController.addAppointment(Timestamp.valueOf(startDateTime), (int) MINUTES.between(startTime, endTime))) {
+            showAlert("Success", "Appointment successfully added", Alert.AlertType.INFORMATION);
+        } else {
+            showAlert("Failure", "Appointment could not be added", Alert.AlertType.ERROR);
+        }
     }
 
     // Clear input fields

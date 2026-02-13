@@ -10,6 +10,7 @@ public class ViewController {
     private final Stage stage;
     private final APIController apiController;
     private String prevScene;
+    private String currentScene;
 
     public ViewController(Stage stage, APIController apiController) {
         this.stage = stage;
@@ -22,7 +23,7 @@ public class ViewController {
 
     public void back() {
         if (views.containsKey(prevScene)) {
-            stage.setScene(views.get(prevScene).getScene());
+            activateView(prevScene);
         }
     }
 
@@ -31,12 +32,13 @@ public class ViewController {
             name = "login";
         }
 
+        prevScene = currentScene;
+        currentScene = name;
+
         SceneControllerPair view = views.get(name);
         stage.setScene(view.getScene());
         view.getController().load();
 
         stage.show();
-
-        prevScene = name;
     }
 }

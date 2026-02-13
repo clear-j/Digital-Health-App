@@ -5,23 +5,24 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.HomeController" spacing="15" alignment="CENTER" style="-fx-background-color: #ecf0f1; -fx-padding: 30;">
+<?import java.net.URL?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.HomeController">
+    <stylesheets>
+        <URL value="@home-view.css" />
+    </stylesheets>
 
-    <Label text="Sexual Health App" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <fx:include source="menu-view.fxml" />
+    <VBox spacing="15" alignment="CENTER" id="home-container">
+        <Label text="Sexual Health App" id="title"/>
 
-    <Label text="Home" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+        <Label text="Home"/>
 
-    <Separator prefWidth="320"/>
+        <Separator prefWidth="320"/>
 
-    <Button text="Book Appointment (User)" fx:id="bookingButton" onAction="#goToBooking" prefWidth="260" prefHeight="45" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Book Appointment (User)" fx:id="bookingButton" onAction="#goToBooking" prefWidth="260" prefHeight="45" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
 
-    <Button text="Add Availability (Clinician)"  fx:id="availabilityButton" onAction="#goToClinicianAvailability" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Add Availability (Clinician)"  fx:id="availabilityButton" onAction="#goToClinicianAvailability" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
 
-    <Button text="Booked Appointments" onAction="#goToCalendar" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
-
-    <Separator prefWidth="260"/>
-
-    <Button text="Home" onAction="#goHome" prefWidth="260" prefHeight="40" style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
-
-    <Button text="Logout" onAction="#clearToken" prefWidth="260" prefHeight="40" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+        <Button text="Booked Appointments" onAction="#goToCalendar" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+    </VBox>
 </VBox>
