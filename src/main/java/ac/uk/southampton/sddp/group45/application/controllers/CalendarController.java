@@ -102,10 +102,12 @@ public class CalendarController extends Controller{
             LocalDate date = yearMonth.atDay(day);
             for (Appointment apt : apts) {
                 if(apt.getStart().toLocalDateTime().toLocalDate().equals(date)){
-                    dayButton.getStyleClass().add("button-green");
+                    dayButton.getStyleClass().add("green-button");
+                    System.out.println("Appointment found for day " + day);
                 }
                 else {
-                    dayButton.getStyleClass().add("button-red");
+                    dayButton.getStyleClass().add("red-button");
+                    System.out.println("No appointment found for day " + day);
                 }
             }
 
