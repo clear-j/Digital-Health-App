@@ -1,122 +1,109 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
-import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
-import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.BookingManager;
+import ac.uk.southampton.sddp.group45.application.TimeSlot;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
+import javafx.scene.input.MouseButton;
+import java.util.List;
+import java.util.Optional;
 
-// BookingController - Handles User Story #1, allows users to view and book appointments
 public class BookingController extends Controller {
+    @FXML private ListView<TimeSlot> slotListView;
+    @FXML private TextField patientNameField;
+    @FXML private ComboBox<String> appointmentTypeComboBox;
+    private BookingManager bookingManager;
 
-    @FXML
-    private ListView<Appointment> slotListView;
-
-    @FXML
-    private TextField patientNameField;
-
-    @FXML
-    private ComboBox<String> appointmentTypeComboBox;
-
-    private AppointmentModel appointmentModel;
-
-    // Constructor
-    public BookingController(ViewController viewController, APIController apiController, AppointmentModel appointmentModel) {
+    public BookingController(ViewController viewController, APIController apiController) {
         super(viewController, apiController);
-        this.appointmentModel = appointmentModel;
+        this.bookingManager = BookingManager.getInstance();
     }
 
     @Override
-    protected void load() {
-        patientNameField.setText(apiController.getUser().name());
+    protected void load() { refreshSlots(); }
 
-        appointmentModel.setValues(apiController.getAvailableAppointments());
-    }
-
-    // Called when FXML loads
     @FXML
     public void initialize() {
-        // Setup appointment types with ComboBox for better UX
+        patientNameField.setText("Patient User");
         appointmentTypeComboBox.setItems(FXCollections.observableArrayList(
-                "Initial Consultation",
-                "Follow-up Visit",
-                "STI Screening",
-                "Contraception Consultation",
-                "PrEP Assessment",
-                "General Check-up"
-        ));
+                "Initial Consultation", "Follow-up Visit", "STI Screening",
+                "Contraception Consultation", "PrEP Assessment", "General Check-up"));
         appointmentTypeComboBox.setValue("Initial Consultation");
+        refreshSlots();
 
-        slotListView.setItems(appointmentModel.availableAppointments());
+        // 双击时间段直接预约
+        slotListView.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY
+                    && event.getClickCount() == 2
+                    && slotListView.getSelectionModel().getSelectedItem() != null) {
+                onBookSlot();
+            }
+        });
     }
 
-    // Refresh the list of available slots
     @FXML
     private void refreshSlots() {
-        load();
+        List<TimeSlot> available = bookingManager.getAvailableSlots();
+        slotListView.setItems(FXCollections.observableArrayList(available));
+        if (available.isEmpty()) showAlert("Info", "No available slots at the moment.", Alert.AlertType.INFORMATION);
     }
 
-    // Book selected slot button handler
     @FXML
     private void onBookSlot() {
-        Appointment selected = slotListView.getSelectionModel().getSelectedItem();
+        TimeSlot selected = slotListView.getSelectionModel().getSelectedItem();
+        if (selected == null) { showAlert("Error", "Please select a time slot first", Alert.AlertType.WARNING); return; }
 
-        if (apiController.bookAppointment(selected.getId())) {
-            showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);
+        String patientName = patientNameField.getText().trim();
+        String type = appointmentTypeComboBox.getValue();
+        if (patientName.isEmpty() || type == null) { showAlert("Error", "Please fill in all fields", Alert.AlertType.ERROR); return; }
+
+        if (bookingManager.bookSlot(selected.getId(), patientName, type)) {
+            showAlert("Success", "Appointment Confirmed!\n\nPatient: " + patientName + "\nType: " + type +
+                    "\nDate: " + selected.formatDate() + "\nTime: " + selected.formatTimeOnly() +
+                    "\nDoctor: " + selected.getDoctorName(), Alert.AlertType.INFORMATION);
+            refreshSlots();
         } else {
-            showAlert("Error", "Booking failed", Alert.AlertType.ERROR);
+            showAlert("Error", "Booking failed. Please select another slot.", Alert.AlertType.ERROR);
+            refreshSlots();
         }
-
-        load();
     }
 
-    // View my bookings button handler
     @FXML
     private void onViewMyBookings() {
-        viewController.activateView("calendar");
+        String patientName = patientNameField.getText().trim();
+        List<TimeSlot> myBookings = bookingManager.getPatientBookings(patientName);
+        if (myBookings.isEmpty()) { showAlert("Info", "You have no bookings yet.", Alert.AlertType.INFORMATION); return; }
+
+        StringBuilder msg = new StringBuilder("Your Bookings:\n\n");
+        for (TimeSlot slot : myBookings) {
+            msg.append("- ").append(slot.formatDate()).append(" at ").append(slot.formatTimeOnly())
+                    .append(" with ").append(slot.getDoctorName()).append("\n  Type: ").append(slot.getType()).append("\n\n");
+        }
+        showAlert("My Bookings", msg.toString(), Alert.AlertType.INFORMATION);
     }
 
-    // Cancel booking button handler
     @FXML
     private void onCancelBooking() {
-//        String patientName = patientNameField.getText().trim();
-//        List<Appointment> myBookings = bookingManager.getPatientBookings(patientName);
-//
-//        if (myBookings.isEmpty()) {
-//            showAlert("Info", "You have no bookings to cancel.", Alert.AlertType.INFORMATION);
-//            return;
-//        }
-//
-//        // Show dialog to select which booking to cancel
-//        ChoiceDialog<Appointment> dialog = new ChoiceDialog<>(myBookings.get(0), myBookings);
-//        dialog.setTitle("Cancel Booking");
-//        dialog.setHeaderText("Select a booking to cancel:");
-//        dialog.setContentText("Booking:");
-//
-//        Optional<Appointment> result = dialog.showAndWait();
-//        result.ifPresent(slot -> {
-//            boolean success = bookingManager.cancelBooking(slot.getId());
-//            if (success) {
-//                showAlert("Success", "Booking cancelled successfully.", Alert.AlertType.INFORMATION);
-//                refreshSlots();
-//            } else {
-//                showAlert("Error", "Failed to cancel booking.", Alert.AlertType.ERROR);
-//            }
-//        });
+        String patientName = patientNameField.getText().trim();
+        List<TimeSlot> myBookings = bookingManager.getPatientBookings(patientName);
+        if (myBookings.isEmpty()) { showAlert("Info", "You have no bookings to cancel.", Alert.AlertType.INFORMATION); return; }
+
+        ChoiceDialog<TimeSlot> dialog = new ChoiceDialog<>(myBookings.get(0), myBookings);
+        dialog.setTitle("Cancel Booking");
+        dialog.setHeaderText("Select a booking to cancel:");
+        Optional<TimeSlot> result = dialog.showAndWait();
+        result.ifPresent(slot -> {
+            if (bookingManager.cancelBooking(slot.getId())) {
+                showAlert("Success", "Booking cancelled successfully.", Alert.AlertType.INFORMATION);
+                refreshSlots();
+            } else showAlert("Error", "Failed to cancel booking.", Alert.AlertType.ERROR);
+        });
     }
 
-    // Go back button handler
-    @FXML
-    private void onGoBack() {
-        viewController.activateView("home");
-    }
+    @FXML private void onGoBack() { viewController.activateView("home"); }
 
-    // Show alert dialog
     private void showAlert(String title, String content, Alert.AlertType type) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(content);
-        alert.showAndWait();
+        Alert alert = new Alert(type); alert.setTitle(title); alert.setHeaderText(null); alert.setContentText(content); alert.showAndWait();
     }
 }

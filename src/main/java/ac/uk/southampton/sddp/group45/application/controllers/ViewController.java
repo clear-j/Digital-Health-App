@@ -27,16 +27,22 @@ public class ViewController {
     }
 
     public void activateView(String name) {
-        if (!apiController.isAuthenticated() && !name.equals("login")) {
-            name = "login";
+        if (!name.equals("login") && !name.equals("register")) {
+            String token = apiController.getToken();
+            if (token == null || token.isEmpty()) {
+                System.out.println("[AUTH] No token, redirecting to login");
+                name = "login";
+            }
         }
 
         SceneControllerPair view = views.get(name);
-        stage.setScene(view.getScene());
-        view.getController().load();
-
-        stage.show();
-
-        prevScene = name;
+        if (view != null) {
+            stage.setScene(view.getScene());
+            view.getController().load();
+            stage.show();
+            prevScene = name;
+        } else {
+            System.err.println("[ERROR] View not found: " + name);
+        }
     }
 }
