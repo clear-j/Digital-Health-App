@@ -22,6 +22,12 @@ public class HomeController extends Controller {
     @FXML
     private Button bookingButton;
 
+    @FXML
+    private Button chatButton;
+
+    @FXML
+    private Button bookedAppointmentsButton;
+
     private final UserModel userModel;
 
     public HomeController(ViewController viewController, APIController apiController, UserModel userModel) {
@@ -33,8 +39,19 @@ public class HomeController extends Controller {
     @FXML
     private void initialize() {
         bookingButton.visibleProperty().bind(
-                Bindings.createBooleanBinding(() -> userModel.getType() == 0)
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
         );
+        bookingButton.managedProperty().bind(bookingButton.visibleProperty());
+
+        bookedAppointmentsButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
+        );
+        bookedAppointmentsButton.managedProperty().bind(bookedAppointmentsButton.visibleProperty());
+
+        availabilityButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
+        );
+        availabilityButton.managedProperty().bind(availabilityButton.visibleProperty());
     }
 
     @FXML
@@ -55,16 +72,12 @@ public class HomeController extends Controller {
     }
 
     @FXML
-    private void goToChatBooking() {
-        viewController.activateView("chat-booking");
-    }
-
-    @FXML
-    private void goToPreferences() {
-        viewController.activateView("preferences");
+    private void goToChat() {
+        viewController.activateView("chat");
     }
 
     public void load() {
         userModel.update();
+        System.out.println(userModel.getType());
     }
 }

@@ -33,6 +33,8 @@ public class BookingController extends Controller {
     protected void load() {
         appointmentModel.update();
         userModel.update();
+
+        appointmentModel.availableAppointments().stream().forEach(a -> System.out.println(a.getId()));
     }
 
     // Called when FXML loads

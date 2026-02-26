@@ -77,6 +77,7 @@ public class APIController {
     public List<Appointment> getAvailableAppointments() {
         try (Response response = makeGetRequest("/availableAppointments")) {
             String body = response.body().string();
+            System.out.println(body);
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
 
