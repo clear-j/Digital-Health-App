@@ -1,0 +1,108 @@
+.root {
+    -fx-background-color: #ecf0f1;
+}
+
+ListView {
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+}
+
+.title {
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-text-align: center;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+}
+
+.content {
+    -fx-padding: 20;
+}
+
+.button {
+    -fx-font-weight: bold;
+}
+
+.info {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+}
+
+.tag {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.green-button {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+}
+
+.blue-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.red-button {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+.gray-button {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+}
+
+.purple-button {
+    -fx-background-color: #9b59b6;
+    -fx-text-fill: white;
+}
+
+.nhs-btn-primary {
+    -fx-background-color: #005eb8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+}
+
+.nhs-btn-success {
+    -fx-background-color: #00703c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+}
+
+.nhs-btn-secondary-dark {
+    -fx-background-color: #003087;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+}
+
+.nhs-btn-outline {
+    -fx-background-color: white;
+    -fx-text-fill: #005eb8;
+    -fx-border-color: #005eb8;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.nhs-btn-utility {
+    -fx-background-color: #54585a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+}

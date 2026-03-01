@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,9 +26,7 @@ public class APIController {
             .create();
 
     private String token = null;
-
-    // Use school server URL
-    private final String API_BASE_URL = "http://svm00633.ecs.soton.ac.uk:8080";
+    private final String API_BASE_URL = "http://svm00633.ecs.soton.ac.uk:8081";
 
     public APIController() {
     }
@@ -45,283 +44,135 @@ public class APIController {
     }
 
     private Response makeGetRequest(String url) {
-        Request request = new Request.Builder()
-                .url(API_BASE_URL + url)
-                .header("Authorization", String.format("Bearer %s", token))
-                .build();
+        Request request = new Request.Builder().url(API_BASE_URL + url).header("Authorization", String.format("Bearer %s", token)).build();
 
         try {
+
             return client.newCall(request).execute();
         } catch (IOException e) {
-            System.err.println("[API] Connection error: " + e.getMessage());
-            return null;
+            throw new RuntimeException(e);
         }
     }
 
     private Response makePostRequest(String url, RequestBody body) {
-        Request request = new Request.Builder()
-                .url(API_BASE_URL + url)
-                .header("Authorization", String.format("Bearer %s", token))
-                .post(body)
-                .build();
+        Request request = new Request.Builder().url(API_BASE_URL + url).header("Authorization", String.format("Bearer %s", token)).post(body).build();
 
         try {
             return client.newCall(request).execute();
         } catch (IOException e) {
-            System.err.println("[API] Connection error: " + e.getMessage());
-            return null;
+            throw new RuntimeException(e);
         }
     }
 
-    private boolean isValidJson(String body, String startChar) {
-        return body != null && !body.trim().isEmpty() && body.trim().startsWith(startChar);
-    }
-
     public User getUser() {
-        try {
-            Response response = makeGetRequest("/user");
-            if (response == null) return null;
-
+        try (Response response = makeGetRequest("/user")) {
             String body = response.body().string();
-            response.close();
-
-            if (!response.isSuccessful() || !isValidJson(body, "{")) {
-                System.err.println("[API] getUser failed: " + body);
-                return null;
-            }
 
             return gson.fromJson(body, User.class);
-        } catch (Exception e) {
-            System.err.println("[API] getUser error: " + e.getMessage());
-            return null;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     public List<Appointment> getAvailableAppointments() {
-        try {
-            Response response = makeGetRequest("/availableAppointments");
-            if (response == null) return new ArrayList<>();
-
+        try (Response response = makeGetRequest("/availableAppointments")) {
             String body = response.body().string();
-            response.close();
-
-            if (!response.isSuccessful() || !isValidJson(body, "[")) {
-                return new ArrayList<>();
-            }
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
             return gson.fromJson(body, appointmentList);
-        } catch (Exception e) {
-            System.err.println("[API] getAvailableAppointments error: " + e.getMessage());
-            return new ArrayList<>();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     public List<Appointment> getAvailableAppointmentsByDate(Timestamp date) {
-        try {
-            Response response = makeGetRequest(String.format("/availableAppointmentsByDate?date=%s", date));
-            if (response == null) return new ArrayList<>();
-
+        try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
+                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
+                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
             String body = response.body().string();
-            response.close();
-
-            if (!response.isSuccessful() || !isValidJson(body, "[")) {
-                return new ArrayList<>();
-            }
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
             return gson.fromJson(body, appointmentList);
-        } catch (Exception e) {
-            System.err.println("[API] getAvailableAppointmentsByDate error: " + e.getMessage());
-            return new ArrayList<>();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     public List<Appointment> getAppointments() {
-        try {
-            Response response = makeGetRequest("/appointments");
-            if (response == null) return new ArrayList<>();
-
+        try (Response response = makeGetRequest("/appointments")) {
             String body = response.body().string();
-            response.close();
-
-            System.out.println("[API] getAppointments response: " + body);
-
-            if (!response.isSuccessful() || !isValidJson(body, "[")) {
-                return new ArrayList<>();
-            }
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
             return gson.fromJson(body, appointmentList);
-        } catch (Exception e) {
-            System.err.println("[API] getAppointments error: " + e.getMessage());
-            return new ArrayList<>();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     public boolean bookAppointment(Integer id) {
-        try {
-            RequestBody body = new FormBody.Builder()
-                    .add("id", String.valueOf(id))
-                    .build();
+        RequestBody body = new FormBody.Builder()
+                .add("id", String.valueOf(id))
+                .build();
 
-            Response response = makePostRequest("/bookAppointment", body);
-            if (response == null) return false;
+        Response response = makePostRequest("/bookAppointment", body);
+        response.close();
 
-            boolean success = response.isSuccessful();
-            response.close();
-            return success;
-        } catch (Exception e) {
-            System.err.println("[API] bookAppointment error: " + e.getMessage());
-            return false;
-        }
+        return response.isSuccessful();
     }
 
     public List<Appointment> getAppointmentsByDate(Timestamp date) {
-        try {
-            Response response = makeGetRequest(String.format("/appointmentsByDate?dateStart=%s&dateEnd=%s",
-                    Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
-                    Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))));
-            if (response == null) return new ArrayList<>();
-
+        try (Response response = makeGetRequest(String.format("/appointmentsByDate?dateStart=%s&dateEnd=%s",
+                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
+                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
             String body = response.body().string();
-            response.close();
-
-            if (!response.isSuccessful() || !isValidJson(body, "[")) {
-                return new ArrayList<>();
-            }
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
             return gson.fromJson(body, appointmentList);
-        } catch (Exception e) {
-            System.err.println("[API] getAppointmentsByDate error: " + e.getMessage());
-            return new ArrayList<>();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     public UserInfo getUserInfo() {
-        try {
-            Response response = makeGetRequest("/userinfo");
-            if (response == null) return null;
-
+        try (Response response = makeGetRequest("/userinfo")) {
             String body = response.body().string();
-            response.close();
-
-            if (!response.isSuccessful() || !isValidJson(body, "{")) {
-                System.err.println("[API] getUserInfo failed: " + body);
-                return null;
-            }
 
             return gson.fromJson(body, UserInfo.class);
-        } catch (Exception e) {
-            System.err.println("[API] getUserInfo error: " + e.getMessage());
-            return null;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     public boolean registerUser(String nhsNumber) {
-        try {
-            RequestBody body = new FormBody.Builder()
-                    .add("nhsNumber", nhsNumber)
-                    .build();
+        RequestBody body = new FormBody.Builder()
+                .add("nhsNumber", nhsNumber)
+                .build();
 
-            Response response = makePostRequest("/register", body);
-            if (response == null) return false;
+        Response response = makePostRequest("/register", body);
+        response.close();
 
-            boolean success = response.isSuccessful();
-            response.close();
-            return success;
-        } catch (Exception e) {
-            System.err.println("[API] registerUser error: " + e.getMessage());
-            return false;
-        }
+        return response.isSuccessful();
+    }
+
+    public boolean addAppointment(Timestamp start, Integer duration) {
+        RequestBody body = new FormBody.Builder()
+                .add("start", start.toString())
+                .add("duration", String.valueOf(duration))
+                .build();
+
+        Response response = makePostRequest("/addAppointment", body);
+        response.close();
+
+        return response.isSuccessful();
     }
 
     public boolean isAuthenticated() {
-        if (token == null || token.isEmpty()) {
-            return false;
-        }
-        try {
-            Response response = makeGetRequest("/user");
-            if (response == null) return false;
-
-            boolean success = response.isSuccessful();
-            response.close();
-            return success;
-        } catch (Exception e) {
-            System.err.println("[API] isAuthenticated error: " + e.getMessage());
-            return false;
-        }
-    }
-
-    /**
-     * Add a new availability slot (for clinicians) - User Story #5
-     * @param start Start timestamp of the slot
-     * @param durationMinutes Duration in minutes
-     * @return true if added successfully
-     */
-    public boolean addAvailability(Timestamp start, int durationMinutes) {
-        try {
-            RequestBody body = new FormBody.Builder()
-                    .add("start", start.toString())
-                    .add("duration", String.valueOf(durationMinutes))
-                    .build();
-
-            Response response = makePostRequest("/addAvailability", body);
-            if (response == null) return false;
-
-            boolean success = response.isSuccessful();
-            response.close();
-            return success;
-        } catch (Exception e) {
-            System.err.println("[API] addAvailability error: " + e.getMessage());
-            return false;
+        try (Response response = makeGetRequest("/user")) {
+            return response.isSuccessful();
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

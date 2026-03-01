@@ -2,13 +2,60 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Label?>
+<?import java.lang.String?>
+<?import java.net.URL?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.LoginController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<VBox spacing="0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ac.uk.southampton.sddp.group45.application.controllers.LoginController"
+      style="-fx-background-color: #f0f4f8;">
+    <stylesheets>
+        <URL value="@global-style.css" />
+    </stylesheets>
 
-    <Button text="Login" onMouseClicked="#login"/>
+    <!-- Top Nav -->
+    <HBox style="-fx-background-color: #005eb8; -fx-padding: 14 20 14 20;">
+        <Label text="Sexual Health Clinic"
+               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+    </HBox>
+
+    <VBox spacing="20" alignment="CENTER" style="-fx-padding: 40 30 40 30;">
+
+        <!-- App Icon -->
+        <Label text="+"
+               style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: white;
+                      -fx-background-color: #005eb8; -fx-background-radius: 50%;
+                      -fx-min-width: 70; -fx-min-height: 70;
+                      -fx-alignment: CENTER;"/>
+
+        <Label text="Sexual Health Clinic"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Label text="Confidential care, when you need it"
+               style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+
+        <!-- Privacy Notice -->
+        <VBox style="-fx-background-color: #e8f0fe; -fx-border-color: #005eb8;
+                     -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;
+                     -fx-padding: 12 14 12 14;" spacing="4">
+            <Label text="Your privacy is protected"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #003087;"/>
+            <Label text="All information is confidential and securely stored"
+                   style="-fx-font-size: 11px; -fx-text-fill: #005eb8;" wrapText="true"/>
+        </VBox>
+
+        <Button text="Sign in with your account" onMouseClicked="#login"
+                maxWidth="Infinity" prefHeight="46"
+                style="-fx-background-color: #005eb8; -fx-text-fill: white;
+                       -fx-font-size: 14px; -fx-font-weight: bold;
+                       -fx-background-radius: 8;">
+            <styleClass>
+                <String fx:value="button" />
+            </styleClass>
+        </Button>
+
+        <Label text="Please proceed to our secure portal to log in or register"
+               style="-fx-font-size: 10px; -fx-text-fill: #95a5a6;"/>
+    </VBox>
 </VBox>

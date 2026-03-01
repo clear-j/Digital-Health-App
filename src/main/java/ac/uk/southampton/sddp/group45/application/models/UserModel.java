@@ -1,5 +1,6 @@
 package ac.uk.southampton.sddp.group45.application.models;
 
+import ac.uk.southampton.sddp.group45.application.controllers.APIController;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
 import javafx.beans.property.IntegerProperty;
@@ -7,12 +8,16 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
-public class UserModel implements Model {
+public class UserModel extends Model {
     private final StringProperty id = new SimpleStringProperty();
     private final StringProperty name = new SimpleStringProperty();
     private final StringProperty email = new SimpleStringProperty();
     private final IntegerProperty type = new SimpleIntegerProperty();
     private final StringProperty nhsNumber = new SimpleStringProperty();
+
+    public UserModel(APIController apiController) {
+        super(apiController);
+    }
 
     public String getId() {
         return id.get();
@@ -74,11 +79,10 @@ public class UserModel implements Model {
         this.nhsNumber.set(nhsNumber);
     }
 
-    /**
-     * Set model properties based on a {@link User} instance
-     * @param user User object to set properties from
-     */
-    public void setValues(User user, UserInfo userInfo) {
+    public void update() {
+        User user = apiController.getUser();
+        UserInfo userInfo = apiController.getUserInfo();
+
         id.set(user.id());
         name.set(user.name());
         email.set(user.email());

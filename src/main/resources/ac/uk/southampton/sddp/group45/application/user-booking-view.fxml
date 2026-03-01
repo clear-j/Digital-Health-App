@@ -5,101 +5,81 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
+<?import java.net.URL?>
+<?import java.lang.String?>
 
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="ac.uk.southampton.sddp.group45.application.controllers.BookingController"
       spacing="0" style="-fx-background-color: #f0f4f8;">
+    <stylesheets>
+        <URL value="@global-style.css" />
+    </stylesheets>
 
-    <!-- TOP NAV BAR -->
-    <HBox style="-fx-background-color: #005eb8; -fx-padding: 12 16 12 16;"
-          alignment="CENTER_LEFT" spacing="10">
-        <Button text="Back" onAction="#onGoBack"
-                style="-fx-background-color: transparent; -fx-text-fill: white;
-                       -fx-font-size: 12px; -fx-border-color: white;
-                       -fx-border-radius: 4; -fx-padding: 4 10 4 10;"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <Label text="Book an Appointment"
-               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white;"/>
-        <Region HBox.hgrow="ALWAYS"/>
-    </HBox>
+    <fx:include source="menu-view.fxml" />
 
-    <!-- MAIN CONTENT -->
     <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
 
-        <!-- Appointment Details Card -->
+        <Label text="Book Appointment"
+               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Separator prefWidth="420"/>
+
         <VBox style="-fx-background-color: white; -fx-border-color: #dce3ec;
                      -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
                      -fx-padding: 14 16 14 16;" spacing="12">
-
             <Label text="APPOINTMENT DETAILS"
                    style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
 
             <GridPane hgap="10" vgap="10">
                 <columnConstraints>
-                    <ColumnConstraints minWidth="130"/>
-                    <ColumnConstraints minWidth="220"/>
+                    <ColumnConstraints minWidth="140"/>
+                    <ColumnConstraints minWidth="260"/>
                 </columnConstraints>
 
                 <Label text="Patient Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"
                        style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
-                <TextField fx:id="patientNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"
-                           promptText="Enter your name"
-                           style="-fx-border-radius: 4; -fx-background-radius: 4;
-                                  -fx-border-color: #dce3ec; -fx-border-width: 1;"/>
+                <Label fx:id="patientNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                       style="-fx-font-size: 12px; -fx-text-fill: #2c3e50;"/>
 
                 <Label text="Appointment Type:" GridPane.columnIndex="0" GridPane.rowIndex="1"
                        style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
                 <ComboBox fx:id="appointmentTypeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1"
-                          prefWidth="220"
-                          style="-fx-border-radius: 4; -fx-background-radius: 4;"/>
+                          prefWidth="260"/>
             </GridPane>
         </VBox>
 
-        <!-- Available Slots Card -->
         <VBox style="-fx-background-color: white; -fx-border-color: #dce3ec;
                      -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
                      -fx-padding: 14 16 14 16;" spacing="8">
-
             <Label text="AVAILABLE TIME SLOTS"
                    style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
             <Label text="Select a time slot from the list below"
                    style="-fx-font-size: 11px; -fx-text-fill: #95a5a6;"/>
-
-            <ListView fx:id="slotListView" prefHeight="180"
-                      style="-fx-border-color: #dce3ec; -fx-border-width: 1;
-                             -fx-border-radius: 4; -fx-background-radius: 4;"/>
+            <ListView fx:id="slotListView" prefHeight="200" prefWidth="420"/>
         </VBox>
 
-        <!-- Action Buttons -->
-        <Button text="Book Selected Slot" onAction="#onBookSlot"
-                maxWidth="Infinity" prefHeight="46"
-                style="-fx-background-color: #005eb8; -fx-text-fill: white;
-                       -fx-font-size: 14px; -fx-font-weight: bold;
-                       -fx-background-radius: 8;"/>
-
         <HBox spacing="10">
+            <Button text="Book Selected" onAction="#onBookSlot"
+                    prefHeight="38" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                    style="-fx-background-color: #005eb8; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 6;">
+                <styleClass><String fx:value="button"/></styleClass>
+            </Button>
             <Button text="Refresh List" onAction="#refreshSlots"
                     prefHeight="38" HBox.hgrow="ALWAYS" maxWidth="Infinity"
                     style="-fx-background-color: #00703c; -fx-text-fill: white;
-                           -fx-font-size: 12px; -fx-font-weight: bold;
-                           -fx-background-radius: 6;"/>
+                           -fx-font-weight: bold; -fx-background-radius: 6;">
+                <styleClass><String fx:value="button"/></styleClass>
+            </Button>
             <Button text="My Bookings" onAction="#onViewMyBookings"
                     prefHeight="38" HBox.hgrow="ALWAYS" maxWidth="Infinity"
                     style="-fx-background-color: #4a4a8a; -fx-text-fill: white;
-                           -fx-font-size: 12px; -fx-font-weight: bold;
-                           -fx-background-radius: 6;"/>
-            <Button text="Cancel Booking" onAction="#onCancelBooking"
-                    prefHeight="38" HBox.hgrow="ALWAYS" maxWidth="Infinity"
-                    style="-fx-background-color: #c0392b; -fx-text-fill: white;
-                           -fx-font-size: 12px; -fx-font-weight: bold;
-                           -fx-background-radius: 6;"/>
+                           -fx-font-weight: bold; -fx-background-radius: 6;">
+                <styleClass><String fx:value="button"/></styleClass>
+            </Button>
         </HBox>
-
     </VBox>
 </VBox>

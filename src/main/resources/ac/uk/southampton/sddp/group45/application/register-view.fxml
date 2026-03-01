@@ -1,18 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import java.net.URL?>
 
-<?import javafx.scene.text.Text?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.RegisterController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ac.uk.southampton.sddp.group45.application.controllers.RegisterController"
+      spacing="0" style="-fx-background-color: #f0f4f8;">
+    <stylesheets>
+        <URL value="@global-style.css" />
+    </stylesheets>
 
-    <Text text="NHS Number" />
-    <TextField fx:id="nhsNumber" />
+    <!-- TOP NAV BAR -->
+    <HBox style="-fx-background-color: #005eb8; -fx-padding: 14 20 14 20;">
+        <Label text="Sexual Health Clinic"
+               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+    </HBox>
 
-    <Button text="Submit" onMouseClicked="#register" />
+    <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
+
+        <Label text="Complete Registration"
+               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Separator/>
+
+        <!-- Info Notice -->
+        <VBox style="-fx-background-color: #e8f0fe; -fx-border-color: #005eb8;
+                     -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;
+                     -fx-padding: 12 14 12 14;" spacing="4">
+            <Label text="One-time setup required"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #003087;"/>
+            <Label text="Please provide your NHS number and gender to complete your registration."
+                   style="-fx-font-size: 11px; -fx-text-fill: #005eb8;" wrapText="true"/>
+        </VBox>
+
+        <!-- Form Card -->
+        <VBox style="-fx-background-color: white; -fx-border-color: #dce3ec;
+                     -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
+                     -fx-padding: 14 16 14 16;" spacing="12">
+            <Label text="YOUR DETAILS"
+                   style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+
+            <Label text="NHS Number:"
+                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            <TextField fx:id="nhsNumber" promptText="Enter your NHS number"
+                       style="-fx-border-color: #dce3ec; -fx-border-width: 1;
+                              -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+            <Label text="Gender Identity:"
+                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            <ComboBox fx:id="genderSelection" promptText="Please select your gender identity"
+                      maxWidth="Infinity"/>
+        </VBox>
+
+        <Button text="Complete Registration" onAction="#register"
+                maxWidth="Infinity" prefHeight="46"
+                style="-fx-background-color: #005eb8; -fx-text-fill: white;
+                       -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+
+        <Label text="Your information is stored securely and privately"
+               style="-fx-font-size: 10px; -fx-text-fill: #95a5a6; -fx-font-style: italic;"/>
+    </VBox>
 </VBox>
