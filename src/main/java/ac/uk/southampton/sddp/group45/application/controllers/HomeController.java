@@ -76,7 +76,9 @@ public class HomeController extends Controller {
         viewController.activateView("chat");
     }
 
-    public void load() {
+    protected void load() {
         userModel.update();
     }
+
+    protected void unload() {}
 }

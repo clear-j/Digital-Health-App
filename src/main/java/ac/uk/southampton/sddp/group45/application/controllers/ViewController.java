@@ -37,6 +37,10 @@ public class ViewController {
             name = "login";
         }
 
+        if (currentScene != null) {
+            views.get(currentScene).getController().unload();
+        }
+
         prevScene.add(currentScene);
         currentScene = name;
 

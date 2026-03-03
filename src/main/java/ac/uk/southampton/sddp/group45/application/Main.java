@@ -43,7 +43,7 @@ public class Main extends Application {
             } else if (type == CalendarController.class) {
                 return new CalendarController(viewController, apiController);
             } else if (type == ChatController.class) {
-                return new ChatController(viewController, apiController);
+                return new ChatController(viewController, apiController, userModel, appointmentModel);
             } else {
                 try {
                     return type.getConstructor().newInstance();

@@ -6,6 +6,14 @@ import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import okhttp3.*;
+import org.jspecify.annotations.Nullable;
+import org.springframework.messaging.converter.JacksonJsonMessageConverter;
+import org.springframework.messaging.converter.StringMessageConverter;
+import org.springframework.messaging.simp.stomp.*;
+import org.springframework.web.socket.WebSocketHttpHeaders;
+import org.springframework.web.socket.client.WebSocketClient;
+import org.springframework.web.socket.client.standard.StandardWebSocketClient;
+import org.springframework.web.socket.messaging.WebSocketStompClient;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -17,7 +25,9 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 public class APIController {
     private final OkHttpClient client = new OkHttpClient();
@@ -177,9 +187,35 @@ public class APIController {
         return response.isSuccessful();
     }
 
+    public Appointment getActiveAppointment() {
+        try (Response response = makeGetRequest("/activeAppointment")) {
+            String body = response.body().string();
+
+            if (response.body().contentLength() == 0) {
+                return null;
+            }
+
+            return gson.fromJson(body, Appointment.class);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public boolean isAuthenticated() {
         try (Response response = makeGetRequest("/user")) {
             return response.isSuccessful();
         }
+    }
+
+    public StompSession connectWebsocket() {
+        WebSocketClient webSocketClient = new StandardWebSocketClient();
+        WebSocketStompClient webSocketStompClient = new WebSocketStompClient(webSocketClient);
+        webSocketStompClient.setMessageConverter(new JacksonJsonMessageConverter());
+
+        StompHeaders connectHeaders = new StompHeaders();
+        connectHeaders.add("Authorization", "Bearer " + token);
+
+        String url = "ws://127.0.0.1:8081/ws";
+        return webSocketStompClient.connectAsync(url, new WebSocketHttpHeaders(), connectHeaders, new StompSessionHandlerAdapter() {}).join();
     }
 }

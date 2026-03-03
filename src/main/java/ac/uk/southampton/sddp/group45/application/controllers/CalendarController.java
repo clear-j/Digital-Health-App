@@ -131,4 +131,6 @@ public class CalendarController extends Controller{
         fillCalendar(selectedMonth);
         updateInfo(selectedMonth, selectedDay);
     }
+
+    protected void unload() {}
 }

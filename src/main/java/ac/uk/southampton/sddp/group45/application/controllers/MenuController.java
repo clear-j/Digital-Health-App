@@ -29,7 +29,9 @@ public class MenuController extends Controller {
         viewController.back();
     }
 
-    public void load() {
+    @Override
+    public void load() {}
 
-    }
+    @Override
+    protected void unload() {}
 }

@@ -9,9 +9,10 @@ public class LoginController extends Controller {
     }
 
     @Override
-    protected void load() {
+    protected void load() {}
 
-    }
+    @Override
+    protected void unload() {}
 
     @FXML
     private void login() throws NoSuchAlgorithmException {

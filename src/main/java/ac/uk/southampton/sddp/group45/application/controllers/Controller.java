@@ -10,4 +10,6 @@ public abstract class Controller {
     }
 
     protected abstract void load();
+
+    protected abstract void unload();
 }
