@@ -1,7 +1,5 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
-import java.sql.Time;
-import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
@@ -17,14 +15,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 
 public class CalendarController extends Controller{
-
-    public CalendarController(ViewController viewController, APIController apiController) {
-        super(viewController, apiController);
-    }
-
     @FXML
     private Label monthLabel;
 
@@ -40,6 +32,10 @@ public class CalendarController extends Controller{
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
+    public CalendarController(ViewController viewController, APIController apiController) {
+        super(viewController, apiController);
+    }
+
     @FXML
     private void initialize(){
         fillCalendar(selectedMonth);
@@ -48,7 +44,6 @@ public class CalendarController extends Controller{
     @FXML
     private void prevMonth(){
         // Turn calendar back a month
-
         selectedMonth = selectedMonth.minusMonths(1);
         selectedDay = 1;
         fillCalendar(selectedMonth);
@@ -58,7 +53,6 @@ public class CalendarController extends Controller{
     @FXML
     private void nextMonth(){
         // Turn calendar forward a month
-
         selectedMonth = selectedMonth.plusMonths(1);
         selectedDay = 1;
         fillCalendar(selectedMonth);
@@ -67,8 +61,6 @@ public class CalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-
-
         List<Appointment> apts = apiController.getAppointments();
         if (apts == null) apts = new ArrayList<>();
 
@@ -101,14 +93,13 @@ public class CalendarController extends Controller{
 
             LocalDate date = yearMonth.atDay(day);
             for (Appointment apt : apts) {
-                if(apt.getStart().toLocalDateTime().toLocalDate().equals(date)){
+                if(apt.getStart().toLocalDate().equals(date)){
                     dayButton.getStyleClass().add("green-button");
-                    System.out.println("Appointment found for day " + day);
                 }
-                else {
-                    dayButton.getStyleClass().add("red-button");
-                    System.out.println("No appointment found for day " + day);
-                }
+            }
+
+            if (!dayButton.getStyleClass().contains("green-button")) {
+                dayButton.getStyleClass().add("red-button");
             }
 
             dayButton.setOnAction(_ -> {
@@ -129,7 +120,7 @@ public class CalendarController extends Controller{
 
         appointments.getItems().clear();
 
-        Timestamp date = Timestamp.valueOf(LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0));
+        LocalDateTime date = LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0);
 
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
 

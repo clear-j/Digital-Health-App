@@ -78,6 +78,5 @@ public class HomeController extends Controller {
 
     public void load() {
         userModel.update();
-        System.out.println(userModel.getType());
     }
 }

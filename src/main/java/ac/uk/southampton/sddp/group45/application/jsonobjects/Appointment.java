@@ -3,6 +3,7 @@ package ac.uk.southampton.sddp.group45.application.jsonobjects;
 import java.sql.Date;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 public class Appointment {
     private Integer id;
@@ -11,15 +12,15 @@ public class Appointment {
 
     private String patientId;
 
-    private Timestamp start;
+    private LocalDateTime start;
 
     private Integer duration;
 
-    public Timestamp getStart() {
+    public LocalDateTime getStart() {
         return start;
     }
 
-    public void setStart(Timestamp start) {
+    public void setStart(LocalDateTime start) {
         this.start = start;
     }
 

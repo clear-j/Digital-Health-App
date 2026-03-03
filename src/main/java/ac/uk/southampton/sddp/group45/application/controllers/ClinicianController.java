@@ -105,7 +105,7 @@ public class ClinicianController extends Controller {
 
         LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
 
-        if (apiController.addAppointment(Timestamp.valueOf(startDateTime), (int) MINUTES.between(startTime, endTime))) {
+        if (apiController.addAppointment(startDateTime, (int) MINUTES.between(startTime, endTime))) {
             showAlert("Success", "Appointment successfully added", Alert.AlertType.INFORMATION);
         } else {
             showAlert("Failure", "Appointment could not be added", Alert.AlertType.ERROR);

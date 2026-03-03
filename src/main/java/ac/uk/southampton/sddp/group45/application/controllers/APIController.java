@@ -3,8 +3,7 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import okhttp3.*;
 
@@ -12,8 +11,10 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -22,11 +23,17 @@ public class APIController {
     private final OkHttpClient client = new OkHttpClient();
     private final AuthenticationController authentication = new AuthenticationController();
     private final Gson gson = new GsonBuilder()
+            .registerTypeAdapter(LocalDateTime.class, new JsonDeserializer<LocalDateTime>() {
+                @Override
+                public LocalDateTime deserialize(JsonElement json, Type type, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
+                    return LocalDateTime.parse(json.getAsString());
+                }
+            })
             .setPrettyPrinting()
             .create();
 
     private String token = null;
-    private final String API_BASE_URL = "http://svm00633.ecs.soton.ac.uk:8081";
+    private final String API_BASE_URL = "http://127.0.0.1:8081";
 
     public APIController() {
     }
@@ -77,7 +84,6 @@ public class APIController {
     public List<Appointment> getAvailableAppointments() {
         try (Response response = makeGetRequest("/availableAppointments")) {
             String body = response.body().string();
-            System.out.println(body);
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
 
@@ -124,10 +130,10 @@ public class APIController {
         return response.isSuccessful();
     }
 
-    public List<Appointment> getAppointmentsByDate(Timestamp date) {
+    public List<Appointment> getAppointmentsByDate(LocalDateTime date) {
         try (Response response = makeGetRequest(String.format("/appointmentsByDate?dateStart=%s&dateEnd=%s",
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
+                date.toLocalDate().atStartOfDay(),
+                date.toLocalDate().atTime(LocalTime.MAX)))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -139,7 +145,7 @@ public class APIController {
     }
 
     public UserInfo getUserInfo() {
-        try (Response response = makeGetRequest("/userinfo")) {
+        try (Response response = makeGetRequest("/userInfo")) {
             String body = response.body().string();
 
             return gson.fromJson(body, UserInfo.class);
@@ -159,7 +165,7 @@ public class APIController {
         return response.isSuccessful();
     }
 
-    public boolean addAppointment(Timestamp start, Integer duration) {
+    public boolean addAppointment(LocalDateTime start, Integer duration) {
         RequestBody body = new FormBody.Builder()
                 .add("start", start.toString())
                 .add("duration", String.valueOf(duration))
