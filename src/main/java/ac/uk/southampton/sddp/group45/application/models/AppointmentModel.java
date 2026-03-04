@@ -5,6 +5,7 @@ import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class AppointmentModel extends Model {
@@ -23,5 +24,16 @@ public class AppointmentModel extends Model {
 
         availableAppointments.clear();
         availableAppointments.addAll(appointments);
+    }
+
+    public void updateByDate(LocalDate date) {
+        List<Appointment> appointments = apiController.getAvailableAppointmentsByDate(date);
+
+        availableAppointments.clear();
+        availableAppointments.addAll(appointments);
+    }
+
+    public void clear() {
+        availableAppointments.clear();
     }
 }

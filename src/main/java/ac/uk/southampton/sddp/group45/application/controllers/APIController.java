@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Timestamp;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -26,7 +27,8 @@ public class APIController {
             .create();
 
     private String token = null;
-    private final String API_BASE_URL = "http://svm00633.ecs.soton.ac.uk:8081";
+    //private final String API_BASE_URL = "http://svm00633.ecs.soton.ac.uk:8081";
+    private final String API_BASE_URL = "http://127.0.0.1:8081";
 
     public APIController() {
     }
@@ -86,10 +88,10 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getAvailableAppointmentsByDate(Timestamp date) {
+    public List<Appointment> getAvailableAppointmentsByDate(LocalDate date) {
         try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
+                Timestamp.valueOf(date.atStartOfDay()),
+                Timestamp.valueOf(date.atTime(LocalTime.MAX))))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();

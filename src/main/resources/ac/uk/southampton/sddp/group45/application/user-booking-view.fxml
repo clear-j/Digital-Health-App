@@ -5,7 +5,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.GridPane?>
@@ -13,6 +12,7 @@
 
 <?import java.net.URL?>
 <?import java.lang.String?>
+<?import javafx.scene.control.DatePicker?>
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.BookingController">
     <stylesheets>
         <URL value="@global-style.css" />
@@ -36,6 +36,8 @@
             <Label text="Appointment Type:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="tag"/>
             <ComboBox fx:id="appointmentTypeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="260"/>
         </GridPane>
+
+        <DatePicker fx:id="datePicker" onAction="#getDate" />
 
         <Label text="Available Time Slots:" styleClass="tag"/>
         <Label text="Select a time slot from the list below" styleClass="info"/>

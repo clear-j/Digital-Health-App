@@ -7,8 +7,6 @@ import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
@@ -43,6 +41,10 @@ public class Main extends Application {
                 return new ClinicianController(viewController, apiController, userModel);
             } else if (type == CalendarController.class) {
                 return new CalendarController(viewController, apiController);
+            } else if (type == PreferencesController.class) {
+                return new PreferencesController(viewController, apiController);
+            } else if (type == PatientInfoController.class) {
+                return new PatientInfoController(viewController, apiController);
             } else {
                 try {
                     return type.getConstructor().newInstance();
@@ -84,13 +86,16 @@ public class Main extends Application {
         calendarLoader.setControllerFactory(controllerFactory);
         viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 600), calendarLoader.getController()));
 
-        FXMLLoader chatBookingLoader = new FXMLLoader(getClass().getResource("chat-booking-view.fxml"));
-        chatBookingLoader.setControllerFactory(_ -> new ChatBookingController(viewController, apiController, appointmentModel));
-        viewController.addView("chat-booking", new SceneControllerPair(new Scene(chatBookingLoader.load(), 500, 400), chatBookingLoader.getController()));
 
         FXMLLoader preferencesLoader = new FXMLLoader(getClass().getResource("preferences-view.fxml"));
-        preferencesLoader.setControllerFactory(_ -> new PreferencesController(viewController, apiController));
+        preferencesLoader.setControllerFactory(controllerFactory);
         viewController.addView("preferences", new SceneControllerPair(new Scene(preferencesLoader.load(), 500, 400), preferencesLoader.getController()));
+
+
+        FXMLLoader patientInfoLoader = new FXMLLoader(getClass().getResource("patient-info-view.fxml"));
+        patientInfoLoader.setControllerFactory(controllerFactory);
+        viewController.addView("patient-info", new SceneControllerPair(new Scene(patientInfoLoader.load(), 500, 500), patientInfoLoader.getController()));
+
 
         // Send user to login page
         viewController.activateView("login");

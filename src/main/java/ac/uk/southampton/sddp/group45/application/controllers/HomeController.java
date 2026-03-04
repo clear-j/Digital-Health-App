@@ -55,14 +55,12 @@ public class HomeController extends Controller {
     }
 
     @FXML
-    private void goToChatBooking() {
-        viewController.activateView("chat-booking");
-    }
-
-    @FXML
     private void goToPreferences() {
         viewController.activateView("preferences");
     }
+
+    @FXML
+    private void goToPatientInfo() { viewController.activateView("patient-info"); }
 
     public void load() {
         userModel.update();
