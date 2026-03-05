@@ -26,10 +26,5 @@ public class PreferencesController extends Controller {
         System.out.println(patientInfo.getText());
     }
 
-    @FXML
-    private void goHome() {
-        viewController.activateView("home");
-    }
-
     public void load() {}
 }

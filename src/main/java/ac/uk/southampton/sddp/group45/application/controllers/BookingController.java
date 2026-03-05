@@ -97,6 +97,7 @@ public class BookingController extends Controller {
         alert.showAndWait();
     }
 
+    // Gets selected date and shows available appointments on that date
     @FXML
     protected void getDate() {
         LocalDate date = datePicker.getValue();
