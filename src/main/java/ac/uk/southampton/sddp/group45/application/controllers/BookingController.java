@@ -67,6 +67,12 @@ public class BookingController extends Controller {
     private void onBookSlot() {
         Appointment selected = slotListView.getSelectionModel().getSelectedItem();
 
+        // Prevent NPE if the user clicks 'Book' without picking a slot first
+        if (selected == null) {
+            showAlert("No Selection", "Please select a time slot first.", Alert.AlertType.WARNING);
+            return;
+        }
+
         if (apiController.bookAppointment(selected.getId())) {
             showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);
         } else {

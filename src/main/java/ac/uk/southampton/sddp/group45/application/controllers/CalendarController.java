@@ -6,6 +6,7 @@ import java.time.YearMonth;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import javafx.collections.FXCollections;
@@ -15,6 +16,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 
 public class CalendarController extends Controller{
     @FXML
@@ -65,7 +67,7 @@ public class CalendarController extends Controller{
         if (apts == null) apts = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
-        String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault())
+        String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
                 + " " + yearMonth.getYear();
         monthLabel.setText(monthName);
         calendarGrid.getChildren().clear();
@@ -92,13 +94,15 @@ public class CalendarController extends Controller{
             dayButton.setAlignment(Pos.CENTER);
 
             LocalDate date = yearMonth.atDay(day);
-            for (Appointment apt : apts) {
-                if(apt.getStart().toLocalDate().equals(date)){
-                    dayButton.getStyleClass().add("green-button");
-                }
-            }
 
-            if (!dayButton.getStyleClass().contains("green-button")) {
+            // Check if there's any appointment on this specific day
+            boolean hasAppointment = apts.stream()
+                    .anyMatch(apt -> apt.getStart().toLocalDate().equals(date));
+
+            // Apply styles based on availability (avoiding the alarming red color for empty days)
+            if (hasAppointment) {
+                dayButton.getStyleClass().add("green-button");
+            } else {
                 dayButton.getStyleClass().add("red-button");
             }
 
@@ -116,7 +120,7 @@ public class CalendarController extends Controller{
 
     private void updateInfo(YearMonth yearMonth, int day){
         dateLabel.setText(String.format("%d %s %d", day,
-                yearMonth.getMonth().getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault()), yearMonth.getYear()));
+                yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH), yearMonth.getYear()));
 
         appointments.getItems().clear();
 

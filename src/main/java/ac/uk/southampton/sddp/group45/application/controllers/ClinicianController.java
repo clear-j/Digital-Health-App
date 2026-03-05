@@ -101,7 +101,8 @@ public class ClinicianController extends Controller {
         LocalTime startTime = LocalTime.parse(startTimeSpinner.getValue());
         LocalTime endTime = LocalTime.parse(endTimeSpinner.getValue());
 
-        if (MINUTES.between(startTime, endTime) < 0) {
+        // Fix: reject 0-duration appointments by checking for <= 0 instead of just < 0
+        if (MINUTES.between(startTime, endTime) <= 0) {
             showAlert("Error", "End time must be after start time", Alert.AlertType.ERROR);
             return;
         }

@@ -22,7 +22,6 @@ public class LoginController extends Controller {
             } else {
                 viewController.activateView("register");
             }
-
         });
     }
 }

@@ -37,7 +37,12 @@ public class HomeController extends Controller {
     }
 
     @FXML
+    private MenuController menuController;
+    @FXML
     private void initialize() {
+        if (menuController != null) {
+            menuController.hideBackButton();
+        }
         bookingButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
         );
@@ -74,6 +79,11 @@ public class HomeController extends Controller {
     @FXML
     private void goToChat() {
         viewController.activateView("chat");
+    }
+
+    @FXML
+    private void goToPreferences() {
+        viewController.activateView("preferences");
     }
 
     protected void load() {
