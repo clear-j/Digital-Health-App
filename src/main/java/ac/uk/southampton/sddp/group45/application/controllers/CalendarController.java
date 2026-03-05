@@ -101,7 +101,7 @@ public class CalendarController extends Controller{
 
             LocalDate date = yearMonth.atDay(day);
             for (Appointment apt : apts) {
-                if(apt.getStart().toLocalDateTime().toLocalDate().equals(date)){
+                if(apt.getStart().toLocalDate().equals(date)){
                     dayButton.getStyleClass().add("green-button");
                     System.out.println("Appointment found for day " + day);
                 }
@@ -129,7 +129,7 @@ public class CalendarController extends Controller{
 
         appointments.getItems().clear();
 
-        Timestamp date = Timestamp.valueOf(LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0));
+        LocalDateTime date = LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0);
 
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
 

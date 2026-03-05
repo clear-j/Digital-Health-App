@@ -45,6 +45,8 @@ public class Main extends Application {
                 return new PreferencesController(viewController, apiController);
             } else if (type == PatientInfoController.class) {
                 return new PatientInfoController(viewController, apiController);
+            } else if (type == BookingControllerOld.class) {
+                return new BookingControllerOld(viewController, apiController, userModel, appointmentModel);
             } else {
                 try {
                     return type.getConstructor().newInstance();
@@ -95,6 +97,13 @@ public class Main extends Application {
         FXMLLoader patientInfoLoader = new FXMLLoader(getClass().getResource("patient-info-view.fxml"));
         patientInfoLoader.setControllerFactory(controllerFactory);
         viewController.addView("patient-info", new SceneControllerPair(new Scene(patientInfoLoader.load(), 500, 500), patientInfoLoader.getController()));
+
+
+
+        FXMLLoader userBookingLoaderOld = new FXMLLoader(getClass().getResource("user-booking-view-old.fxml"));
+        userBookingLoaderOld.setControllerFactory(controllerFactory);
+        viewController.addView("user-booking-old", new SceneControllerPair(new Scene(userBookingLoaderOld.load(), 500, 500), userBookingLoaderOld.getController()));
+
 
 
         // Send user to login page

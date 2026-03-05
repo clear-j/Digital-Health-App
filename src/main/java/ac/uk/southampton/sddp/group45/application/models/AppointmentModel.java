@@ -28,7 +28,6 @@ public class AppointmentModel extends Model {
 
     public void updateByDate(LocalDate date) {
         List<Appointment> appointments = apiController.getAvailableAppointmentsByDate(date);
-
         availableAppointments.clear();
         availableAppointments.addAll(appointments);
     }

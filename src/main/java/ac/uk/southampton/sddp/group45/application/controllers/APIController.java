@@ -3,8 +3,7 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import okhttp3.*;
 
@@ -23,6 +22,12 @@ public class APIController {
     private final OkHttpClient client = new OkHttpClient();
     private final AuthenticationController authentication = new AuthenticationController();
     private final Gson gson = new GsonBuilder()
+            .registerTypeAdapter(LocalDateTime.class, new JsonDeserializer<LocalDateTime>() {
+                @Override
+                public LocalDateTime deserialize(JsonElement json, Type type, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
+                    return LocalDateTime.parse(json.getAsString());
+                }
+            })
             .setPrettyPrinting()
             .create();
 
@@ -90,8 +95,8 @@ public class APIController {
 
     public List<Appointment> getAvailableAppointmentsByDate(LocalDate date) {
         try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                Timestamp.valueOf(date.atStartOfDay()),
-                Timestamp.valueOf(date.atTime(LocalTime.MAX))))) {
+                date.atStartOfDay(),
+                date.atTime(LocalTime.MAX)))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -125,10 +130,10 @@ public class APIController {
         return response.isSuccessful();
     }
 
-    public List<Appointment> getAppointmentsByDate(Timestamp date) {
+    public List<Appointment> getAppointmentsByDate(LocalDateTime date) {
         try (Response response = makeGetRequest(String.format("/appointmentsByDate?dateStart=%s&dateEnd=%s",
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
+                date.toLocalDate().atStartOfDay(),
+                date.toLocalDate().atTime(LocalTime.MAX)))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -160,7 +165,8 @@ public class APIController {
         return response.isSuccessful();
     }
 
-    public boolean addAppointment(Timestamp start, Integer duration) {
+    //Changing Timestamp to LocalDateTime
+    public boolean addAppointment(LocalDateTime start, Integer duration) {
         RequestBody body = new FormBody.Builder()
                 .add("start", start.toString())
                 .add("duration", String.valueOf(duration))
