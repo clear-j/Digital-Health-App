@@ -55,6 +55,9 @@ public class HomeController extends Controller {
     }
 
     @FXML
+    private void goToClinicianCalendar() { viewController.activateView("clinician-calendar");}
+
+    @FXML
     private void goToPreferences() {
         viewController.activateView("preferences");
     }

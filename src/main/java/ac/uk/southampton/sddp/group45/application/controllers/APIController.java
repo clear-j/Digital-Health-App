@@ -183,4 +183,30 @@ public class APIController {
             return response.isSuccessful();
         }
     }
+
+    public List<Appointment> getClinicianAppointments() {
+        try (Response response = makeGetRequest("/clinicianAppointments")) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<Appointment> getClinicianAppointmentsByDate(LocalDateTime date) {
+        try (Response response = makeGetRequest(String.format("/clinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
+                date.toLocalDate().atStartOfDay(),
+                date.toLocalDate().atTime(LocalTime.MAX)))) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

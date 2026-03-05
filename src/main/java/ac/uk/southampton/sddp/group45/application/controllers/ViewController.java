@@ -46,4 +46,9 @@ public class ViewController {
 
         stage.show();
     }
+
+    // Open second window with patient info
+    public void openView(String name, String id) {
+        Stage newStage = new Stage();
+    }
 }

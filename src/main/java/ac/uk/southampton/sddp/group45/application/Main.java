@@ -45,6 +45,8 @@ public class Main extends Application {
                 return new PreferencesController(viewController, apiController);
             } else if (type == PatientInfoController.class) {
                 return new PatientInfoController(viewController, apiController);
+            } else if (type == ClinicianCalendarController.class) {
+                return new ClinicianCalendarController(viewController, apiController);
             } else {
                 try {
                     return type.getConstructor().newInstance();
@@ -85,6 +87,11 @@ public class Main extends Application {
         FXMLLoader calendarLoader = new FXMLLoader(getClass().getResource("calendar-view.fxml"));
         calendarLoader.setControllerFactory(controllerFactory);
         viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 600), calendarLoader.getController()));
+
+
+        FXMLLoader clinicianCalendarLoader = new FXMLLoader(getClass().getResource("clinician-calendar-view.fxml"));
+        clinicianCalendarLoader.setControllerFactory(controllerFactory);
+        viewController.addView("clinician-calendar", new SceneControllerPair(new Scene(clinicianCalendarLoader.load(), 500,600), clinicianCalendarLoader.getController()));
 
 
         FXMLLoader preferencesLoader = new FXMLLoader(getClass().getResource("preferences-view.fxml"));
