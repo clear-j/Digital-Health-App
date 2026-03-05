@@ -28,6 +28,5 @@ public class AppointmentModel extends Model {
         availableAppointments.addAll(appointments);
 
         currentAppointment = apiController.getActiveAppointment();
-        System.out.println(currentAppointment);
     }
 }

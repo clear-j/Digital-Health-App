@@ -20,7 +20,7 @@
 
     <fx:include source="menu-view.fxml" />
     <VBox spacing="15" alignment="CENTER" styleClass="content">
-        <Label text="Book Appointment" styleClass="title"/>
+        <Label text="Chat" styleClass="title"/>
 
         <Separator prefWidth="420"/>
 

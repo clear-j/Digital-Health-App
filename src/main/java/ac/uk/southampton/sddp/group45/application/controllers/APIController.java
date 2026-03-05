@@ -146,6 +146,8 @@ public class APIController {
                 date.toLocalDate().atTime(LocalTime.MAX)))) {
             String body = response.body().string();
 
+            System.out.println(body);
+
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
 
             return gson.fromJson(body, appointmentList);
