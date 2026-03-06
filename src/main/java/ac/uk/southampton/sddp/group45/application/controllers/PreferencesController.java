@@ -47,4 +47,8 @@ public class PreferencesController extends Controller {
         alert.setContentText(content);
         alert.showAndWait();
     }
+
+    public void goHome() {
+        viewController.activateView("home");
+    }
 }

@@ -22,6 +22,11 @@ public class PatientInfoController extends Controller {
     @Override
     public void load() {}
 
+    @Override
+    protected void unload() {
+
+    }
+
     public void setPatientId(String id) {
         patientId = id;
     }

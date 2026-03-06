@@ -73,15 +73,7 @@ public class HomeController extends Controller {
         );
         preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
 
-        clinicianBookedAppointmentsButton.visibleProperty.bind(
-                Bindings.createBooleanBinding(() -> userModel.getType == 1, userModel.typeProperty())
-        );
-        clinicianBookedAppointmentsButton.managedProperty().bind(clinicianBookedAppointmentsButton.visibleProperty());
 
-        patientInfoButton.visibleProperty.bind(
-                Bindings.createBooleanBinding(() -> userModel.getType == 1, userModel.typeProperty())
-        );
-        patientInfoButton.managedProperty().bind(patientInfoButton.visibleProperty());
     }
 
     @FXML
