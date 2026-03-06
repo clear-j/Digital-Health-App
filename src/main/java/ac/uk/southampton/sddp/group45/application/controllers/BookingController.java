@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
 
+import java.time.LocalDate;
+
 // BookingController - Handles User Story #1, allows users to view and book appointments
 public class BookingController extends Controller {
 
@@ -18,6 +20,9 @@ public class BookingController extends Controller {
 
     @FXML
     private ComboBox<String> appointmentTypeComboBox;
+
+    @FXML
+    private DatePicker datePicker;
 
     private AppointmentModel appointmentModel;
     private UserModel userModel;
@@ -31,7 +36,8 @@ public class BookingController extends Controller {
 
     @Override
     protected void load() {
-        appointmentModel.update();
+        datePicker.setValue(null);
+        appointmentModel.clear();
         userModel.update();
     }
 
@@ -59,27 +65,24 @@ public class BookingController extends Controller {
     // Refresh the list of available slots
     @FXML
     private void refreshSlots() {
-        load();
+        getDate();
     }
 
     // Book selected slot button handler
     @FXML
     private void onBookSlot() {
         Appointment selected = slotListView.getSelectionModel().getSelectedItem();
-
-        // Prevent NPE if the user clicks 'Book' without picking a slot first
-        if (selected == null) {
-            showAlert("No Selection", "Please select a time slot first.", Alert.AlertType.WARNING);
-            return;
-        }
-
-        if (apiController.bookAppointment(selected.getId())) {
-            showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);
+        if (selected != null) {
+            if (apiController.bookAppointment(selected.getId())) {
+                showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);
+            } else {
+                showAlert("Error", "Booking failed", Alert.AlertType.ERROR);
+            }
         } else {
-            showAlert("Error", "Booking failed", Alert.AlertType.ERROR);
+            showAlert("Error", "Please select a booking slot", Alert.AlertType.ERROR);
         }
 
-        load();
+        getDate();
     }
 
     // View my bookings button handler
@@ -95,5 +98,14 @@ public class BookingController extends Controller {
         alert.setHeaderText(null);
         alert.setContentText(content);
         alert.showAndWait();
+    }
+
+    // Gets selected date and shows available appointments on that date
+    @FXML
+    private void getDate() {
+        LocalDate date = datePicker.getValue();
+        if (date != null) {
+            appointmentModel.updateByDate(date);
+        }
     }
 }

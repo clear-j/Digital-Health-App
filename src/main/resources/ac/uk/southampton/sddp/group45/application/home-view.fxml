@@ -40,12 +40,20 @@
                 maxWidth="Infinity" prefHeight="45"
                 styleClass="nhs-btn-outline"/>
 
+        <Button text="Booked Appointments" fx:id="clinicianBookedAppointmentsButton" onAction="#goToClinicianCalendar"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-outline"/>
+
         <Button text="Chat" fx:id="chatButton" onAction="#goToChat"
                 prefHeight="45"
                 maxWidth="Infinity"
                 styleClass="nhs-btn-primary"/>
 
         <Button text="Preferences" fx:id="preferencesButton" onMouseClicked="#goToPreferences"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-utility"/>
+
+        <Button text="Patient Info" fx:id="patientInfoButton" onAction="#goToPatientInfo"
                 maxWidth="Infinity" prefHeight="45"
                 styleClass="nhs-btn-utility"/>
 

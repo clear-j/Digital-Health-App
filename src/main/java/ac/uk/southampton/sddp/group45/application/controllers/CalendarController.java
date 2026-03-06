@@ -118,13 +118,14 @@ public class CalendarController extends Controller{
         }
     }
 
+    // Update information of day clicked
     private void updateInfo(YearMonth yearMonth, int day){
         dateLabel.setText(String.format("%d %s %d", day,
                 yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH), yearMonth.getYear()));
 
         appointments.getItems().clear();
 
-        LocalDateTime date = LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0);
+        LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
 

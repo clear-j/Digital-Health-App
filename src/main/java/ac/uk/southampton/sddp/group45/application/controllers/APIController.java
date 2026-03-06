@@ -19,10 +19,9 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Timestamp;
-import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -30,6 +29,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
 public class APIController {
+    // API and authentication setup
     private final OkHttpClient client = new OkHttpClient();
     private final AuthenticationController authentication = new AuthenticationController();
     private final Gson gson = new GsonBuilder()
@@ -43,11 +43,14 @@ public class APIController {
             .create();
 
     private String token = null;
+
+    // API URL
     private final String API_BASE_URL = "http://127.0.0.1:8081";
 
     public APIController() {
     }
 
+    // Authentication
     public CompletableFuture<Void> authenticate() throws NoSuchAlgorithmException {
         return authentication.oauthLogin().thenAccept(this::setToken);
     }
@@ -60,17 +63,18 @@ public class APIController {
         return token;
     }
 
+    // API request
     private Response makeGetRequest(String url) {
         Request request = new Request.Builder().url(API_BASE_URL + url).header("Authorization", String.format("Bearer %s", token)).build();
 
         try {
-
             return client.newCall(request).execute();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
+    // API input
     private Response makePostRequest(String url, RequestBody body) {
         Request request = new Request.Builder().url(API_BASE_URL + url).header("Authorization", String.format("Bearer %s", token)).post(body).build();
 
@@ -81,6 +85,7 @@ public class APIController {
         }
     }
 
+    // Current user
     public User getUser() {
         try (Response response = makeGetRequest("/user")) {
             String body = response.body().string();
@@ -91,6 +96,7 @@ public class APIController {
         }
     }
 
+    // Fetch all open appointments
     public List<Appointment> getAvailableAppointments() {
         try (Response response = makeGetRequest("/availableAppointments")) {
             String body = response.body().string();
@@ -103,10 +109,11 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getAvailableAppointmentsByDate(Timestamp date) {
+    // Fetch all open appointments for a specific date
+    public List<Appointment> getAvailableAppointmentsByDate(LocalDate date) {
         try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
+                date.atStartOfDay(),
+                date.atTime(LocalTime.MAX)))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -117,6 +124,7 @@ public class APIController {
         }
     }
 
+    // Fetch all appointments
     public List<Appointment> getAppointments() {
         try (Response response = makeGetRequest("/appointments")) {
             String body = response.body().string();
@@ -129,6 +137,7 @@ public class APIController {
         }
     }
 
+    // Book an appointment
     public boolean bookAppointment(Integer id) {
         RequestBody body = new FormBody.Builder()
                 .add("id", String.valueOf(id))
@@ -140,10 +149,11 @@ public class APIController {
         return response.isSuccessful();
     }
 
-    public List<Appointment> getAppointmentsByDate(LocalDateTime date) {
+    // Fetch all appointments for a specific date
+    public List<Appointment> getAppointmentsByDate(LocalDate date) {
         try (Response response = makeGetRequest(String.format("/appointmentsByDate?dateStart=%s&dateEnd=%s",
-                date.toLocalDate().atStartOfDay(),
-                date.toLocalDate().atTime(LocalTime.MAX)))) {
+                date.atStartOfDay(),
+                date.atTime(LocalTime.MAX)))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -154,6 +164,7 @@ public class APIController {
         }
     }
 
+    // Fetch user info
     public UserInfo getUserInfo() {
         try (Response response = makeGetRequest("/userInfo")) {
             String body = response.body().string();
@@ -164,6 +175,7 @@ public class APIController {
         }
     }
 
+    // Register user
     public boolean registerUser(String nhsNumber) {
         RequestBody body = new FormBody.Builder()
                 .add("nhsNumber", nhsNumber)
@@ -175,6 +187,8 @@ public class APIController {
         return response.isSuccessful();
     }
 
+
+    // Add an appointment
     public boolean addAppointment(LocalDateTime start, Integer duration) {
         RequestBody body = new FormBody.Builder()
                 .add("start", start.toString())
@@ -187,6 +201,7 @@ public class APIController {
         return response.isSuccessful();
     }
 
+    // Fetch a currently ongoing appointment
     public Appointment getActiveAppointment() {
         try (Response response = makeGetRequest("/activeAppointment")) {
             String body = response.body().string();
@@ -201,11 +216,93 @@ public class APIController {
         }
     }
 
+    // Fetch all booked clinician appointments
+    public List<Appointment> getBookedClinicianAppointments() {
+        try (Response response = makeGetRequest("/bookedClinicianAppointments")) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Fetch all booked clinician appointments for a specific date
+    public List<Appointment> getBookedClinicianAppointmentsByDate(LocalDate date) {
+        try (Response response = makeGetRequest(String.format("/bookedClinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
+                date.atStartOfDay(),
+                date.atTime(LocalTime.MAX)))) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Fetch all clinician appointments
+    public List<Appointment> getClinicianAppointments() {
+        try (Response response = makeGetRequest("/clinicianAppointments")) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Fetch all clinician appointments for a specific date
+    public List<Appointment> getClinicianAppointmentsByDate(LocalDate date) {
+        try (Response response = makeGetRequest(String.format("/clinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
+                date.atStartOfDay(),
+                date.atTime(LocalTime.MAX)))) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
     public boolean isAuthenticated() {
         try (Response response = makeGetRequest("/user")) {
             return response.isSuccessful();
         }
     }
+
+    public List<Appointment> getBookedClinicianAppointments() {
+        try (Response response = makeGetRequest("/bookedClinicianAppointments")) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<Appointment> getBookedClinicianAppointmentsByDate(LocalDate date) {
+        try (Response response = makeGetRequest(String.format("/bookedClinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
+                date.atStartOfDay(),
+                date.atTime(LocalTime.MAX)))) {
+            String body = response.body().string();
+
+            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
+
+            return gson.fromJson(body, appointmentList);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
     public StompSession connectWebsocket() {
         WebSocketClient webSocketClient = new StandardWebSocketClient();

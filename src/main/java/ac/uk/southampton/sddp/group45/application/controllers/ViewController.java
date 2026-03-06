@@ -1,6 +1,7 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.SceneControllerPair;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
@@ -56,5 +57,15 @@ public class ViewController {
         view.getController().load();
 
         stage.show();
+    }
+
+    // Open second window with patient info
+    // Currently non-functional
+    public void openPatientView(String id) {
+        Stage newStage = new Stage();
+
+        SceneControllerPair view = views.get("patient-info");
+        newStage.setScene(view.getScene());
+
     }
 }

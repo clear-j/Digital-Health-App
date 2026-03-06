@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import java.net.URL?>
 <?import java.lang.String?>
-
+<?import javafx.scene.control.DatePicker?>
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="ac.uk.southampton.sddp.group45.application.controllers.BookingController"
       spacing="0" style="-fx-background-color: #f0f4f8;">
@@ -43,7 +43,6 @@
                        style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
                 <Label fx:id="patientNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"
                        style="-fx-font-size: 12px; -fx-text-fill: #2c3e50;"/>
-
                 <Label text="Appointment Type:" GridPane.columnIndex="0" GridPane.rowIndex="1"
                        style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
                 <ComboBox fx:id="appointmentTypeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1"
@@ -54,6 +53,7 @@
         <VBox style="-fx-background-color: white; -fx-border-color: #dce3ec;
                      -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
                      -fx-padding: 14 16 14 16;" spacing="8">
+            <DatePicker fx:id="datePicker" onAction="#getDate" />
             <Label text="AVAILABLE TIME SLOTS"
                    style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
             <Label text="Select a time slot from the list below"
