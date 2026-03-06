@@ -279,30 +279,7 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getBookedClinicianAppointments() {
-        try (Response response = makeGetRequest("/bookedClinicianAppointments")) {
-            String body = response.body().string();
-
-            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
-
-            return gson.fromJson(body, appointmentList);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public List<Appointment> getBookedClinicianAppointmentsByDate(LocalDate date) {
-        try (Response response = makeGetRequest(String.format("/bookedClinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                date.atStartOfDay(),
-                date.atTime(LocalTime.MAX)))) {
-            String body = response.body().string();
-
-            Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
-
-            return gson.fromJson(body, appointmentList);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    
 
     public StompSession connectWebsocket() {
         WebSocketClient webSocketClient = new StandardWebSocketClient();
