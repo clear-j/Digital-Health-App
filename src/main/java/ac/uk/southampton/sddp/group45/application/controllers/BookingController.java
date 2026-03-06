@@ -73,6 +73,7 @@ public class BookingController extends Controller {
             return;
         }
 
+        // Notify of appointment booking
         if (apiController.bookAppointment(selected.getId())) {
             showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);
         } else {

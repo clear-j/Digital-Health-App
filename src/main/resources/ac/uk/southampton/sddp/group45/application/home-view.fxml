@@ -45,7 +45,7 @@
                 maxWidth="Infinity"
                 styleClass="nhs-btn-primary"/>
 
-        <Button text="Preferences" onMouseClicked="#goToPreferences"
+        <Button text="Preferences" fx:id="preferencesButton" onMouseClicked="#goToPreferences"
                 maxWidth="Infinity" prefHeight="45"
                 styleClass="nhs-btn-utility"/>
 

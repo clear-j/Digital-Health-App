@@ -23,6 +23,9 @@ public class HomeController extends Controller {
     private Button bookingButton;
 
     @FXML
+    private Button preferencesButton;
+
+    @FXML
     private Button chatButton;
 
     @FXML
@@ -43,6 +46,7 @@ public class HomeController extends Controller {
         if (menuController != null) {
             menuController.hideBackButton();
         }
+        // Set visibility of buttons based on user type
         bookingButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
         );
@@ -57,6 +61,11 @@ public class HomeController extends Controller {
                 Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
         );
         availabilityButton.managedProperty().bind(availabilityButton.visibleProperty());
+
+        preferencesButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
+        );
+        preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
     }
 
     @FXML

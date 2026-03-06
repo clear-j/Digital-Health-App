@@ -118,6 +118,7 @@ public class CalendarController extends Controller{
         }
     }
 
+    // Update information of day clicked
     private void updateInfo(YearMonth yearMonth, int day){
         dateLabel.setText(String.format("%d %s %d", day,
                 yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH), yearMonth.getYear()));
