@@ -41,6 +41,9 @@ public class BookingController extends Controller {
         userModel.update();
     }
 
+    @Override
+    protected void unload() {}
+
     // Called when FXML loads
     @FXML
     public void initialize() {

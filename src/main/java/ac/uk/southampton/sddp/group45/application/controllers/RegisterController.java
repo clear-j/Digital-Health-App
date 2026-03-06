@@ -37,5 +37,9 @@ public class RegisterController extends Controller {
         genderSelection.setItems(genderOptions);
     }
 
-    public void load() {}
+    @Override
+    protected void load() {}
+
+    @Override
+    protected void unload() {}
 }

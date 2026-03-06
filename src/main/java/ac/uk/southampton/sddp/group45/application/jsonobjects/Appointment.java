@@ -16,6 +16,10 @@ public class Appointment {
 
     private Integer duration;
 
+    private User physician;
+
+    private User patient;
+
     public LocalDateTime getStart() {
         return start;
     }
@@ -56,7 +60,23 @@ public class Appointment {
         this.duration = duration;
     }
 
+    public User getPhysician() {
+        return physician;
+    }
+
+    public void setPhysician(User physician) {
+        this.physician = physician;
+    }
+
+    public User getPatient() {
+        return patient;
+    }
+
+    public void setPatient(User patient) {
+        this.patient = patient;
+    }
+
     public String toString() {
-        return start.toString() + " - " + duration + " - " + physicianId;
+        return physician.name()+ " - " + start + " - " + duration;
     }
 }

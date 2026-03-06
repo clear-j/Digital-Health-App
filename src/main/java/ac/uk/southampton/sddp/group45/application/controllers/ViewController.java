@@ -25,17 +25,28 @@ public class ViewController {
     }
 
     public void back() {
-        if (views.containsKey(prevScene.getLast()) && !prevScene.getLast().equals("login")) {
-            activateView(prevScene.getLast());
-            if (prevScene.size() > 2) {
-                prevScene.subList(prevScene.size() - 2, prevScene.size()).clear();
-            }
+        if (prevScene.isEmpty()) return;
+
+        // Remove current from history, don't add to history again
+        String target = prevScene.getLast();
+        prevScene.remove(prevScene.size() - 1);
+
+        if (views.containsKey(target) && !target.equals("login")) {
+            currentScene = target;
+            SceneControllerPair view = views.get(target);
+            stage.setScene(view.getScene());
+            view.getController().load();
+            stage.show();
         }
     }
 
     public void activateView(String name) {
         if (!apiController.isAuthenticated() && !name.equals("login")) {
             name = "login";
+        }
+
+        if (currentScene != null) {
+            views.get(currentScene).getController().unload();
         }
 
         prevScene.add(currentScene);

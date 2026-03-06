@@ -1,13 +1,12 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
-import java.sql.Time;
-import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import javafx.collections.FXCollections;
@@ -20,11 +19,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
 public class CalendarController extends Controller{
-
-    public CalendarController(ViewController viewController, APIController apiController) {
-        super(viewController, apiController);
-    }
-
     @FXML
     private Label monthLabel;
 
@@ -40,6 +34,10 @@ public class CalendarController extends Controller{
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
+    public CalendarController(ViewController viewController, APIController apiController) {
+        super(viewController, apiController);
+    }
+
     @FXML
     private void initialize(){
         fillCalendar(selectedMonth);
@@ -48,7 +46,6 @@ public class CalendarController extends Controller{
     @FXML
     private void prevMonth(){
         // Turn calendar back a month
-
         selectedMonth = selectedMonth.minusMonths(1);
         selectedDay = 1;
         fillCalendar(selectedMonth);
@@ -58,7 +55,6 @@ public class CalendarController extends Controller{
     @FXML
     private void nextMonth(){
         // Turn calendar forward a month
-
         selectedMonth = selectedMonth.plusMonths(1);
         selectedDay = 1;
         fillCalendar(selectedMonth);
@@ -67,13 +63,11 @@ public class CalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-
-
         List<Appointment> apts = apiController.getAppointments();
         if (apts == null) apts = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
-        String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault())
+        String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
                 + " " + yearMonth.getYear();
         monthLabel.setText(monthName);
         calendarGrid.getChildren().clear();
@@ -100,15 +94,16 @@ public class CalendarController extends Controller{
             dayButton.setAlignment(Pos.CENTER);
 
             LocalDate date = yearMonth.atDay(day);
-            for (Appointment apt : apts) {
-                if(apt.getStart().toLocalDate().equals(date)){
-                    dayButton.getStyleClass().add("green-button");
-                    System.out.println("Appointment found for day " + day);
-                }
-                else {
-                    dayButton.getStyleClass().add("red-button");
-                    System.out.println("No appointment found for day " + day);
-                }
+
+            // Check if there's any appointment on this specific day
+            boolean hasAppointment = apts.stream()
+                    .anyMatch(apt -> apt.getStart().toLocalDate().equals(date));
+
+            // Apply styles based on availability (avoiding the alarming red color for empty days)
+            if (hasAppointment) {
+                dayButton.getStyleClass().add("green-button");
+            } else {
+                dayButton.getStyleClass().add("red-button");
             }
 
             dayButton.setOnAction(_ -> {
@@ -123,13 +118,14 @@ public class CalendarController extends Controller{
         }
     }
 
+    // Update information of day clicked
     private void updateInfo(YearMonth yearMonth, int day){
         dateLabel.setText(String.format("%d %s %d", day,
-                yearMonth.getMonth().getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault()), yearMonth.getYear()));
+                yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH), yearMonth.getYear()));
 
         appointments.getItems().clear();
 
-        LocalDateTime date = LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0);
+        LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
 
@@ -140,4 +136,6 @@ public class CalendarController extends Controller{
         fillCalendar(selectedMonth);
         updateInfo(selectedMonth, selectedDay);
     }
+
+    protected void unload() {}
 }

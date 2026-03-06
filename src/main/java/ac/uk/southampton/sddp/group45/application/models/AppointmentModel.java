@@ -7,9 +7,12 @@ import javafx.collections.ObservableList;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 public class AppointmentModel extends Model {
     private ObservableList<Appointment> availableAppointments = FXCollections.observableArrayList();
+
+    public Appointment currentAppointment;
 
     public AppointmentModel(APIController apiController) {
         super(apiController);
@@ -24,6 +27,8 @@ public class AppointmentModel extends Model {
 
         availableAppointments.clear();
         availableAppointments.addAll(appointments);
+
+        currentAppointment = apiController.getActiveAppointment();
     }
 
     public void updateByDate(LocalDate date) {

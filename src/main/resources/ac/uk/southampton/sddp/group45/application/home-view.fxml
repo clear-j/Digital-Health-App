@@ -4,31 +4,60 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.VBox?>
-
+<?import javafx.scene.text.Text?>
 <?import java.net.URL?>
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ac.uk.southampton.sddp.group45.application.controllers.HomeController">
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ac.uk.southampton.sddp.group45.application.controllers.HomeController"
+      spacing="0" style="-fx-background-color: #f0f4f8;">
     <stylesheets>
         <URL value="@global-style.css" />
     </stylesheets>
 
-    <fx:include source="menu-view.fxml" />
-    <VBox spacing="15" alignment="CENTER" id="content">
-        <Label text="Sexual Health App" styleClass="title"/>
+    <fx:include source="menu-view.fxml" fx:id="menu" />
 
-        <Label text="Home" styleClass="subtitle"/>
+    <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
 
-        <Separator prefWidth="320"/>
+        <VBox style="-fx-background-color: #003087; -fx-padding: 16 20 16 20;
+                     -fx-background-radius: 8;" spacing="6" alignment="CENTER">
+            <Label text="Sexual Health Clinic"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Text fx:id="name" style="-fx-fill: #a8c4e0; -fx-font-size: 12px; text-alignment: center;"/>
+            <Text fx:id="email" style="-fx-fill: #a8c4e0; -fx-font-size: 11px; text-alignment: center;"/>
+            <Text fx:id="nhsNumber" style="-fx-fill: #a8c4e0; -fx-font-size: 11px; text-alignment: center;"/>
+        </VBox>
+        <Separator/>
 
-        <Button text="Book Appointment (User)" fx:id="bookingButton" onAction="#goToBooking" prefWidth="260" prefHeight="45" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Book Appointment" fx:id="bookingButton" onAction="#goToBooking"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-primary"/>
 
-        <Button text="Add Availability (Clinician)"  fx:id="availabilityButton" onAction="#goToClinicianAvailability" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Add Availability" fx:id="availabilityButton" onAction="#goToClinicianAvailability"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-success"/>
 
-        <Button text="Booked Appointments" onAction="#goToCalendar" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Booked Appointments" fx:id="bookedAppointmentsButton" onAction="#goToCalendar"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-outline"/>
 
-        <Button text="Booked Appointments (Clinician)" onAction="#goToClinicianCalendar" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Booked Appointments" fx:id="clinicianBookedAppointmentsButton" onAction="#goToClinicianCalendar"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-outline"/>
 
-        <Button text="Preferences" onAction="#goToPreferences" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Chat" fx:id="chatButton" onAction="#goToChat"
+                prefHeight="45"
+                maxWidth="Infinity"
+                styleClass="nhs-btn-primary"/>
 
-        <Button text="Patient Info" onAction="#goToPatientInfo" prefWidth="260" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Preferences" fx:id="preferencesButton" onMouseClicked="#goToPreferences"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-utility"/>
+
+        <Button text="Patient Info" fx:id="patientInfoButton" onAction="#goToPatientInfo"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-utility"/>
+
+        <Label text="Your health information is private and secure"
+               style="-fx-font-size: 10px; -fx-text-fill: #95a5a6; -fx-font-style: italic;"/>
     </VBox>
 </VBox>

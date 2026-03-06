@@ -1,6 +1,7 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 
 import java.net.CookieHandler;
 import java.net.CookieManager;
@@ -11,6 +12,7 @@ public class MenuController extends Controller {
         super(viewController, apiController);
     }
 
+    // Logout button
     @FXML
     private void logout() {
         apiController.setToken(null);
@@ -24,12 +26,23 @@ public class MenuController extends Controller {
         viewController.activateView("login");
     }
 
+    // Go back a view
+    @FXML
+    private Button backButton;
+    public void hideBackButton() {
+        if (backButton != null) {
+            backButton.setVisible(false);
+            backButton.setManaged(false);
+        }
+    }
     @FXML
     private void goBack() {
         viewController.back();
     }
 
-    public void load() {
+    @Override
+    public void load() {}
 
-    }
+    @Override
+    protected void unload() {}
 }

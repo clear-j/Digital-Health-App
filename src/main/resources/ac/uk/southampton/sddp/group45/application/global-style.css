@@ -63,3 +63,46 @@ ListView {
     -fx-background-color: #9b59b6;
     -fx-text-fill: white;
 }
+
+.nhs-btn-primary {
+    -fx-background-color: #005eb8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+}
+
+.nhs-btn-success {
+    -fx-background-color: #00703c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+}
+
+.nhs-btn-secondary-dark {
+    -fx-background-color: #003087;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+}
+
+.nhs-btn-outline {
+    -fx-background-color: white;
+    -fx-text-fill: #005eb8;
+    -fx-border-color: #005eb8;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.nhs-btn-utility {
+    -fx-background-color: #54585a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+}

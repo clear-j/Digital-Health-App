@@ -22,6 +22,21 @@ public class HomeController extends Controller {
     @FXML
     private Button bookingButton;
 
+    @FXML
+    private Button preferencesButton;
+
+    @FXML
+    private Button chatButton;
+
+    @FXML
+    private Button bookedAppointmentsButton;
+
+    @FXML
+    private Button clinicianBookedAppointmentsButton;
+
+    @FXML
+    private Button patientInfoButton;
+
     private final UserModel userModel;
 
     public HomeController(ViewController viewController, APIController apiController, UserModel userModel) {
@@ -31,10 +46,42 @@ public class HomeController extends Controller {
     }
 
     @FXML
+    private MenuController menuController;
+    @FXML
     private void initialize() {
+        if (menuController != null) {
+            menuController.hideBackButton();
+        }
+        // Set visibility of buttons based on user type
         bookingButton.visibleProperty().bind(
-                Bindings.createBooleanBinding(() -> userModel.getType() == 0)
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
         );
+        bookingButton.managedProperty().bind(bookingButton.visibleProperty());
+
+        bookedAppointmentsButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
+        );
+        bookedAppointmentsButton.managedProperty().bind(bookedAppointmentsButton.visibleProperty());
+
+        availabilityButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
+        );
+        availabilityButton.managedProperty().bind(availabilityButton.visibleProperty());
+
+        preferencesButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
+        );
+        preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
+
+        clinicianBookedAppointmentsButton.visibleProperty.bind(
+                Bindings.createBooleanBinding(() -> userModel.getType == 1, userModel.typeProperty())
+        );
+        clinicianBookedAppointmentsButton.managedProperty().bind(clinicianBookedAppointmentsButton.visibleProperty());
+
+        patientInfoButton.visibleProperty.bind(
+                Bindings.createBooleanBinding(() -> userModel.getType == 1, userModel.typeProperty())
+        );
+        patientInfoButton.managedProperty().bind(patientInfoButton.visibleProperty());
     }
 
     @FXML
@@ -58,6 +105,11 @@ public class HomeController extends Controller {
     private void goToClinicianCalendar() { viewController.activateView("clinician-calendar");}
 
     @FXML
+    private void goToChat() {
+        viewController.activateView("chat");
+    }
+
+    @FXML
     private void goToPreferences() {
         viewController.activateView("preferences");
     }
@@ -65,7 +117,10 @@ public class HomeController extends Controller {
     @FXML
     private void goToPatientInfo() { viewController.activateView("patient-info"); }
 
-    public void load() {
+
+    protected void load() {
         userModel.update();
     }
+
+    protected void unload() {}
 }
