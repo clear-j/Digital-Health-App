@@ -1,5 +1,6 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -199,6 +200,19 @@ public class ClinicianController extends Controller {
         if (MINUTES.between(startTime, endTime) < 5) {
             showAlert("Error", "Appointment duration must be at least 5 minutes", Alert.AlertType.ERROR);
             return;
+        }
+
+        List<Appointment> apts = apiController.getClinicianAppointmentsByDate(date);
+        System.out.println(apts);
+        for (Appointment apt : apts) {
+            LocalTime aptStart = apt.getStart().toLocalTime();
+            LocalTime aptEnd = apt.getStart().plusMinutes(apt.getDuration()).toLocalTime();
+
+            System.out.println(startTime + " " + endTime + "/" + aptStart + " " + aptEnd);
+            if (startTime.isBefore(aptEnd) && endTime.isAfter(aptStart)) {
+                showAlert("Error", "Appointment already exists for this time", Alert.AlertType.ERROR);
+                return;
+            }
         }
 
         LocalDateTime startDateTime = LocalDateTime.of(date, startTime);

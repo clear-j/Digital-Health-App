@@ -124,7 +124,7 @@ public class CalendarController extends Controller{
 
         appointments.getItems().clear();
 
-        LocalDateTime date = LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0);
+        LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
         List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
 
