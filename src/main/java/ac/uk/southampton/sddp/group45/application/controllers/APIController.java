@@ -103,10 +103,10 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getAvailableAppointmentsByDate(Timestamp date) {
+    public List<Appointment> getAvailableAppointmentsByDate(LocalDateTime date) {
         try (Response response = makeGetRequest(String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atStartOfDay()),
-                Timestamp.valueOf(date.toLocalDateTime().toLocalDate().atTime(LocalTime.MAX))))) {
+                date.toLocalDate().atStartOfDay(),
+                date.toLocalDate().atTime(LocalTime.MAX)))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();

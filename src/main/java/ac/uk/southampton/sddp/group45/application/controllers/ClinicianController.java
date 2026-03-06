@@ -5,11 +5,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.util.StringConverter;
 
-import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,56 +60,150 @@ public class ClinicianController extends Controller {
         setupTimeSpinners();
     }
 
-    // Setup time spinners with 30-minute intervals, excluding lunch break
+    // Create spinners for start and end time
     private void setupTimeSpinners() {
-        List<String> timeSlots = new ArrayList<>();
-
-        // Morning shift: 8am to 12pm
-        for (int hour = 8; hour < 12; hour++) {
-            timeSlots.add(String.format("%02d:00", hour));
-            timeSlots.add(String.format("%02d:30", hour));
-        }
-
-        // Lunch break: 12:00 - 14:00 (skipped)
-
-        // Afternoon shift: 2pm to 6pm
-        for (int hour = 14; hour <= 18; hour++) {
-            timeSlots.add(String.format("%02d:00", hour));
-            if (hour < 18) {  // Don't add 18:30
-                timeSlots.add(String.format("%02d:30", hour));
-            }
-        }
-
-        ObservableList<String> times = FXCollections.observableArrayList(timeSlots);
-
-        // Setup start time spinner
-        SpinnerValueFactory<String> startValueFactory =
-                new SpinnerValueFactory.ListSpinnerValueFactory<>(times);
-        startValueFactory.setValue("09:00");  // Default to 9am
-        startTimeSpinner.setValueFactory(startValueFactory);
-
-        // Setup end time spinner
-        SpinnerValueFactory<String> endValueFactory =
-                new SpinnerValueFactory.ListSpinnerValueFactory<>(times);
-        endValueFactory.setValue("09:30");  // Default to 30 min appointment
-        endTimeSpinner.setValueFactory(endValueFactory);
+        createSpinner(startTimeSpinner, "09:00");
+        createSpinner(endTimeSpinner, "09:30");
     }
+
+    // Setup time spinner with 30-minute intervals
+    private void createSpinner(Spinner<String> spinner, String defaultValue) {
+        // Create value factory for string times
+        SpinnerValueFactory<String> timeFactory = new SpinnerValueFactory<String>() {
+
+            // Decrement by 30 minutes
+            @Override
+            public void decrement(int steps) {
+                try {
+                    LocalTime current = LocalTime.parse(getValue(), DateTimeFormatter.ofPattern("HH:mm"));
+                    LocalTime updated = current.minusMinutes(30 * steps);
+
+                    // Keep it within your 08:00 - 18:00 bounds and handle lunch break
+                    if (!updated.isBefore(LocalTime.of(8, 0)) && !updated.isAfter(LocalTime.of(18, 0))) {
+                        if (updated.isAfter(LocalTime.of(12, 0)) && updated.isBefore(LocalTime.of(14, 0))) {
+                            setValue("12:00");
+                        }
+                        else {
+                            setValue(updated.format(DateTimeFormatter.ofPattern("HH:mm")));
+                        }
+                    }
+                } catch (Exception e) {
+                    // Reset on incorrect format
+                    setValue(defaultValue);
+                }
+            }
+
+            // Increment by 30 minutes
+            @Override
+            public void increment(int steps) {
+                try {
+                    LocalTime current = LocalTime.parse(getValue(), DateTimeFormatter.ofPattern("HH:mm"));
+                    LocalTime updated = current.plusMinutes(30 * steps);
+
+                    // Keep it within your 08:00 - 18:00 bounds and handle lunch break
+                    if (!updated.isBefore(LocalTime.of(8, 0)) && !updated.isAfter(LocalTime.of(18, 0))) {
+                        if (updated.isAfter(LocalTime.of(12, 0)) && updated.isBefore(LocalTime.of(14, 0))) {
+                            setValue("14:00");
+                        }
+                        else {
+                            setValue(updated.format(DateTimeFormatter.ofPattern("HH:mm")));
+                        }
+                    }
+                } catch (Exception e) {
+                    // Reset on incorrect format
+                    setValue(defaultValue);
+                }
+            }
+        };
+        // Converter to handle return to last value
+        timeFactory.setConverter(new StringConverter<String>() {
+            @Override
+            public String toString(String s) { return s == null ? "" : s; }
+
+            @Override
+            public String fromString(String string) {
+                try {
+                    // Check if typed text is a valid time
+                    LocalTime.parse(string, DateTimeFormatter.ofPattern("HH:mm"));
+                    return string; // Accept it (non-30 min interval value)
+                } catch (Exception e) {
+                    // Incorrect format, return the last valid value
+                    return timeFactory.getValue();
+                }
+            }
+        });
+
+        timeFactory.setValue(defaultValue);
+        spinner.setValueFactory(timeFactory);
+
+      // On enter press commit
+      spinner.getEditor().setOnAction(event -> {
+          commitEditorText(spinner);
+      });
+
+      // On focus lost commit
+      spinner.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+          if (!isNowFocused) {
+              commitEditorText(spinner);
+          }
+      });
+    }
+
+    // Ensure everything lines up on reset
+    private void commitEditorText(Spinner<String> spinner) {
+        String text = spinner.getEditor().getText();
+        SpinnerValueFactory<String> factory = spinner.getValueFactory();
+        StringConverter<String> converter = factory.getConverter();
+        // Trigger reset
+        String value = converter.fromString(text);
+        factory.setValue(value);
+        spinner.getEditor().setText(factory.getValue());
+    }
+
 
     // Add availability button handler
     @FXML
     private void onAddAvailability() {
         LocalDate date = datePicker.getValue();
-        LocalTime startTime = LocalTime.parse(startTimeSpinner.getValue());
-        LocalTime endTime = LocalTime.parse(endTimeSpinner.getValue());
 
-        // Fix: reject 0-duration appointments by checking for <= 0 instead of just < 0
+        LocalTime startTime;
+        LocalTime endTime;
+
+        // Ensure correct time format
+        try {
+            startTime = LocalTime.parse(startTimeSpinner.getValue(), DateTimeFormatter.ofPattern("HH:mm"));
+            endTime = LocalTime.parse(endTimeSpinner.getValue(), DateTimeFormatter.ofPattern("HH:mm"));
+        } catch (Exception e) {
+            showAlert("Error", "Invalid time format", Alert.AlertType.ERROR);
+            return;
+        }
+
+        // Ensure times are within working hours
+        if (startTime.isBefore(LocalTime.of(8, 0)) || startTime.isAfter(LocalTime.of(18, 0))) {
+            showAlert("Error", "Start time must be between 08:00 and 18:00", Alert.AlertType.ERROR);
+            return;
+        }
+
+        if (endTime.isBefore(LocalTime.of(8, 0)) || endTime.isAfter(LocalTime.of(18, 0))) {
+            showAlert("Error", "End time must be between 08:00 and 18:00", Alert.AlertType.ERROR);
+            return;
+        }
+
+        // Ensure end time is after start time
         if (MINUTES.between(startTime, endTime) <= 0) {
             showAlert("Error", "End time must be after start time", Alert.AlertType.ERROR);
             return;
         }
 
+        // Ensure duration is at least 5 minutes
+        if (MINUTES.between(startTime, endTime) < 5) {
+            showAlert("Error", "Appointment duration must be at least 5 minutes", Alert.AlertType.ERROR);
+            return;
+        }
+
         LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
 
+        // Create appointment
         if (apiController.addAppointment(startDateTime, (int) MINUTES.between(startTime, endTime))) {
             showAlert("Success", "Appointment successfully added", Alert.AlertType.INFORMATION);
         } else {
