@@ -32,11 +32,6 @@ public class PreferencesController extends Controller {
         // viewController.activateView("home");
     }
 
-    @FXML
-    private void goHome() {
-        viewController.activateView("home");
-    }
-
     public void load() {}
 
     @Override
