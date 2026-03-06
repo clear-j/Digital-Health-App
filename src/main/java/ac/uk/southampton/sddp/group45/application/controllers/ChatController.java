@@ -77,6 +77,7 @@ public class ChatController extends Controller {
         // If the user is not currently in an appointment, send them back to the home screen
         if (appointmentModel.currentAppointment == null) {
             viewController.activateView("home");
+            return;
         }
 
         // Handle websocket connection

@@ -4,6 +4,7 @@ import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.text.Text;
 
 public class HomeController extends Controller {
@@ -28,6 +29,12 @@ public class HomeController extends Controller {
     @FXML
     private Button bookedAppointmentsButton;
 
+    @FXML
+    private MenuController menuController;
+
+    @FXML
+    private Button preferencesButton;
+
     private final UserModel userModel;
 
     public HomeController(ViewController viewController, APIController apiController, UserModel userModel) {
@@ -37,12 +44,11 @@ public class HomeController extends Controller {
     }
 
     @FXML
-    private MenuController menuController;
-    @FXML
     private void initialize() {
         if (menuController != null) {
             menuController.hideBackButton();
         }
+
         bookingButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
         );
@@ -57,6 +63,15 @@ public class HomeController extends Controller {
                 Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
         );
         availabilityButton.managedProperty().bind(availabilityButton.visibleProperty());
+
+        preferencesButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
+        );
+        preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
+
+        name.textProperty().bind(userModel.nameProperty());
+        email.textProperty().bind(userModel.emailProperty());
+        nhsNumber.textProperty().bind(userModel.nhsNumberProperty());
     }
 
     @FXML
