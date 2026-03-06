@@ -8,6 +8,8 @@ public class PatientInfoController extends Controller {
         super(viewController, apiController);
     }
 
+    private String patientId;
+
     @FXML
     private Label patientName;
     @FXML
@@ -19,6 +21,10 @@ public class PatientInfoController extends Controller {
 
     @Override
     public void load() {}
+
+    public void setPatientId(String id) {
+        patientId = id;
+    }
 
     @FXML
     private void initialize() {}

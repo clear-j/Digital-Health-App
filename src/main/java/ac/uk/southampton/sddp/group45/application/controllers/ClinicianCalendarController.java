@@ -62,7 +62,7 @@ public class ClinicianCalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-        List<Appointment> apts = apiController.getClinicianAppointments();
+        List<Appointment> apts = apiController.getBookedClinicianAppointments();
         if (apts == null) apts = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
@@ -121,9 +121,9 @@ public class ClinicianCalendarController extends Controller{
 
         appointments.getItems().clear();
 
-        LocalDateTime date = LocalDateTime.of(yearMonth.getYear(), yearMonth.getMonthValue(), day, 0, 0);
+        LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
-        List<Appointment> clinicianAppointments = apiController.getClinicianAppointmentsByDate(date);
+        List<Appointment> clinicianAppointments = apiController.getBookedClinicianAppointmentsByDate(date);
 
         appointments.setItems(FXCollections.observableList(clinicianAppointments));
     }

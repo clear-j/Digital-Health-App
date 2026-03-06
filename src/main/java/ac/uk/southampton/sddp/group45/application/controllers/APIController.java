@@ -184,8 +184,8 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getClinicianAppointments() {
-        try (Response response = makeGetRequest("/clinicianAppointments")) {
+    public List<Appointment> getBookedClinicianAppointments() {
+        try (Response response = makeGetRequest("/bookedClinicianAppointments")) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
@@ -196,10 +196,10 @@ public class APIController {
         }
     }
 
-    public List<Appointment> getClinicianAppointmentsByDate(LocalDateTime date) {
-        try (Response response = makeGetRequest(String.format("/clinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                date.toLocalDate().atStartOfDay(),
-                date.toLocalDate().atTime(LocalTime.MAX)))) {
+    public List<Appointment> getBookedClinicianAppointmentsByDate(LocalDate date) {
+        try (Response response = makeGetRequest(String.format("/bookedClinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
+                date.atStartOfDay(),
+                date.atTime(LocalTime.MAX)))) {
             String body = response.body().string();
 
             Type appointmentList = new TypeToken<ArrayList<Appointment>>() {}.getType();
