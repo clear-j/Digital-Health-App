@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class AppointmentModel extends Model {
-    private ObservableList<Appointment> availableAppointments = FXCollections.observableArrayList();
+    private final ObservableList<Appointment> availableAppointments = FXCollections.observableArrayList();
 
     public Appointment currentAppointment;
 
@@ -23,16 +23,17 @@ public class AppointmentModel extends Model {
     }
 
     public void update() {
-        List<Appointment> appointments = apiController.getAvailableAppointments();
+        List<Appointment> appointments = apiController.getAvailableAppointments().getResponse();
 
         availableAppointments.clear();
         availableAppointments.addAll(appointments);
 
-        currentAppointment = apiController.getActiveAppointment();
+        currentAppointment = apiController.getActiveAppointment().getResponse();
     }
 
     public void updateByDate(LocalDate date) {
-        List<Appointment> appointments = apiController.getAvailableAppointmentsByDate(date);
+        List<Appointment> appointments = apiController.getAvailableAppointmentsByDate(date).getResponse();
+        System.out.println(appointments);
         availableAppointments.clear();
         availableAppointments.addAll(appointments);
     }

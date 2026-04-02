@@ -17,6 +17,8 @@ import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
 
+import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
+
 public class ClinicianCalendarController extends Controller{
     @FXML
     private Label monthLabel;
@@ -39,7 +41,6 @@ public class ClinicianCalendarController extends Controller{
 
     @FXML
     private void initialize(){
-        fillCalendar(selectedMonth);
     }
 
     @FXML
@@ -62,7 +63,7 @@ public class ClinicianCalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-        List<Appointment> apts = apiController.getBookedClinicianAppointments();
+        List<Appointment> apts = apiController.getBookedClinicianAppointments().getResponse();
         if (apts == null) apts = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
@@ -123,7 +124,7 @@ public class ClinicianCalendarController extends Controller{
 
         LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
-        List<Appointment> clinicianAppointments = apiController.getBookedClinicianAppointmentsByDate(date);
+        List<Appointment> clinicianAppointments = apiController.getBookedClinicianAppointmentsByDate(date).getResponse();
 
         appointments.setItems(FXCollections.observableList(clinicianAppointments));
     }
@@ -136,15 +137,6 @@ public class ClinicianCalendarController extends Controller{
         } else {
             showAlert("Error", "Please select an appointment", Alert.AlertType.ERROR);
         }
-    }
-
-    // Show alert dialog
-    private void showAlert(String title, String content, Alert.AlertType type) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(content);
-        alert.showAndWait();
     }
 
     public void load()  {

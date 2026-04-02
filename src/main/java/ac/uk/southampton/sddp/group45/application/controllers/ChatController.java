@@ -7,6 +7,7 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
@@ -14,6 +15,8 @@ import org.springframework.messaging.simp.stomp.StompHeaders;
 import org.springframework.messaging.simp.stomp.StompSession;
 
 import java.lang.reflect.Type;
+
+import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
 public class ChatController extends Controller {
     ObservableList<String> messages = FXCollections.observableArrayList();
@@ -77,6 +80,7 @@ public class ChatController extends Controller {
         // If the user is not currently in an appointment, send them back to the home screen
         if (appointmentModel.currentAppointment == null) {
             viewController.activateView("home");
+            showAlert("No active appointment", "You do not have an active appointment at the moment", Alert.AlertType.INFORMATION);
             return;
         }
 
@@ -97,9 +101,9 @@ public class ChatController extends Controller {
 
                 // Decide whether to label received messages with the physician's or the patient's name
                 if (userModel.getType() == 1) {
-                    name = appointmentModel.currentAppointment.getPatient().name();
+                    name = appointmentModel.currentAppointment.getPatient().getName();
                 } else {
-                    name = appointmentModel.currentAppointment.getPhysician().name();
+                    name = appointmentModel.currentAppointment.getPhysician().getName();
                 }
 
                 // Display received message

@@ -88,7 +88,7 @@ public class HomeController extends Controller {
 
         name.textProperty().bind(userModel.nameProperty());
         email.textProperty().bind(userModel.emailProperty());
-        nhsNumber.textProperty().bind(userModel.nhsNumberProperty());
+        nhsNumber.textProperty().bind(userModel.getUserInfoModel().nhsNumberProperty());
     }
 
     @FXML

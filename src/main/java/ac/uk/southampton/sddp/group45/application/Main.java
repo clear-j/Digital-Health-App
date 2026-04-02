@@ -41,7 +41,7 @@ public class Main extends Application {
             } else if (type == CalendarController.class) {
                 return new CalendarController(viewController, apiController);
             } else if (type == PreferencesController.class) {
-                return new PreferencesController(viewController, apiController);
+                return new PreferencesController(viewController, apiController, userModel);
             } else if (type == PatientInfoController.class) {
                 return new PatientInfoController(viewController, apiController);
             } else if (type == ClinicianCalendarController.class) {
@@ -95,7 +95,7 @@ public class Main extends Application {
 
         FXMLLoader preferencesLoader = new FXMLLoader(getClass().getResource("preferences-view.fxml"));
         preferencesLoader.setControllerFactory(controllerFactory);
-        viewController.addView("preferences", new SceneControllerPair(new Scene(preferencesLoader.load(), 500, 400), preferencesLoader.getController()));
+        viewController.addView("preferences", new SceneControllerPair(new Scene(preferencesLoader.load(), 500, 500), preferencesLoader.getController()));
 
         FXMLLoader chatLoader = new FXMLLoader(getClass().getResource("chat-view.fxml"));
         chatLoader.setControllerFactory(controllerFactory);

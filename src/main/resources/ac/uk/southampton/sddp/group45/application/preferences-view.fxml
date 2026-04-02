@@ -10,6 +10,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import java.net.URL?>
 
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.TextField?>
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="ac.uk.southampton.sddp.group45.application.controllers.PreferencesController"
       spacing="0" style="-fx-background-color: #f0f4f8;">
@@ -38,6 +40,12 @@
                      -fx-padding: 14 16 14 16;" spacing="12">
          <Label text="YOUR PREFERENCES"
                 style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+
+         <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="NHS Number:"
+                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
+            <TextField fx:id="nhsNumberBox" />
+         </HBox>
 
          <HBox spacing="12" alignment="CENTER_LEFT">
             <Label text="Preferred Clinician Gender:"

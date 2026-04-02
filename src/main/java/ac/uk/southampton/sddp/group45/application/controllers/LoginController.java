@@ -1,5 +1,6 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
 import javafx.fxml.FXML;
 import java.security.NoSuchAlgorithmException;
 
@@ -17,7 +18,7 @@ public class LoginController extends Controller {
     @FXML
     private void login() throws NoSuchAlgorithmException {
         apiController.authenticate().thenRun(() -> {
-            if (apiController.getUser().registered()) {
+            if (apiController.getUser().getResponse().isRegistered()) {
                 viewController.activateView("home");
             } else {
                 viewController.activateView("register");

@@ -15,6 +15,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 import static java.time.temporal.ChronoUnit.MINUTES;
 
 // ClinicianController - Handles User Story #5, allows clinicians to add availability
@@ -202,7 +203,7 @@ public class ClinicianController extends Controller {
             return;
         }
 
-        List<Appointment> apts = apiController.getClinicianAppointmentsByDate(date);
+        List<Appointment> apts = apiController.getClinicianAppointmentsByDate(date).getResponse();
         System.out.println(apts);
         for (Appointment apt : apts) {
             LocalTime aptStart = apt.getStart().toLocalTime();
@@ -218,7 +219,7 @@ public class ClinicianController extends Controller {
         LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
 
         // Create appointment
-        if (apiController.addAppointment(startDateTime, (int) MINUTES.between(startTime, endTime))) {
+        if (apiController.addAppointment(startDateTime, (int) MINUTES.between(startTime, endTime)).isSuccessful()) {
             showAlert("Success", "Appointment successfully added", Alert.AlertType.INFORMATION);
         } else {
             showAlert("Failure", "Appointment could not be added", Alert.AlertType.ERROR);
@@ -239,14 +240,5 @@ public class ClinicianController extends Controller {
     @FXML
     private void onGoBack() {
         viewController.activateView("home");
-    }
-
-    // Show alert dialog
-    private void showAlert(String title, String content, Alert.AlertType type) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(content);
-        alert.showAndWait();
     }
 }

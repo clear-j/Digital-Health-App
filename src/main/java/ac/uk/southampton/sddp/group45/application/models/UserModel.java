@@ -7,13 +7,19 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 public class UserModel extends Model {
     private final StringProperty id = new SimpleStringProperty();
     private final StringProperty name = new SimpleStringProperty();
     private final StringProperty email = new SimpleStringProperty();
     private final IntegerProperty type = new SimpleIntegerProperty();
     private final StringProperty nhsNumber = new SimpleStringProperty();
+    private UserInfoModel userInfoModel = new UserInfoModel();
 
     public UserModel(APIController apiController) {
         super(apiController);
@@ -80,13 +86,12 @@ public class UserModel extends Model {
     }
 
     public void update() {
-        User user = apiController.getUser();
-        UserInfo userInfo = apiController.getUserInfo();
+        User user = apiController.getUser().getResponse();
 
-        id.set(user.id());
-        name.set(user.name());
-        email.set(user.email());
-        type.set(user.type());
-        nhsNumber.set(userInfo.nhsNumber());
+        id.set(user.getId());
+        name.set(user.getName());
+        email.set(user.getEmail());
+        type.set(user.getType());
+        userInfoModel.setNhsNumber(user.getUserInfo().getNhsNumber());
     }
 }

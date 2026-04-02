@@ -8,15 +8,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+
+import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
 public class CalendarController extends Controller{
     @FXML
@@ -40,7 +44,6 @@ public class CalendarController extends Controller{
 
     @FXML
     private void initialize(){
-        fillCalendar(selectedMonth);
     }
 
     @FXML
@@ -63,8 +66,15 @@ public class CalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-        List<Appointment> apts = apiController.getAppointments();
-        if (apts == null) apts = new ArrayList<>();
+        APIResponse<List<Appointment>> appointmentsResponse = apiController.getAppointments();
+
+        if (!appointmentsResponse.isSuccessful()) {
+            viewController.activateView("home");
+            showAlert("Error", appointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
+        }
+
+        List<Appointment> appointments = appointmentsResponse.getResponse();
+        if (appointments == null) appointments = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
         String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
@@ -96,7 +106,7 @@ public class CalendarController extends Controller{
             LocalDate date = yearMonth.atDay(day);
 
             // Check if there's any appointment on this specific day
-            boolean hasAppointment = apts.stream()
+            boolean hasAppointment = appointments.stream()
                     .anyMatch(apt -> apt.getStart().toLocalDate().equals(date));
 
             // Apply styles based on availability (avoiding the alarming red color for empty days)
@@ -127,9 +137,15 @@ public class CalendarController extends Controller{
 
         LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
-        List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
+        APIResponse<List<Appointment>> patientAppointmentsResponse = apiController.getAppointmentsByDate(date);
 
-        appointments.setItems(FXCollections.observableList(patientAppointments));
+        if (!patientAppointmentsResponse.isSuccessful()) {
+            viewController.activateView("home");
+            showAlert("Error", patientAppointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
+            return;
+        }
+
+        appointments.setItems(FXCollections.observableList(patientAppointmentsResponse.getResponse()));
     }
 
     public void load()  {

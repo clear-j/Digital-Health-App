@@ -21,7 +21,7 @@ public class RegisterController extends Controller {
 
     @FXML
     private void register() {
-        if (apiController.registerUser(nhsNumber.getText())) {
+        if (apiController.updateUserInfo(nhsNumber.getText()).isSuccessful()) {
             viewController.activateView("home");
         } else {
             viewController.activateView("login");
