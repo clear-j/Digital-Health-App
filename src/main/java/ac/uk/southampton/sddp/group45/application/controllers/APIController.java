@@ -165,7 +165,7 @@ public class APIController {
                 .add("duration", String.valueOf(duration))
                 .build();
 
-        try (Response response = makePostRequest("/updateUserInfo", requestBody)) {
+        try (Response response = makePostRequest("/addAppointment", requestBody)) {
             String responseBody = response.body().string();
 
             return new ObjectMapper().readValue(responseBody, new TypeReference<>() {});
@@ -177,6 +177,10 @@ public class APIController {
     // Fetch a currently ongoing appointment
     public APIResponse<Appointment> getActiveAppointment() {
         return makeGetRequest("/activeAppointment", objectMapper.getTypeFactory().constructType(Appointment.class));
+    }
+
+    public APIResponse<Appointment> getNextAppointment() {
+        return makeGetRequest("/nextAppointment", objectMapper.getTypeFactory().constructType(Appointment.class));
     }
 
     // Fetch all booked clinician appointments

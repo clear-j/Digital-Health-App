@@ -17,6 +17,10 @@
     <fx:include source="menu-view.fxml" fx:id="menu" />
 
     <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
+        <VBox style="-fx-background-color: #00703c; -fx-padding: 16 20 16 20;
+                     -fx-background-radius: 8;" spacing="6">
+            <Text fx:id="nextAppointmentInfo" style="-fx-fill: #ffffff; -fx-font-size: 12px;"/>
+        </VBox>
 
         <VBox style="-fx-background-color: #003087; -fx-padding: 16 20 16 20;
                      -fx-background-radius: 8;" spacing="6" alignment="CENTER">
@@ -26,6 +30,7 @@
             <Text fx:id="email" style="-fx-fill: #a8c4e0; -fx-font-size: 11px; text-alignment: center;"/>
             <Text fx:id="nhsNumber" style="-fx-fill: #a8c4e0; -fx-font-size: 11px; text-alignment: center;"/>
         </VBox>
+
         <Separator/>
 
         <Button text="Book Appointment" fx:id="bookingButton" onAction="#goToBooking"

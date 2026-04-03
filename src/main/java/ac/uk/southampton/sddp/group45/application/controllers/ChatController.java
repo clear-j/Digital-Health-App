@@ -51,11 +51,11 @@ public class ChatController extends Controller {
 
         // Decide who to send messages to based on whether the user is a physician or patient
         if (userModel.getType() == 0) {
-            from = appointmentModel.currentAppointment.getPatientId();
-            to = appointmentModel.currentAppointment.getPhysicianId();
+            from = appointmentModel.getCurrentAppointment().getPatientId();
+            to = appointmentModel.getCurrentAppointment().getPhysicianId();
         } else {
-            from = appointmentModel.currentAppointment.getPhysicianId();
-            to = appointmentModel.currentAppointment.getPatientId();
+            from = appointmentModel.getCurrentAppointment().getPhysicianId();
+            to = appointmentModel.getCurrentAppointment().getPatientId();
         }
 
         // Send chat message to other user
@@ -75,10 +75,10 @@ public class ChatController extends Controller {
 
         // Update models
         userModel.update();
-        appointmentModel.update();
+        appointmentModel.updateCurrentAppointment();
 
         // If the user is not currently in an appointment, send them back to the home screen
-        if (appointmentModel.currentAppointment == null) {
+        if (appointmentModel.getCurrentAppointment() == null) {
             viewController.activateView("home");
             showAlert("No active appointment", "You do not have an active appointment at the moment", Alert.AlertType.INFORMATION);
             return;
@@ -101,9 +101,9 @@ public class ChatController extends Controller {
 
                 // Decide whether to label received messages with the physician's or the patient's name
                 if (userModel.getType() == 1) {
-                    name = appointmentModel.currentAppointment.getPatient().getName();
+                    name = appointmentModel.getCurrentAppointment().getPatient().getName();
                 } else {
-                    name = appointmentModel.currentAppointment.getPhysician().getName();
+                    name = appointmentModel.getCurrentAppointment().getPhysician().getName();
                 }
 
                 // Display received message

@@ -64,6 +64,7 @@ public class BookingController extends Controller {
     public void initialize() {
         slotListView.setItems(appointmentModel.availableAppointments());
         patientNameField.textProperty().bind(userModel.nameProperty());
+        appointmentTypeComboBox.setPromptText("Select an appointment type");
     }
 
     // Refresh the list of available slots

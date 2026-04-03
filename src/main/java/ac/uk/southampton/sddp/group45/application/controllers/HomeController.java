@@ -1,5 +1,7 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
@@ -41,12 +43,17 @@ public class HomeController extends Controller {
     @FXML
     private Button patientInfoButton;
 
-    private final UserModel userModel;
+    @FXML
+    private Text nextAppointmentInfo;
 
-    public HomeController(ViewController viewController, APIController apiController, UserModel userModel) {
+    private final UserModel userModel;
+    private final AppointmentModel appointmentModel;
+
+    public HomeController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
         super(viewController, apiController);
 
         this.userModel = userModel;
+        this.appointmentModel = appointmentModel;
     }
 
     @FXML
@@ -127,6 +134,13 @@ public class HomeController extends Controller {
 
     protected void load() {
         userModel.update();
+        appointmentModel.updateNextAppointment();
+
+        if (appointmentModel.getNextAppointment() != null) {
+            nextAppointmentInfo.setText(String.format("Your next appointment is at %s with %s", appointmentModel.getNextAppointment().getStart(), appointmentModel.getNextAppointment().getPhysician().getName()));
+        } else {
+            nextAppointmentInfo.setText("You have no upcoming appointments");
+        }
     }
 
     protected void unload() {}

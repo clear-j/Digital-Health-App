@@ -33,7 +33,7 @@ public class Main extends Application {
             } else if (type == RegisterController.class) {
                 return new RegisterController(viewController, apiController);
             } else if (type == HomeController.class) {
-                return new HomeController(viewController, apiController, userModel);
+                return new HomeController(viewController, apiController, userModel, appointmentModel);
             } else if (type == BookingController.class) {
                 return new BookingController(viewController, apiController, userModel, appointmentModel);
             } else if (type == ClinicianController.class) {
