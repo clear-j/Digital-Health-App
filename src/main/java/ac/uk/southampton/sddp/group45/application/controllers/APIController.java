@@ -1,10 +1,7 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.AppointmentType;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.*;
 import com.google.gson.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -146,9 +143,10 @@ public class APIController {
         return makeGetRequest("/userInfo", objectMapper.getTypeFactory().constructType(UserInfo.class));
     }
 
-    public APIResponse<UserInfo> updateUserInfo(String nhsNumber) {
+    public APIResponse<UserInfo> updateUserInfo(String nhsNumber, Integer genderIdentity) {
         RequestBody requestBody = new FormBody.Builder()
                 .add("nhsNumber", nhsNumber)
+                .add("genderIdentity", String.valueOf(genderIdentity))
                 .build();
 
         try (Response response = makePostRequest("/updateUserInfo", requestBody)) {
@@ -203,6 +201,10 @@ public class APIController {
         return makeGetRequest(String.format("/clinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
                 date.atStartOfDay(),
                 date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    }
+
+    public APIResponse<List<GenderIdentity>> getGenderIdentities() {
+        return makeGetRequest("/genderIdentities", objectMapper.getTypeFactory().constructCollectionType(List.class, GenderIdentity.class));
     }
 
 

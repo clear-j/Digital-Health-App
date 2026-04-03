@@ -92,6 +92,8 @@ public class UserModel extends Model {
         name.set(user.getName());
         email.set(user.getEmail());
         type.set(user.getType());
+        System.out.println(user.getUserInfo());
         userInfoModel.setNhsNumber(user.getUserInfo().getNhsNumber());
+        userInfoModel.setGenderIdentity(user.getUserInfo().getGenderIdentity());
     }
 }

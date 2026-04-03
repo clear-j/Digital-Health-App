@@ -48,16 +48,10 @@
          </HBox>
 
          <HBox spacing="12" alignment="CENTER_LEFT">
-            <Label text="Preferred Clinician Gender:"
+            <Label text="Gender Identity:"
                    style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
             <ChoiceBox fx:id="genBox" prefWidth="180"/>
          </HBox>
-
-         <Label text="Other Information:"
-                style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
-         <TextArea fx:id="patientInfo" prefHeight="160" prefWidth="420"
-                   promptText="Enter any additional health information here..."
-                   style="-fx-border-color: #dce3ec; -fx-border-radius: 4; -fx-background-radius: 4;"/>
       </VBox>
 
       <Button fx:id="saveButton" text="Save Preferences" onAction="#savePrefs"
