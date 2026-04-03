@@ -67,7 +67,7 @@
                     <Label text="Sun" GridPane.columnIndex="6" GridPane.halignment="CENTER"/>
                 </GridPane>
             </VBox>
-        </HBox>
+        </HBox>https://tools.pdf24.org/en/
 
         <Separator prefWidth="320"/>
 
@@ -81,6 +81,8 @@
             <Label text="Appointments:"
                    style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
             <ListView fx:id="appointments" prefHeight="120"/>
+            <Button fx:id="moreInfoButton" text="More info" onMouseClicked="#goToMoreInfo" maxWidth="Infinity" prefHeight="45"
+                    styleClass="nhs-btn-primary"/>
         </VBox>
     </VBox>
 </VBox>

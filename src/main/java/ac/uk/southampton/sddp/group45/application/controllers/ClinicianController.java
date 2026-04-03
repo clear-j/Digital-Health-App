@@ -204,12 +204,11 @@ public class ClinicianController extends Controller {
         }
 
         List<Appointment> apts = apiController.getClinicianAppointmentsByDate(date).getResponse();
-        System.out.println(apts);
+
         for (Appointment apt : apts) {
             LocalTime aptStart = apt.getStart().toLocalTime();
             LocalTime aptEnd = apt.getStart().plusMinutes(apt.getDuration()).toLocalTime();
 
-            System.out.println(startTime + " " + endTime + "/" + aptStart + " " + aptEnd);
             if (startTime.isBefore(aptEnd) && endTime.isAfter(aptStart)) {
                 showAlert("Error", "Appointment already exists for this time", Alert.AlertType.ERROR);
                 return;

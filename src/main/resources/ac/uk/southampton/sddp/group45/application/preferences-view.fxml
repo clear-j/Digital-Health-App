@@ -19,15 +19,7 @@
       <URL value="@global-style.css" />
    </stylesheets>
 
-   <StackPane style="-fx-background-color: #005eb8; -fx-padding: 12 16 12 16;">
-      <Label text="Preferences"
-             style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white;"/>
-      <Button text="Back" onAction="#goHome"
-              StackPane.alignment="CENTER_LEFT"
-              style="-fx-background-color: transparent; -fx-text-fill: white;
-                     -fx-font-size: 12px; -fx-border-color: white;
-                     -fx-border-radius: 4; -fx-padding: 4 10 4 10;"/>
-   </StackPane>
+   <fx:include source="menu-view.fxml" fx:id="menu" />
 
    <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
 

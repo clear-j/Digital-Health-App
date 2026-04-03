@@ -137,7 +137,14 @@ public class HomeController extends Controller {
         appointmentModel.updateNextAppointment();
 
         if (appointmentModel.getNextAppointment() != null) {
-            nextAppointmentInfo.setText(String.format("Your next appointment is at %s with %s", appointmentModel.getNextAppointment().getStart(), appointmentModel.getNextAppointment().getPhysician().getName()));
+            String name;
+            if (userModel.getType() == 1) {
+                name = appointmentModel.getNextAppointment().getPatient().getName();
+            } else {
+                name = appointmentModel.getNextAppointment().getPhysician().getName();
+            }
+
+            nextAppointmentInfo.setText(String.format("Your next appointment is at %s with %s", appointmentModel.getNextAppointment().getStart(), name));
         } else {
             nextAppointmentInfo.setText("You have no upcoming appointments");
         }

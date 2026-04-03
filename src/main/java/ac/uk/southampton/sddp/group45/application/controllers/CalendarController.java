@@ -10,6 +10,9 @@ import java.util.Locale;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -35,15 +38,25 @@ public class CalendarController extends Controller{
     @FXML
     private Label dateLabel;
 
+    private AppointmentModel appointmentModel;
+
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
-    public CalendarController(ViewController viewController, APIController apiController) {
+    public CalendarController(ViewController viewController, APIController apiController, AppointmentModel appointmentModel) {
         super(viewController, apiController);
+
+        this.appointmentModel = appointmentModel;
     }
 
     @FXML
     private void initialize(){
+        appointments.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Appointment>() {
+            @Override
+            public void changed(ObservableValue<? extends Appointment> observable, Appointment oldValue, Appointment newValue) {
+                appointmentModel.setSelectedAppointment(newValue);
+            }
+        });
     }
 
     @FXML
@@ -146,6 +159,16 @@ public class CalendarController extends Controller{
         }
 
         appointments.setItems(FXCollections.observableList(patientAppointmentsResponse.getResponse()));
+    }
+
+    @FXML
+    private void goToMoreInfo() {
+        if (appointmentModel.getSelectedAppointment() == null) {
+            showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
+            return;
+        }
+
+        viewController.activateView("appointment-info");
     }
 
     public void load()  {

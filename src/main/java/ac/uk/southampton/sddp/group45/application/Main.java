@@ -39,7 +39,7 @@ public class Main extends Application {
             } else if (type == ClinicianController.class) {
                 return new ClinicianController(viewController, apiController, userModel);
             } else if (type == CalendarController.class) {
-                return new CalendarController(viewController, apiController);
+                return new CalendarController(viewController, apiController, appointmentModel);
             } else if (type == PreferencesController.class) {
                 return new PreferencesController(viewController, apiController, userModel);
             } else if (type == PatientInfoController.class) {
@@ -48,6 +48,8 @@ public class Main extends Application {
                 return new ClinicianCalendarController(viewController, apiController);
             } else if (type == ChatController.class) {
                 return new ChatController(viewController, apiController, userModel, appointmentModel);
+            } else if (type == AppointmentInformationController.class) {
+                return new AppointmentInformationController(viewController, apiController, appointmentModel);
             } else {
                 try {
                     return type.getConstructor().newInstance();
@@ -105,6 +107,10 @@ public class Main extends Application {
         FXMLLoader patientInfoLoader = new FXMLLoader(getClass().getResource("patient-info-view.fxml"));
         patientInfoLoader.setControllerFactory(controllerFactory);
         viewController.addView("patient-info", new SceneControllerPair(new Scene(patientInfoLoader.load(), 500, 500), patientInfoLoader.getController()));
+
+        FXMLLoader appointmentInfoLoader = new FXMLLoader(getClass().getResource("appointment-info-view.fxml"));
+        appointmentInfoLoader.setControllerFactory(controllerFactory);
+        viewController.addView("appointment-info", new SceneControllerPair(new Scene(appointmentInfoLoader.load(), 500, 500), appointmentInfoLoader.getController()));
 
         // Send user to login page
         viewController.activateView("login");

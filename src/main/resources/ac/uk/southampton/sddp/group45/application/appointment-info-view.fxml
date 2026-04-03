@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import java.net.URL?>
+
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.TextField?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ac.uk.southampton.sddp.group45.application.controllers.AppointmentInformationController"
+      spacing="0" style="-fx-background-color: #f0f4f8;">
+    <stylesheets>
+        <URL value="@global-style.css" />
+    </stylesheets>
+
+    <fx:include source="menu-view.fxml" />
+
+    <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
+        <Label text="Appointment Information"
+               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Separator/>
+
+        <VBox style="-fx-background-color: white; -fx-border-color: #dce3ec;
+                     -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
+                     -fx-padding: 14 16 14 16;" spacing="12">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Physician:"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
+                <Text fx:id="physician" />
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Start:"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
+                <Text fx:id="start" />
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="End:"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
+                <Text fx:id="end"/>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Duration:"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
+                <Text fx:id="duration"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</VBox>
