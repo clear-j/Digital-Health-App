@@ -39,13 +39,11 @@ public class Main extends Application {
             } else if (type == ClinicianController.class) {
                 return new ClinicianController(viewController, apiController, userModel);
             } else if (type == CalendarController.class) {
-                return new CalendarController(viewController, apiController, appointmentModel);
+                return new CalendarController(viewController, apiController, userModel, appointmentModel);
             } else if (type == PreferencesController.class) {
                 return new PreferencesController(viewController, apiController, userModel);
             } else if (type == PatientInfoController.class) {
                 return new PatientInfoController(viewController, apiController);
-            } else if (type == ClinicianCalendarController.class) {
-                return new ClinicianCalendarController(viewController, apiController);
             } else if (type == ChatController.class) {
                 return new ChatController(viewController, apiController, userModel, appointmentModel);
             } else if (type == AppointmentInformationController.class) {
@@ -89,11 +87,6 @@ public class Main extends Application {
         FXMLLoader calendarLoader = new FXMLLoader(getClass().getResource("calendar-view.fxml"));
         calendarLoader.setControllerFactory(controllerFactory);
         viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 650), calendarLoader.getController()));
-
-        FXMLLoader clinicianCalendarLoader = new FXMLLoader(getClass().getResource("clinician-calendar-view.fxml"));
-        clinicianCalendarLoader.setControllerFactory(controllerFactory);
-        viewController.addView("clinician-calendar", new SceneControllerPair(new Scene(clinicianCalendarLoader.load(), 500,600), clinicianCalendarLoader.getController()));
-
 
         FXMLLoader preferencesLoader = new FXMLLoader(getClass().getResource("preferences-view.fxml"));
         preferencesLoader.setControllerFactory(controllerFactory);

@@ -12,24 +12,21 @@ import org.springframework.web.socket.WebSocketHttpHeaders;
 import org.springframework.web.socket.client.WebSocketClient;
 import org.springframework.web.socket.client.standard.StandardWebSocketClient;
 import org.springframework.web.socket.messaging.WebSocketStompClient;
-import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.type.TypeFactory;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
 import java.time.*;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class APIController {
     // API and authentication setup
     private final OkHttpClient client = new OkHttpClient();
     private final AuthenticationController authentication = new AuthenticationController();
-    private ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     private final Gson gson = new GsonBuilder()
             .registerTypeAdapter(LocalDateTime.class, new JsonDeserializer<LocalDateTime>() {
@@ -77,13 +74,19 @@ public class APIController {
     }
 
     // API input
-    private Response makePostRequest(String url, RequestBody body) {
+    private <T> APIResponse<T> makePostRequest(String url, RequestBody body, JavaType type) {
         Request request = new Request.Builder().url(API_BASE_URL + url).header("Authorization", String.format("Bearer %s", token)).post(body).build();
 
-        try {
-            return client.newCall(request).execute();
+        try (Response response = client.newCall(request).execute()) {
+            // Handle typing for deserialisation
+            JavaType finalType = objectMapper.getTypeFactory().constructParametricType(APIResponse.class, type);
+
+            // Deserialise JSON response from API into Java class
+            String responseBody = response.body().string();
+
+            return objectMapper.readValue(responseBody, finalType);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            return new APIResponse<>(false, "Unknown error");
         }
     }
 
@@ -120,13 +123,7 @@ public class APIController {
                 .add("type", String.valueOf(appointmentType))
                 .build();
 
-        try (Response response = makePostRequest("/bookAppointment", requestBody)) {
-            String responseBody = response.body().string();
-
-            return new ObjectMapper().readValue(responseBody, new TypeReference<>() {});
-        } catch (IOException e) {
-            return new APIResponse<>(false, "Unknown error");
-        }
+        return makePostRequest("/bookAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
     }
 
     // Fetch all appointments for a specific date
@@ -147,13 +144,7 @@ public class APIController {
                 .add("genderIdentity", String.valueOf(genderIdentity))
                 .build();
 
-        try (Response response = makePostRequest("/updateUserInfo", requestBody)) {
-            String responseBody = response.body().string();
-
-            return new ObjectMapper().readValue(responseBody, new TypeReference<>() {});
-        } catch (IOException e) {
-            return new APIResponse<>(false, "Unknown error");
-        }
+        return makePostRequest("/updateUserInfo", requestBody, objectMapper.getTypeFactory().constructType(UserInfo.class));
     }
 
     // Add an appointment
@@ -163,13 +154,7 @@ public class APIController {
                 .add("duration", String.valueOf(duration))
                 .build();
 
-        try (Response response = makePostRequest("/addAppointment", requestBody)) {
-            String responseBody = response.body().string();
-
-            return new ObjectMapper().readValue(responseBody, new TypeReference<>() {});
-        } catch (IOException e) {
-            return new APIResponse<>(false, "Unknown error");
-        }
+        return makePostRequest("/addAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
     }
 
     // Fetch a currently ongoing appointment
@@ -207,6 +192,7 @@ public class APIController {
 
     public APIResponse<List<GenderIdentity>> getGenderIdentities() {
         return makeGetRequest("/genderIdentities", objectMapper.getTypeFactory().constructCollectionType(List.class, GenderIdentity.class));
+
     }
 
     public APIResponse<Appointment> cancelAppointment(Integer appointmentId) {
@@ -214,13 +200,7 @@ public class APIController {
                 .add("appointmentId", String.valueOf(appointmentId))
                 .build();
 
-        try (Response response = makePostRequest("/cancelAppointment", requestBody)) {
-            String responseBody = response.body().string();
-
-            return new ObjectMapper().readValue(responseBody, new TypeReference<>() {});
-        } catch (IOException e) {
-            return new APIResponse<>(false, "Unknown error");
-        }
+        return makePostRequest("/cancelAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
     }
 
     public APIResponse<List<Appointment>> getAppointmentsByMonthYear(YearMonth date) {

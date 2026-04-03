@@ -1,12 +1,10 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
-import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.text.Text;
 
 public class HomeController extends Controller {
@@ -68,11 +66,6 @@ public class HomeController extends Controller {
         );
         bookingButton.managedProperty().bind(bookingButton.visibleProperty());
 
-        bookedAppointmentsButton.visibleProperty().bind(
-                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
-        );
-        bookedAppointmentsButton.managedProperty().bind(bookedAppointmentsButton.visibleProperty());
-
         availabilityButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
         );
@@ -82,11 +75,6 @@ public class HomeController extends Controller {
                 Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
         );
         preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
-
-        clinicianBookedAppointmentsButton.visibleProperty().bind(
-                Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
-        );
-        clinicianBookedAppointmentsButton.managedProperty().bind(clinicianBookedAppointmentsButton.visibleProperty());
 
         patientInfoButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())

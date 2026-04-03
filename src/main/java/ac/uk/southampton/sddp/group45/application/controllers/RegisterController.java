@@ -4,13 +4,10 @@ import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.GenderIdentity;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-
-import java.io.IOException;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 

@@ -2,12 +2,10 @@ package ac.uk.southampton.sddp.group45.application.models;
 
 import ac.uk.southampton.sddp.group45.application.controllers.APIController;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 

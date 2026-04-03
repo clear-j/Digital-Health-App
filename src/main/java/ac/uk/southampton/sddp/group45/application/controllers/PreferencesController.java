@@ -7,16 +7,14 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.text.Text;
 
 import java.util.List;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
 public class PreferencesController extends Controller {
-    private UserModel userModel;
+    private final UserModel userModel;
 
     public PreferencesController(ViewController viewController, APIController apiController, UserModel userModel) {
         super(viewController, apiController);

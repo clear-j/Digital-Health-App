@@ -18,7 +18,7 @@ public class AppointmentInformationController extends Controller {
     @FXML
     private Text duration;
 
-    private AppointmentModel appointmentModel;
+    private final AppointmentModel appointmentModel;
 
     public AppointmentInformationController(ViewController viewController, APIController apiController, AppointmentModel appointmentModel) {
         super(viewController, apiController);

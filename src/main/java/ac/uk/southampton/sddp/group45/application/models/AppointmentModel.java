@@ -2,8 +2,6 @@ package ac.uk.southampton.sddp.group45.application.models;
 
 import ac.uk.southampton.sddp.group45.application.controllers.APIController;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import lombok.Getter;
@@ -11,7 +9,6 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 public class AppointmentModel extends Model {
     private final ObservableList<Appointment> availableAppointments = FXCollections.observableArrayList();

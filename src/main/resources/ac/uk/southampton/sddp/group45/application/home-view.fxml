@@ -45,10 +45,6 @@
                 maxWidth="Infinity" prefHeight="45"
                 styleClass="nhs-btn-outline"/>
 
-        <Button text="Booked Appointments" fx:id="clinicianBookedAppointmentsButton" onAction="#goToClinicianCalendar"
-                maxWidth="Infinity" prefHeight="45"
-                styleClass="nhs-btn-outline"/>
-
         <Button text="Chat" fx:id="chatButton" onAction="#goToChat"
                 prefHeight="45"
                 maxWidth="Infinity"

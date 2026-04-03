@@ -1,6 +1,5 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
-import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
 import javafx.fxml.FXML;
 import java.security.NoSuchAlgorithmException;
 

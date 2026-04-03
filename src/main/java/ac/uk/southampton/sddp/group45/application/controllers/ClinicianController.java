@@ -4,15 +4,12 @@ import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.util.StringConverter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
@@ -33,7 +30,7 @@ public class ClinicianController extends Controller {
     @FXML
     private Label doctorNameField;
 
-    private UserModel userModel;
+    private final UserModel userModel;
 
     // Constructor
     public ClinicianController(ViewController viewController, APIController apiController, UserModel userModel) {
@@ -78,7 +75,7 @@ public class ClinicianController extends Controller {
             public void decrement(int steps) {
                 try {
                     LocalTime current = LocalTime.parse(getValue(), DateTimeFormatter.ofPattern("HH:mm"));
-                    LocalTime updated = current.minusMinutes(30 * steps);
+                    LocalTime updated = current.minusMinutes(30L * steps);
 
                     // Keep it within your 08:00 - 18:00 bounds and handle lunch break
                     if (!updated.isBefore(LocalTime.of(8, 0)) && !updated.isAfter(LocalTime.of(18, 0))) {
@@ -100,7 +97,7 @@ public class ClinicianController extends Controller {
             public void increment(int steps) {
                 try {
                     LocalTime current = LocalTime.parse(getValue(), DateTimeFormatter.ofPattern("HH:mm"));
-                    LocalTime updated = current.plusMinutes(30 * steps);
+                    LocalTime updated = current.plusMinutes(30L * steps);
 
                     // Keep it within your 08:00 - 18:00 bounds and handle lunch break
                     if (!updated.isBefore(LocalTime.of(8, 0)) && !updated.isAfter(LocalTime.of(18, 0))) {

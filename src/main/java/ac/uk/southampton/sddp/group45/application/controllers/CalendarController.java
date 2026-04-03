@@ -1,7 +1,6 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
@@ -12,8 +11,7 @@ import java.util.Optional;
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
+import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -21,7 +19,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
@@ -44,15 +41,17 @@ public class CalendarController extends Controller{
     @FXML
     private Button cancelButton;
 
-    private AppointmentModel appointmentModel;
+    private final AppointmentModel appointmentModel;
+    private final UserModel userModel;
 
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
-    public CalendarController(ViewController viewController, APIController apiController, AppointmentModel appointmentModel) {
+    public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
         super(viewController, apiController);
 
         this.appointmentModel = appointmentModel;
+        this.userModel = userModel;
     }
 
     @FXML
@@ -60,12 +59,7 @@ public class CalendarController extends Controller{
         HBox.setHgrow(moreInfoButton, Priority.ALWAYS);
         HBox.setHgrow(cancelButton, Priority.ALWAYS);
 
-        appointments.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Appointment>() {
-            @Override
-            public void changed(ObservableValue<? extends Appointment> observable, Appointment oldValue, Appointment newValue) {
-                appointmentModel.setSelectedAppointment(newValue);
-            }
-        });
+        appointments.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> appointmentModel.setSelectedAppointment(newValue));
     }
 
     @FXML
@@ -88,7 +82,13 @@ public class CalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-        APIResponse<List<Appointment>> appointmentsResponse = apiController.getAppointments();
+        APIResponse<List<Appointment>> appointmentsResponse;
+
+        if (userModel.getType() == 1) {
+            appointmentsResponse = apiController.getClinicianAppointments();
+        } else {
+            appointmentsResponse = apiController.getAppointments();
+        }
 
         if (!appointmentsResponse.isSuccessful()) {
             viewController.activateView("home");
@@ -159,15 +159,21 @@ public class CalendarController extends Controller{
 
         LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
-        APIResponse<List<Appointment>> patientAppointmentsResponse = apiController.getAppointmentsByDate(date);
+        APIResponse<List<Appointment>> appointmentsResponse;
+        if (userModel.getType() == 1) {
+            appointmentsResponse = apiController.getClinicianAppointmentsByDate(date);
+        } else {
+            appointmentsResponse = apiController.getAppointmentsByDate(date);
+        }
 
-        if (!patientAppointmentsResponse.isSuccessful()) {
+
+        if (!appointmentsResponse.isSuccessful()) {
             viewController.activateView("home");
-            showAlert("Error", patientAppointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
+            showAlert("Error", appointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
             return;
         }
 
-        appointments.setItems(FXCollections.observableList(patientAppointmentsResponse.getResponse()));
+        appointments.setItems(FXCollections.observableList(appointmentsResponse.getResponse()));
     }
 
     @FXML
@@ -203,6 +209,7 @@ public class CalendarController extends Controller{
     }
 
     public void load()  {
+        userModel.update();
         fillCalendar(selectedMonth);
         updateInfo(selectedMonth, selectedDay);
     }

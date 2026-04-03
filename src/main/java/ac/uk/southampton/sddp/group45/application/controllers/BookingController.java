@@ -5,25 +5,16 @@ import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.AppointmentType;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
-import javafx.application.Platform;
-import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
 import javafx.scene.control.skin.DatePickerSkin;
 import javafx.util.Callback;
 import com.sun.javafx.scene.control.DatePickerContent;
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Method;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.MonthDay;
 import java.time.YearMonth;
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
