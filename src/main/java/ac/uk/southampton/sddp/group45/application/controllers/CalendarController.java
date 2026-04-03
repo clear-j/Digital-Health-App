@@ -7,6 +7,7 @@ import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
@@ -16,11 +17,10 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
@@ -38,6 +38,12 @@ public class CalendarController extends Controller{
     @FXML
     private Label dateLabel;
 
+    @FXML
+    private Button moreInfoButton;
+
+    @FXML
+    private Button cancelButton;
+
     private AppointmentModel appointmentModel;
 
     private YearMonth selectedMonth = YearMonth.now();
@@ -51,6 +57,9 @@ public class CalendarController extends Controller{
 
     @FXML
     private void initialize(){
+        HBox.setHgrow(moreInfoButton, Priority.ALWAYS);
+        HBox.setHgrow(cancelButton, Priority.ALWAYS);
+
         appointments.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Appointment>() {
             @Override
             public void changed(ObservableValue<? extends Appointment> observable, Appointment oldValue, Appointment newValue) {
@@ -169,6 +178,28 @@ public class CalendarController extends Controller{
         }
 
         viewController.activateView("appointment-info");
+    }
+
+    @FXML
+    private void cancelAppointment() {
+        if (appointmentModel.getSelectedAppointment() == null) {
+            showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
+            return;
+        }
+
+        Optional<ButtonType> result = showAlert("Confirmation", "Are you sure you want to cancel this appointment?", Alert.AlertType.CONFIRMATION);
+
+        if(result.isEmpty() || !result.get().equals(ButtonType.OK)) {
+            return;
+        }
+
+        APIResponse<Appointment> response = apiController.cancelAppointment(appointmentModel.getSelectedAppointment().getId());
+
+        if (!response.isSuccessful()) {
+            showAlert("Error", response.getErrorMessage(), Alert.AlertType.ERROR);
+        }
+
+        load();
     }
 
     public void load()  {

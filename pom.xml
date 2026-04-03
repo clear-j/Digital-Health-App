@@ -151,6 +151,10 @@
                             <mainClass>
                                 ac.uk.southampton.sddp.group45.application.Main
                             </mainClass>
+                            <options>
+                                <option>--add-opens</option>
+                                <option>javafx.controls/com.sun.javafx.scene.control=ALL-UNNAMED</option>
+                            </options>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>

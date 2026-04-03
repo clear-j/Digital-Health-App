@@ -20,9 +20,7 @@ import tools.jackson.databind.type.TypeFactory;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.time.*;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -211,6 +209,27 @@ public class APIController {
         return makeGetRequest("/genderIdentities", objectMapper.getTypeFactory().constructCollectionType(List.class, GenderIdentity.class));
     }
 
+    public APIResponse<Appointment> cancelAppointment(Integer appointmentId) {
+        RequestBody requestBody = new FormBody.Builder()
+                .add("appointmentId", String.valueOf(appointmentId))
+                .build();
+
+        try (Response response = makePostRequest("/cancelAppointment", requestBody)) {
+            String responseBody = response.body().string();
+
+            return new ObjectMapper().readValue(responseBody, new TypeReference<>() {});
+        } catch (IOException e) {
+            return new APIResponse<>(false, "Unknown error");
+        }
+    }
+
+    public APIResponse<List<Appointment>> getAppointmentsByMonthYear(YearMonth date) {
+        return makeGetRequest(
+                String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
+                        LocalDateTime.of(date.getYear(), date.getMonth(), 1, 0, 0),
+                        LocalDateTime.of(date.getYear(), date.getMonth(), date.getMonth().length(Year.isLeap(date.getYear())), LocalDateTime.MAX.getHour(), LocalDateTime.MAX.getMinute())
+                ), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    }
 
     public boolean isAuthenticated() {
         return getUser().isSuccessful();

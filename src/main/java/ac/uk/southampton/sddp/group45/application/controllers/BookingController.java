@@ -5,12 +5,25 @@ import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.AppointmentType;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
+import javafx.application.Platform;
+import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
+import javafx.scene.control.skin.DatePickerSkin;
+import javafx.util.Callback;
+import com.sun.javafx.scene.control.DatePickerContent;
 
+import java.lang.reflect.Method;
+import java.lang.reflect.Method;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.MonthDay;
+import java.time.YearMonth;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
@@ -29,8 +42,12 @@ public class BookingController extends Controller {
     @FXML
     private DatePicker datePicker;
 
+    private List<LocalDate> datesWithAppointments;
+
     private final AppointmentModel appointmentModel;
     private final UserModel userModel;
+
+    private Callback<DatePicker, DateCell> dayCellFactory;
 
     // Constructor
     public BookingController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
@@ -39,8 +56,16 @@ public class BookingController extends Controller {
         this.userModel = userModel;
     }
 
+    private void updateDatePickerAppointments(YearMonth date) {
+        APIResponse<List<Appointment>> response = apiController.getAppointmentsByMonthYear(date);
+
+        datesWithAppointments = response.getResponse().stream().map(a -> LocalDate.from(a.getStart())).distinct().toList();
+    }
+
     @Override
     protected void load() {
+        updateDatePickerAppointments(YearMonth.now());
+
         APIResponse<List<AppointmentType>> typesResponse = apiController.getAppointmentTypes();
 
         if (!typesResponse.isSuccessful()) {
@@ -65,6 +90,39 @@ public class BookingController extends Controller {
         slotListView.setItems(appointmentModel.availableAppointments());
         patientNameField.textProperty().bind(userModel.nameProperty());
         appointmentTypeComboBox.setPromptText("Select an appointment type");
+
+        dayCellFactory = new Callback<DatePicker, DateCell>() {
+            public DateCell call(final DatePicker datePicker) {
+                return new DateCell() {
+                    @Override public void updateItem(LocalDate item, boolean empty) {
+                        super.updateItem(item, empty);
+
+                        if (datesWithAppointments.contains(item)) {
+                            setStyle("-fx-background-color: #00a03c;");
+                        }
+
+                        if (item.isBefore(LocalDate.now())) {
+                            setDisable(true);
+                        }
+                    }
+                };
+            }
+        };
+
+        datePicker.setDayCellFactory(dayCellFactory);
+
+        datePicker.showingProperty().addListener((obs, wasShowing, isShowing) -> {
+            if (isShowing) {
+                DatePickerSkin skin = (DatePickerSkin) datePicker.getSkin();
+                DatePickerContent content = (DatePickerContent) skin.getPopupContent();
+
+                content.displayedYearMonthProperty().addListener((o, oldMonth, newMonth) -> {
+                    updateDatePickerAppointments(content.displayedYearMonthProperty().get());
+                    datePicker.setDayCellFactory(dayCellFactory);
+                    content.updateValues();
+                });
+            }
+        });
     }
 
     // Refresh the list of available slots
