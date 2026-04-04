@@ -19,6 +19,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.util.Callback;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
@@ -58,6 +59,24 @@ public class CalendarController extends Controller{
     private void initialize(){
         HBox.setHgrow(moreInfoButton, Priority.ALWAYS);
         HBox.setHgrow(cancelButton, Priority.ALWAYS);
+
+        appointments.setCellFactory(new Callback<ListView<Appointment>, ListCell<Appointment>>() {
+            @Override
+            public ListCell<Appointment> call(ListView<Appointment> param) {
+                return new ListCell<Appointment>() {
+                    @Override
+                    public void updateItem(Appointment item, boolean empty) {
+                        super.updateItem(item, empty);
+
+                        if (!empty) {
+                            setText("Test");
+                        } else {
+                            setText("");
+                        }
+                    }
+                };
+            }
+        });
 
         appointments.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> appointmentModel.setSelectedAppointment(newValue));
     }

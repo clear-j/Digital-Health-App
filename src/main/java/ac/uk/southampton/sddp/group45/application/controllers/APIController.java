@@ -197,7 +197,7 @@ public class APIController {
 
     public APIResponse<Appointment> cancelAppointment(Integer appointmentId) {
         RequestBody requestBody = new FormBody.Builder()
-                .add("appointmentId", String.valueOf(appointmentId))
+                .add("id", String.valueOf(appointmentId))
                 .build();
 
         return makePostRequest("/cancelAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
