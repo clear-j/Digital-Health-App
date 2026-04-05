@@ -1,10 +1,10 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.text.Text;
 
 public class HomeController extends Controller {
@@ -41,12 +41,17 @@ public class HomeController extends Controller {
     @FXML
     private Button patientInfoButton;
 
-    private final UserModel userModel;
+    @FXML
+    private Text nextAppointmentInfo;
 
-    public HomeController(ViewController viewController, APIController apiController, UserModel userModel) {
+    private final UserModel userModel;
+    private final AppointmentModel appointmentModel;
+
+    public HomeController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
         super(viewController, apiController);
 
         this.userModel = userModel;
+        this.appointmentModel = appointmentModel;
     }
 
     @FXML
@@ -61,11 +66,6 @@ public class HomeController extends Controller {
         );
         bookingButton.managedProperty().bind(bookingButton.visibleProperty());
 
-        bookedAppointmentsButton.visibleProperty().bind(
-                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
-        );
-        bookedAppointmentsButton.managedProperty().bind(bookedAppointmentsButton.visibleProperty());
-
         availabilityButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
         );
@@ -76,11 +76,6 @@ public class HomeController extends Controller {
         );
         preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
 
-        clinicianBookedAppointmentsButton.visibleProperty().bind(
-                Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
-        );
-        clinicianBookedAppointmentsButton.managedProperty().bind(clinicianBookedAppointmentsButton.visibleProperty());
-
         patientInfoButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
         );
@@ -88,7 +83,7 @@ public class HomeController extends Controller {
 
         name.textProperty().bind(userModel.nameProperty());
         email.textProperty().bind(userModel.emailProperty());
-        nhsNumber.textProperty().bind(userModel.nhsNumberProperty());
+        nhsNumber.textProperty().bind(userModel.getUserInfoModel().nhsNumberProperty());
     }
 
     @FXML
@@ -127,6 +122,20 @@ public class HomeController extends Controller {
 
     protected void load() {
         userModel.update();
+        appointmentModel.updateNextAppointment();
+
+        if (appointmentModel.getNextAppointment() != null) {
+            String name;
+            if (userModel.getType() == 1) {
+                name = appointmentModel.getNextAppointment().getPatient().getName();
+            } else {
+                name = appointmentModel.getNextAppointment().getPhysician().getName();
+            }
+
+            nextAppointmentInfo.setText(String.format("Your next appointment is at %s with %s", appointmentModel.getNextAppointment().getStart(), name));
+        } else {
+            nextAppointmentInfo.setText("You have no upcoming appointments");
+        }
     }
 
     protected void unload() {}

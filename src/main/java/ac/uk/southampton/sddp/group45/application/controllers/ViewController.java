@@ -1,7 +1,6 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.SceneControllerPair;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
@@ -12,7 +11,7 @@ public class ViewController {
     private final HashMap<String, SceneControllerPair> views = new HashMap<>();
     private final Stage stage;
     private final APIController apiController;
-    private List<String> prevScene = new ArrayList<>();
+    private final List<String> prevScene = new ArrayList<>();
     private String currentScene;
 
     public ViewController(Stage stage, APIController apiController) {
@@ -29,7 +28,7 @@ public class ViewController {
 
         // Remove current from history, don't add to history again
         String target = prevScene.getLast();
-        prevScene.remove(prevScene.size() - 1);
+        prevScene.removeLast();
 
         if (views.containsKey(target) && !target.equals("login")) {
             currentScene = target;

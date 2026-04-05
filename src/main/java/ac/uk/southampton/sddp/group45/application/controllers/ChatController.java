@@ -7,6 +7,7 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
@@ -14,6 +15,8 @@ import org.springframework.messaging.simp.stomp.StompHeaders;
 import org.springframework.messaging.simp.stomp.StompSession;
 
 import java.lang.reflect.Type;
+
+import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
 public class ChatController extends Controller {
     ObservableList<String> messages = FXCollections.observableArrayList();
@@ -48,11 +51,11 @@ public class ChatController extends Controller {
 
         // Decide who to send messages to based on whether the user is a physician or patient
         if (userModel.getType() == 0) {
-            from = appointmentModel.currentAppointment.getPatientId();
-            to = appointmentModel.currentAppointment.getPhysicianId();
+            from = appointmentModel.getCurrentAppointment().getPatientId();
+            to = appointmentModel.getCurrentAppointment().getPhysicianId();
         } else {
-            from = appointmentModel.currentAppointment.getPhysicianId();
-            to = appointmentModel.currentAppointment.getPatientId();
+            from = appointmentModel.getCurrentAppointment().getPhysicianId();
+            to = appointmentModel.getCurrentAppointment().getPatientId();
         }
 
         // Send chat message to other user
@@ -72,11 +75,12 @@ public class ChatController extends Controller {
 
         // Update models
         userModel.update();
-        appointmentModel.update();
+        appointmentModel.updateCurrentAppointment();
 
         // If the user is not currently in an appointment, send them back to the home screen
-        if (appointmentModel.currentAppointment == null) {
+        if (appointmentModel.getCurrentAppointment() == null) {
             viewController.activateView("home");
+            showAlert("No active appointment", "You do not have an active appointment at the moment", Alert.AlertType.INFORMATION);
             return;
         }
 
@@ -97,9 +101,9 @@ public class ChatController extends Controller {
 
                 // Decide whether to label received messages with the physician's or the patient's name
                 if (userModel.getType() == 1) {
-                    name = appointmentModel.currentAppointment.getPatient().name();
+                    name = appointmentModel.getCurrentAppointment().getPatient().getName();
                 } else {
-                    name = appointmentModel.currentAppointment.getPhysician().name();
+                    name = appointmentModel.getCurrentAppointment().getPhysician().getName();
                 }
 
                 // Display received message

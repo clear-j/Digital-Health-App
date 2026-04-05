@@ -1,22 +1,27 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
+import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.util.Callback;
+
+import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
 public class CalendarController extends Controller{
     @FXML
@@ -31,16 +36,49 @@ public class CalendarController extends Controller{
     @FXML
     private Label dateLabel;
 
+    @FXML
+    private Button moreInfoButton;
+
+    @FXML
+    private Button cancelButton;
+
+    private final AppointmentModel appointmentModel;
+    private final UserModel userModel;
+
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
-    public CalendarController(ViewController viewController, APIController apiController) {
+    public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
         super(viewController, apiController);
+
+        this.appointmentModel = appointmentModel;
+        this.userModel = userModel;
     }
 
     @FXML
     private void initialize(){
-        fillCalendar(selectedMonth);
+        HBox.setHgrow(moreInfoButton, Priority.ALWAYS);
+        HBox.setHgrow(cancelButton, Priority.ALWAYS);
+
+        appointments.setCellFactory(new Callback<ListView<Appointment>, ListCell<Appointment>>() {
+            @Override
+            public ListCell<Appointment> call(ListView<Appointment> param) {
+                return new ListCell<Appointment>() {
+                    @Override
+                    public void updateItem(Appointment item, boolean empty) {
+                        super.updateItem(item, empty);
+
+                        if (!empty) {
+                            setText("Test");
+                        } else {
+                            setText("");
+                        }
+                    }
+                };
+            }
+        });
+
+        appointments.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> appointmentModel.setSelectedAppointment(newValue));
     }
 
     @FXML
@@ -63,8 +101,21 @@ public class CalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-        List<Appointment> apts = apiController.getAppointments();
-        if (apts == null) apts = new ArrayList<>();
+        APIResponse<List<Appointment>> appointmentsResponse;
+
+        if (userModel.getType() == 1) {
+            appointmentsResponse = apiController.getClinicianAppointments();
+        } else {
+            appointmentsResponse = apiController.getAppointments();
+        }
+
+        if (!appointmentsResponse.isSuccessful()) {
+            viewController.activateView("home");
+            showAlert("Error", appointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
+        }
+
+        List<Appointment> appointments = appointmentsResponse.getResponse();
+        if (appointments == null) appointments = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
         String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
@@ -96,7 +147,7 @@ public class CalendarController extends Controller{
             LocalDate date = yearMonth.atDay(day);
 
             // Check if there's any appointment on this specific day
-            boolean hasAppointment = apts.stream()
+            boolean hasAppointment = appointments.stream()
                     .anyMatch(apt -> apt.getStart().toLocalDate().equals(date));
 
             // Apply styles based on availability (avoiding the alarming red color for empty days)
@@ -127,12 +178,57 @@ public class CalendarController extends Controller{
 
         LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
-        List<Appointment> patientAppointments = apiController.getAppointmentsByDate(date);
+        APIResponse<List<Appointment>> appointmentsResponse;
+        if (userModel.getType() == 1) {
+            appointmentsResponse = apiController.getClinicianAppointmentsByDate(date);
+        } else {
+            appointmentsResponse = apiController.getAppointmentsByDate(date);
+        }
 
-        appointments.setItems(FXCollections.observableList(patientAppointments));
+
+        if (!appointmentsResponse.isSuccessful()) {
+            viewController.activateView("home");
+            showAlert("Error", appointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
+            return;
+        }
+
+        appointments.setItems(FXCollections.observableList(appointmentsResponse.getResponse()));
+    }
+
+    @FXML
+    private void goToMoreInfo() {
+        if (appointmentModel.getSelectedAppointment() == null) {
+            showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
+            return;
+        }
+
+        viewController.activateView("appointment-info");
+    }
+
+    @FXML
+    private void cancelAppointment() {
+        if (appointmentModel.getSelectedAppointment() == null) {
+            showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
+            return;
+        }
+
+        Optional<ButtonType> result = showAlert("Confirmation", "Are you sure you want to cancel this appointment?", Alert.AlertType.CONFIRMATION);
+
+        if(result.isEmpty() || !result.get().equals(ButtonType.OK)) {
+            return;
+        }
+
+        APIResponse<Appointment> response = apiController.cancelAppointment(appointmentModel.getSelectedAppointment().getId());
+
+        if (!response.isSuccessful()) {
+            showAlert("Error", response.getErrorMessage(), Alert.AlertType.ERROR);
+        }
+
+        load();
     }
 
     public void load()  {
+        userModel.update();
         fillCalendar(selectedMonth);
         updateInfo(selectedMonth, selectedDay);
     }

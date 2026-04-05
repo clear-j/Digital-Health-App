@@ -4,15 +4,23 @@ import ac.uk.southampton.sddp.group45.application.controllers.APIController;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 public class AppointmentModel extends Model {
-    private ObservableList<Appointment> availableAppointments = FXCollections.observableArrayList();
+    private final ObservableList<Appointment> availableAppointments = FXCollections.observableArrayList();
 
-    public Appointment currentAppointment;
+    @Getter
+    @Setter
+    private Appointment selectedAppointment = null;
+
+    @Getter
+    private Appointment currentAppointment;
+    @Getter
+    private Appointment nextAppointment;
 
     public AppointmentModel(APIController apiController) {
         super(apiController);
@@ -23,16 +31,23 @@ public class AppointmentModel extends Model {
     }
 
     public void update() {
-        List<Appointment> appointments = apiController.getAvailableAppointments();
+        List<Appointment> appointments = apiController.getAvailableAppointments().getResponse();
 
         availableAppointments.clear();
         availableAppointments.addAll(appointments);
+    }
 
-        currentAppointment = apiController.getActiveAppointment();
+    public void updateCurrentAppointment() {
+        currentAppointment = apiController.getActiveAppointment().getResponse();
+    }
+
+    public void updateNextAppointment() {
+        nextAppointment = apiController.getNextAppointment().getResponse();
     }
 
     public void updateByDate(LocalDate date) {
-        List<Appointment> appointments = apiController.getAvailableAppointmentsByDate(date);
+        List<Appointment> appointments = apiController.getAvailableAppointmentsByDate(date).getResponse();
+
         availableAppointments.clear();
         availableAppointments.addAll(appointments);
     }
