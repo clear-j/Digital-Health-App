@@ -129,10 +129,10 @@ public class HomeController extends Controller {
             if (userModel.getType() == 1) {
                 name = appointmentModel.getNextAppointment().getPatient().getName();
             } else {
-                name = appointmentModel.getNextAppointment().getPhysician().getName();
+                name = appointmentModel.getNextAppointment().getAppointment().getPhysician().getName();
             }
 
-            nextAppointmentInfo.setText(String.format("Your next appointment is at %s with %s", appointmentModel.getNextAppointment().getStart(), name));
+            nextAppointmentInfo.setText(String.format("Your next appointment is at %s with %s", appointmentModel.getNextAppointment().getAppointment().getStart(), name));
         } else {
             nextAppointmentInfo.setText("You have no upcoming appointments");
         }

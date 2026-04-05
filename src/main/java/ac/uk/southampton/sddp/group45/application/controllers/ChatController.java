@@ -51,11 +51,11 @@ public class ChatController extends Controller {
 
         // Decide who to send messages to based on whether the user is a physician or patient
         if (userModel.getType() == 0) {
-            from = appointmentModel.getCurrentAppointment().getPatientId();
-            to = appointmentModel.getCurrentAppointment().getPhysicianId();
+            from = appointmentModel.getCurrentAppointment().getPatient().getId();
+            to = appointmentModel.getCurrentAppointment().getAppointment().getPhysician().getId();
         } else {
-            from = appointmentModel.getCurrentAppointment().getPhysicianId();
-            to = appointmentModel.getCurrentAppointment().getPatientId();
+            from = appointmentModel.getCurrentAppointment().getAppointment().getPhysician().getId();
+            to = appointmentModel.getCurrentAppointment().getPatient().getId();
         }
 
         // Send chat message to other user
@@ -103,7 +103,7 @@ public class ChatController extends Controller {
                 if (userModel.getType() == 1) {
                     name = appointmentModel.getCurrentAppointment().getPatient().getName();
                 } else {
-                    name = appointmentModel.getCurrentAppointment().getPhysician().getName();
+                    name = appointmentModel.getCurrentAppointment().getAppointment().getPhysician().getName();
                 }
 
                 // Display received message

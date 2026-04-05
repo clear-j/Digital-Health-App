@@ -9,7 +9,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.collections.FXCollections;
@@ -19,7 +19,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.util.Callback;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
@@ -28,7 +27,7 @@ public class CalendarController extends Controller{
     private Label monthLabel;
 
     @FXML
-    private ListView<Appointment> appointments;
+    private ListView<Booking> appointments;
 
     @FXML
     private GridPane calendarGrid;
@@ -60,24 +59,6 @@ public class CalendarController extends Controller{
         HBox.setHgrow(moreInfoButton, Priority.ALWAYS);
         HBox.setHgrow(cancelButton, Priority.ALWAYS);
 
-        appointments.setCellFactory(new Callback<ListView<Appointment>, ListCell<Appointment>>() {
-            @Override
-            public ListCell<Appointment> call(ListView<Appointment> param) {
-                return new ListCell<Appointment>() {
-                    @Override
-                    public void updateItem(Appointment item, boolean empty) {
-                        super.updateItem(item, empty);
-
-                        if (!empty) {
-                            setText("Test");
-                        } else {
-                            setText("");
-                        }
-                    }
-                };
-            }
-        });
-
         appointments.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> appointmentModel.setSelectedAppointment(newValue));
     }
 
@@ -101,12 +82,12 @@ public class CalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-        APIResponse<List<Appointment>> appointmentsResponse;
+        APIResponse<List<Booking>> appointmentsResponse;
 
         if (userModel.getType() == 1) {
-            appointmentsResponse = apiController.getClinicianAppointments();
+            appointmentsResponse = apiController.getPhysicianBookings();
         } else {
-            appointmentsResponse = apiController.getAppointments();
+            appointmentsResponse = apiController.getPatientBookings();
         }
 
         if (!appointmentsResponse.isSuccessful()) {
@@ -114,7 +95,7 @@ public class CalendarController extends Controller{
             showAlert("Error", appointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
         }
 
-        List<Appointment> appointments = appointmentsResponse.getResponse();
+        List<Booking> appointments = appointmentsResponse.getResponse();
         if (appointments == null) appointments = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
@@ -148,7 +129,7 @@ public class CalendarController extends Controller{
 
             // Check if there's any appointment on this specific day
             boolean hasAppointment = appointments.stream()
-                    .anyMatch(apt -> apt.getStart().toLocalDate().equals(date));
+                    .anyMatch(apt -> apt.getAppointment().getStart().toLocalDate().equals(date));
 
             // Apply styles based on availability (avoiding the alarming red color for empty days)
             if (hasAppointment) {
@@ -178,11 +159,11 @@ public class CalendarController extends Controller{
 
         LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
-        APIResponse<List<Appointment>> appointmentsResponse;
+        APIResponse<List<Booking>> appointmentsResponse;
         if (userModel.getType() == 1) {
-            appointmentsResponse = apiController.getClinicianAppointmentsByDate(date);
+            appointmentsResponse = apiController.getPhysicianBookingsByDate(date);
         } else {
-            appointmentsResponse = apiController.getAppointmentsByDate(date);
+            appointmentsResponse = apiController.getPatientBookingsByDate(date);
         }
 
 
@@ -218,7 +199,7 @@ public class CalendarController extends Controller{
             return;
         }
 
-        APIResponse<Appointment> response = apiController.cancelAppointment(appointmentModel.getSelectedAppointment().getId());
+        APIResponse<Void> response = apiController.cancelAppointment(appointmentModel.getSelectedAppointment().getId());
 
         if (!response.isSuccessful()) {
             showAlert("Error", response.getErrorMessage(), Alert.AlertType.ERROR);

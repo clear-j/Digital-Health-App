@@ -3,6 +3,7 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.AppointmentType;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.fxml.FXML;
@@ -48,7 +49,7 @@ public class BookingController extends Controller {
     }
 
     private void updateDatePickerAppointments(YearMonth date) {
-        APIResponse<List<Appointment>> response = apiController.getAppointmentsByMonthYear(date);
+        APIResponse<List<Appointment>> response = apiController.getAvailableAppointmentsByMonthYear(date);
 
         datesWithAppointments = response.getResponse().stream().map(a -> LocalDate.from(a.getStart())).distinct().toList();
     }
@@ -138,7 +139,7 @@ public class BookingController extends Controller {
             return;
         }
 
-        APIResponse<Appointment> bookingResponse = apiController.bookAppointment(selectedAppointment.getId(), selectedAppointmentType.getId());
+        APIResponse<Booking> bookingResponse = apiController.bookAppointment(selectedAppointment.getId(), selectedAppointmentType.getId());
 
         if (bookingResponse.isSuccessful()) {
             showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);

@@ -1,6 +1,7 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import javafx.fxml.FXML;
 import javafx.scene.text.Text;
@@ -28,12 +29,12 @@ public class AppointmentInformationController extends Controller {
 
     @Override
     protected void load() {
-        Appointment selectedAppointment = appointmentModel.getSelectedAppointment();
+        Booking selectedAppointment = appointmentModel.getSelectedAppointment();
 
-        physician.setText(selectedAppointment.getPhysician().getName());
-        start.setText(selectedAppointment.getStart().toString());
-        end.setText(selectedAppointment.getStart().plusMinutes(selectedAppointment.getDuration()).toString());
-        duration.setText(String.valueOf(selectedAppointment.getDuration()) + " minutes");
+        physician.setText(selectedAppointment.getAppointment().getPhysician().getName());
+        start.setText(selectedAppointment.getAppointment().getStart().toString());
+        end.setText(selectedAppointment.getAppointment().getStart().plusMinutes(selectedAppointment.getAppointment().getDuration()).toString());
+        duration.setText(selectedAppointment.getAppointment().getDuration() + " minutes");
     }
 
     @Override

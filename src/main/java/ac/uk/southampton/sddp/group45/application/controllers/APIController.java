@@ -112,30 +112,25 @@ public class APIController {
     }
 
     // Fetch all appointments
-    public APIResponse<List<Appointment>> getAppointments() {
-        return makeGetRequest("/appointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    public APIResponse<List<Booking>> getPatientBookings() {
+        return makeGetRequest("/appointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
     // Book an appointment
-    public APIResponse<Appointment> bookAppointment(Integer id, Integer appointmentType) {
+    public APIResponse<Booking> bookAppointment(Integer id, Integer appointmentType) {
         RequestBody requestBody = new FormBody.Builder()
                 .add("id", String.valueOf(id))
                 .add("type", String.valueOf(appointmentType))
                 .build();
 
-        return makePostRequest("/bookAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
+        return makePostRequest("/bookAppointment", requestBody, objectMapper.getTypeFactory().constructType(Booking.class));
     }
 
     // Fetch all appointments for a specific date
-    public APIResponse<List<Appointment>> getAppointmentsByDate(LocalDate date) {
+    public APIResponse<List<Booking>> getPatientBookingsByDate(LocalDate date) {
         return makeGetRequest(String.format("/appointmentsByDate?dateStart=%s&dateEnd=%s",
                 date.atStartOfDay(),
-                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
-    }
-
-    // Fetch user info
-    public APIResponse<UserInfo> getUserInfo() {
-        return makeGetRequest("/userInfo", objectMapper.getTypeFactory().constructType(UserInfo.class));
+                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
     public APIResponse<UserInfo> updateUserInfo(String nhsNumber, Integer genderIdentity) {
@@ -158,36 +153,36 @@ public class APIController {
     }
 
     // Fetch a currently ongoing appointment
-    public APIResponse<Appointment> getActiveAppointment() {
-        return makeGetRequest("/activeAppointment", objectMapper.getTypeFactory().constructType(Appointment.class));
+    public APIResponse<Booking> getActiveBooking() {
+        return makeGetRequest("/activeAppointment", objectMapper.getTypeFactory().constructType(Booking.class));
     }
 
-    public APIResponse<Appointment> getNextAppointment() {
-        return makeGetRequest("/nextAppointment", objectMapper.getTypeFactory().constructType(Appointment.class));
+    public APIResponse<Booking> getNextBooking() {
+        return makeGetRequest("/nextAppointment", objectMapper.getTypeFactory().constructType(Booking.class));
     }
 
     // Fetch all booked clinician appointments
-    public APIResponse<List<Appointment>> getBookedClinicianAppointments() {
-        return makeGetRequest("/bookedClinicianAppointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    public APIResponse<List<Booking>> getPhysicianBookings() {
+        return makeGetRequest("/bookedClinicianAppointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
     // Fetch all booked clinician appointments for a specific date
-    public APIResponse<List<Appointment>> getBookedClinicianAppointmentsByDate(LocalDate date) {
+    public APIResponse<List<Booking>> getPhysicianBookingsByDate(LocalDate date) {
         return makeGetRequest(String.format("/bookedClinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
                 date.atStartOfDay(),
-                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
     // Fetch all clinician appointments
-    public APIResponse<List<Appointment>> getClinicianAppointments() {
-        return makeGetRequest("/clinicianAppointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    public APIResponse<List<Booking>> getClinicianAppointments() {
+        return makeGetRequest("/clinicianAppointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
     // Fetch all clinician appointments for a specific date
-    public APIResponse<List<Appointment>> getClinicianAppointmentsByDate(LocalDate date) {
+    public APIResponse<List<Booking>> getPhysicianAppointmentsByDate(LocalDate date) {
         return makeGetRequest(String.format("/clinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
                 date.atStartOfDay(),
-                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
     public APIResponse<List<GenderIdentity>> getGenderIdentities() {
@@ -195,15 +190,15 @@ public class APIController {
 
     }
 
-    public APIResponse<Appointment> cancelAppointment(Integer appointmentId) {
+    public APIResponse<Void> cancelAppointment(Integer appointmentId) {
         RequestBody requestBody = new FormBody.Builder()
                 .add("id", String.valueOf(appointmentId))
                 .build();
 
-        return makePostRequest("/cancelAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
+        return makePostRequest("/cancelAppointment", requestBody, objectMapper.getTypeFactory().constructType(Void.class));
     }
 
-    public APIResponse<List<Appointment>> getAppointmentsByMonthYear(YearMonth date) {
+    public APIResponse<List<Appointment>> getAvailableAppointmentsByMonthYear(YearMonth date) {
         return makeGetRequest(
                 String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
                         LocalDateTime.of(date.getYear(), date.getMonth(), 1, 0, 0),
