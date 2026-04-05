@@ -85,7 +85,7 @@ public class CalendarController extends Controller{
         // Fill calendar with dates and appointments
         APIResponse<List<Appointment>> appointmentsResponse;
 
-        appointmentsResponse = apiController.getBookings();
+        appointmentsResponse = apiController.getBookingsByMonth(selectedMonth);
 
         if (!appointmentsResponse.isSuccessful()) {
             viewController.activateView("home");

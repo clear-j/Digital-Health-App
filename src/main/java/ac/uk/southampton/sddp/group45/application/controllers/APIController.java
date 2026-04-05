@@ -192,6 +192,19 @@ public class APIController {
         return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
+    public APIResponse<List<Appointment>> getBookingsByMonth(YearMonth date) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("bookingsByDate")
+                .addQueryParameter("dateStart", getStartOfMonth(date).toString())
+                .addQueryParameter("dateEnd", getEndOfMonth(date).toString())
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    }
+
     public APIResponse<User> updateUserInfo(String nhsNumber, Integer genderIdentity) {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
