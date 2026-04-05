@@ -49,7 +49,7 @@ public class BookingController extends Controller {
     }
 
     private void updateDatePickerAppointments(YearMonth date) {
-        APIResponse<List<Appointment>> response = apiController.getAvailableAppointmentsByMonthYear(date);
+        APIResponse<List<Appointment>> response = apiController.getAvailableAppointmentsInMonth(date);
 
         datesWithAppointments = response.getResponse().stream().map(a -> LocalDate.from(a.getStart())).distinct().toList();
     }
@@ -139,7 +139,7 @@ public class BookingController extends Controller {
             return;
         }
 
-        APIResponse<Booking> bookingResponse = apiController.bookAppointment(selectedAppointment.getId(), selectedAppointmentType.getId());
+        APIResponse<Appointment> bookingResponse = apiController.bookAppointment(selectedAppointment.getId(), selectedAppointmentType.getId());
 
         if (bookingResponse.isSuccessful()) {
             showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);

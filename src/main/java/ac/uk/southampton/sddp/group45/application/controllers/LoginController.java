@@ -17,10 +17,10 @@ public class LoginController extends Controller {
     @FXML
     private void login() throws NoSuchAlgorithmException {
         apiController.authenticate().thenRun(() -> {
-            if (apiController.getUser().getResponse().isRegistered()) {
-                viewController.activateView("home");
-            } else {
+            if (apiController.getUser().getResponse().getUserInfo() == null) {
                 viewController.activateView("register");
+            } else {
+                viewController.activateView("home");
             }
         });
     }

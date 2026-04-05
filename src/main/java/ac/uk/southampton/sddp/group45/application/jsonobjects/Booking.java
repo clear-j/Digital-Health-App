@@ -12,8 +12,6 @@ import lombok.ToString;
 public class Booking {
     private Integer id;
 
-    private Appointment appointment;
-
     private Integer type;
 
     private User patient;

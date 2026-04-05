@@ -2,6 +2,7 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.GenderIdentity;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.UserInfo;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -31,7 +32,7 @@ public class RegisterController extends Controller {
             return;
         }
 
-        APIResponse<UserInfo> response = apiController.updateUserInfo(nhsNumber.getText(), selectedGender.getId());
+        APIResponse<User> response = apiController.updateUserInfo(nhsNumber.getText(), selectedGender.getId());
 
         if (response.isSuccessful()) {
             genderSelection.getSelectionModel().clearSelection();

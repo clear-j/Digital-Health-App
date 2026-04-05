@@ -9,6 +9,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
@@ -27,7 +28,7 @@ public class CalendarController extends Controller{
     private Label monthLabel;
 
     @FXML
-    private ListView<Booking> appointments;
+    private ListView<Appointment> appointments;
 
     @FXML
     private GridPane calendarGrid;
@@ -82,20 +83,16 @@ public class CalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-        APIResponse<List<Booking>> appointmentsResponse;
+        APIResponse<List<Appointment>> appointmentsResponse;
 
-        if (userModel.getType() == 1) {
-            appointmentsResponse = apiController.getPhysicianBookings();
-        } else {
-            appointmentsResponse = apiController.getPatientBookings();
-        }
+        appointmentsResponse = apiController.getBookings();
 
         if (!appointmentsResponse.isSuccessful()) {
             viewController.activateView("home");
             showAlert("Error", appointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
         }
 
-        List<Booking> appointments = appointmentsResponse.getResponse();
+        List<Appointment> appointments = appointmentsResponse.getResponse();
         if (appointments == null) appointments = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
@@ -129,7 +126,7 @@ public class CalendarController extends Controller{
 
             // Check if there's any appointment on this specific day
             boolean hasAppointment = appointments.stream()
-                    .anyMatch(apt -> apt.getAppointment().getStart().toLocalDate().equals(date));
+                    .anyMatch(apt -> apt.getStart().toLocalDate().equals(date));
 
             // Apply styles based on availability (avoiding the alarming red color for empty days)
             if (hasAppointment) {
@@ -159,12 +156,8 @@ public class CalendarController extends Controller{
 
         LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
-        APIResponse<List<Booking>> appointmentsResponse;
-        if (userModel.getType() == 1) {
-            appointmentsResponse = apiController.getPhysicianBookingsByDate(date);
-        } else {
-            appointmentsResponse = apiController.getPatientBookingsByDate(date);
-        }
+        APIResponse<List<Appointment>> appointmentsResponse;
+        appointmentsResponse = apiController.getBookingsByDate(date);
 
 
         if (!appointmentsResponse.isSuccessful()) {
@@ -199,7 +192,7 @@ public class CalendarController extends Controller{
             return;
         }
 
-        APIResponse<Void> response = apiController.cancelAppointment(appointmentModel.getSelectedAppointment().getId());
+        APIResponse<Void> response = apiController.cancelBooking(appointmentModel.getSelectedAppointment().getId());
 
         if (!response.isSuccessful()) {
             showAlert("Error", response.getErrorMessage(), Alert.AlertType.ERROR);

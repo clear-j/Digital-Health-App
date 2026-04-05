@@ -1,5 +1,6 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.fxml.FXML;
@@ -200,11 +201,11 @@ public class ClinicianController extends Controller {
             return;
         }
 
-        List<Booking> apts = apiController.getPhysicianAppointmentsByDate(date).getResponse();
+        List<Appointment> apts = apiController.getPhysicianAppointmentsByDate(date).getResponse();
 
-        for (Booking apt : apts) {
-            LocalTime aptStart = apt.getAppointment().getStart().toLocalTime();
-            LocalTime aptEnd = apt.getAppointment().getStart().plusMinutes(apt.getAppointment().getDuration()).toLocalTime();
+        for (Appointment apt : apts) {
+            LocalTime aptStart = apt.getStart().toLocalTime();
+            LocalTime aptEnd = apt.getStart().plusMinutes(apt.getDuration()).toLocalTime();
 
             if (startTime.isBefore(aptEnd) && endTime.isAfter(aptStart)) {
                 showAlert("Error", "Appointment already exists for this time", Alert.AlertType.ERROR);

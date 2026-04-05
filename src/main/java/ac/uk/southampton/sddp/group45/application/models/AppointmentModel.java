@@ -16,12 +16,12 @@ public class AppointmentModel extends Model {
 
     @Getter
     @Setter
-    private Booking selectedAppointment = null;
+    private Appointment selectedAppointment = null;
 
     @Getter
-    private Booking currentAppointment;
+    private Appointment currentAppointment;
     @Getter
-    private Booking nextAppointment;
+    private Appointment nextAppointment;
 
     public AppointmentModel(APIController apiController) {
         super(apiController);

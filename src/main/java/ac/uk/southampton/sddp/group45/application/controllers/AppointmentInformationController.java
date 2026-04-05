@@ -29,12 +29,12 @@ public class AppointmentInformationController extends Controller {
 
     @Override
     protected void load() {
-        Booking selectedAppointment = appointmentModel.getSelectedAppointment();
+        Appointment selectedAppointment = appointmentModel.getSelectedAppointment();
 
-        physician.setText(selectedAppointment.getAppointment().getPhysician().getName());
-        start.setText(selectedAppointment.getAppointment().getStart().toString());
-        end.setText(selectedAppointment.getAppointment().getStart().plusMinutes(selectedAppointment.getAppointment().getDuration()).toString());
-        duration.setText(selectedAppointment.getAppointment().getDuration() + " minutes");
+        physician.setText(selectedAppointment.getPhysician().getName());
+        start.setText(selectedAppointment.getStart().toString());
+        end.setText(selectedAppointment.getStart().plusMinutes(selectedAppointment.getDuration()).toString());
+        duration.setText(selectedAppointment.getDuration() + " minutes");
     }
 
     @Override
