@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class Appointment {
     private Integer id;
     private LocalDateTime start;
-    private Integer duration;
+    private LocalDateTime end;
     private User physician;
     private Booking booking;
 
@@ -23,6 +23,6 @@ public class Appointment {
                 " - " +
                 start.toString() +
                 " - " +
-                start.plusMinutes(duration).toString();
+                end.toString();
     }
 }

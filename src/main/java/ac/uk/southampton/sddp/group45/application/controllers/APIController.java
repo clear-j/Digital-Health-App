@@ -222,7 +222,7 @@ public class APIController {
     }
 
     // Add an appointment
-    public APIResponse<Appointment> addAppointment(LocalDateTime start, Integer duration) {
+    public APIResponse<Appointment> addAppointment(LocalDateTime start, LocalDateTime end) {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
                 .host(API_HOST)
@@ -232,7 +232,7 @@ public class APIController {
 
         RequestBody requestBody = new FormBody.Builder()
                 .add("start", start.toString())
-                .add("duration", String.valueOf(duration))
+                .add("end", end.toString())
                 .build();
 
         return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));

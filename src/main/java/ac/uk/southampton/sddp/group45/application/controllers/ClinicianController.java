@@ -205,7 +205,7 @@ public class ClinicianController extends Controller {
 
         for (Appointment apt : apts) {
             LocalTime aptStart = apt.getStart().toLocalTime();
-            LocalTime aptEnd = apt.getStart().plusMinutes(apt.getDuration()).toLocalTime();
+            LocalTime aptEnd = apt.getEnd().toLocalTime();
 
             if (startTime.isBefore(aptEnd) && endTime.isAfter(aptStart)) {
                 showAlert("Error", "Appointment already exists for this time", Alert.AlertType.ERROR);
@@ -214,9 +214,10 @@ public class ClinicianController extends Controller {
         }
 
         LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
+        LocalDateTime endDateTime = LocalDateTime.of(date, endTime);
 
         // Create appointment
-        if (apiController.addAppointment(startDateTime, (int) MINUTES.between(startTime, endTime)).isSuccessful()) {
+        if (apiController.addAppointment(startDateTime, endDateTime).isSuccessful()) {
             showAlert("Success", "Appointment successfully added", Alert.AlertType.INFORMATION);
         } else {
             showAlert("Failure", "Appointment could not be added", Alert.AlertType.ERROR);

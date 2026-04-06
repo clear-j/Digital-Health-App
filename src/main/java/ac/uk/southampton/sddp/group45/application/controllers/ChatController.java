@@ -70,9 +70,6 @@ public class ChatController extends Controller {
 
     @Override
     protected void load() {
-        // Clear the message display of previous messaged
-        messages.clear();
-
         // Update models
         userModel.update();
         appointmentModel.updateCurrentAppointment();
@@ -114,10 +111,14 @@ public class ChatController extends Controller {
 
     @Override
     protected void unload() {
+        appointmentModel.updateCurrentAppointment();
+
         // Disconnect from websocket session on exit from chat
-        if (session != null) {
+        if (appointmentModel.getCurrentAppointment() != null && session != null) {
             session.disconnect();
             session = null;
+
+            messages.clear();
         }
     }
 }
