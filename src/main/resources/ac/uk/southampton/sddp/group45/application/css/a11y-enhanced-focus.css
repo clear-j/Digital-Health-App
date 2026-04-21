@@ -1,0 +1,15 @@
+/* a11y-enhanced-focus.css - makes the keyboard focus ring much
+ * bigger and brighter, so Tab-key users can easily see which
+ * control is selected.
+ */
+
+.button:focused,
+.text-field:focused, .text-area:focused,
+.combo-box:focused, .choice-box:focused,
+.date-picker:focused, .spinner:focused,
+.list-view:focused, .check-box:focused,
+.radio-button:focused {
+    -fx-border-color: -color-focus;
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(three-pass-box, -color-focus-glow, 10, 0.85, 0, 0);
+}

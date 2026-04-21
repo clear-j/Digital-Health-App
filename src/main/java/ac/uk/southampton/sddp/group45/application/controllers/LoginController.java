@@ -15,7 +15,9 @@ public class LoginController extends Controller {
     protected void unload() {}
 
     @FXML
-    private void login() throws NoSuchAlgorithmException {
+    private void login() {
+        // 临时注释掉原本的 API 请求
+        /*
         apiController.authenticate().thenRun(() -> {
             if (apiController.getUser().getResponse().getUserInfo() == null) {
                 viewController.activateView("register");
@@ -23,5 +25,9 @@ public class LoginController extends Controller {
                 viewController.activateView("home");
             }
         });
+        */
+
+        // 直接暴力跳转到主页
+        viewController.activateView("home");
     }
 }

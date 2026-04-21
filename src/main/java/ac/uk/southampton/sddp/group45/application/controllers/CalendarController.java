@@ -135,7 +135,7 @@ public class CalendarController extends Controller{
                 dayButton.getStyleClass().add("red-button");
             }
 
-            dayButton.setOnAction(_ -> {
+            dayButton.setOnAction( e -> {
                 selectedDay = Integer.parseInt(dayButton.getText());
                 updateInfo(selectedMonth, selectedDay);
             });
@@ -188,7 +188,7 @@ public class CalendarController extends Controller{
 
         Optional<ButtonType> result = showAlert("Confirmation", "Are you sure you want to cancel this appointment?", Alert.AlertType.CONFIRMATION);
 
-        if(result.isEmpty() || !result.get().equals(ButtonType.OK)) {
+        if(!result.isPresent() || !result.get().equals(ButtonType.OK)) {
             return;
         }
 

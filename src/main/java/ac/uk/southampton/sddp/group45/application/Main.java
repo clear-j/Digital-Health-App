@@ -3,6 +3,7 @@ package ac.uk.southampton.sddp.group45.application;
 import ac.uk.southampton.sddp.group45.application.controllers.*;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
+import ac.uk.southampton.sddp.group45.application.services.ThemeManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -57,55 +58,77 @@ public class Main extends Application {
             }
         };
 
-        // Load FXML views and register them with the ViewController
+        ThemeManager themeManager = ThemeManager.getInstance();
+
+        // -----------------------------------------------------------------
+        // Load FXML views. Every Scene is registered with the ThemeManager
+        // so font-size / theme / overlay changes cascade everywhere.
+        // -----------------------------------------------------------------
+
         FXMLLoader loginLoader = new FXMLLoader(getClass().getResource("login-view.fxml"));
         loginLoader.setControllerFactory(controllerFactory);
-        viewController.addView("login", new SceneControllerPair(new Scene(loginLoader.load(), 500, 550), loginLoader.getController()));
+        Scene loginScene = new Scene(loginLoader.load(), 500, 550);
+        themeManager.register(loginScene);
+        viewController.addView("login", new SceneControllerPair(loginScene, loginLoader.getController()));
 
-        // Register View
         FXMLLoader registerLoader = new FXMLLoader(getClass().getResource("register-view.fxml"));
         registerLoader.setControllerFactory(controllerFactory);
-        viewController.addView("register", new SceneControllerPair(new Scene(registerLoader.load(), 500, 550), registerLoader.getController()));
+        Scene registerScene = new Scene(registerLoader.load(), 500, 550);
+        themeManager.register(registerScene);
+        viewController.addView("register", new SceneControllerPair(registerScene, registerLoader.getController()));
 
-        // Home View
         FXMLLoader homeLoader = new FXMLLoader(getClass().getResource("home-view.fxml"));
         homeLoader.setControllerFactory(controllerFactory);
-        viewController.addView("home", new SceneControllerPair(new Scene(homeLoader.load(), 500, 550), homeLoader.getController()));
+        Scene homeScene = new Scene(homeLoader.load(), 560, 680);
+        themeManager.register(homeScene);
+        viewController.addView("home", new SceneControllerPair(homeScene, homeLoader.getController()));
 
-
-        // Sprint 1: User Booking View (User Story #1)
         FXMLLoader userBookingLoader = new FXMLLoader(getClass().getResource("user-booking-view.fxml"));
         userBookingLoader.setControllerFactory(controllerFactory);
-        viewController.addView("user-booking", new SceneControllerPair(new Scene(userBookingLoader.load(), 500, 550), userBookingLoader.getController()));
+        Scene userBookingScene = new Scene(userBookingLoader.load(), 500, 550);
+        themeManager.register(userBookingScene);
+        viewController.addView("user-booking", new SceneControllerPair(userBookingScene, userBookingLoader.getController()));
 
-
-        // Sprint 1: Clinician Availability View (User Story #5)
         FXMLLoader clinicianLoader = new FXMLLoader(getClass().getResource("clinician-availability-view.fxml"));
         clinicianLoader.setControllerFactory(controllerFactory);
-        viewController.addView("clinician-availability", new SceneControllerPair(new Scene(clinicianLoader.load(), 500, 550), clinicianLoader.getController()));
+        Scene clinicianScene = new Scene(clinicianLoader.load(), 500, 550);
+        themeManager.register(clinicianScene);
+        viewController.addView("clinician-availability", new SceneControllerPair(clinicianScene, clinicianLoader.getController()));
 
         FXMLLoader calendarLoader = new FXMLLoader(getClass().getResource("calendar-view.fxml"));
         calendarLoader.setControllerFactory(controllerFactory);
-        viewController.addView("calendar", new SceneControllerPair(new Scene(calendarLoader.load(), 500, 650), calendarLoader.getController()));
+        Scene calendarScene = new Scene(calendarLoader.load(), 500, 650);
+        themeManager.register(calendarScene);
+        viewController.addView("calendar", new SceneControllerPair(calendarScene, calendarLoader.getController()));
 
         FXMLLoader preferencesLoader = new FXMLLoader(getClass().getResource("preferences-view.fxml"));
         preferencesLoader.setControllerFactory(controllerFactory);
-        viewController.addView("preferences", new SceneControllerPair(new Scene(preferencesLoader.load(), 500, 500), preferencesLoader.getController()));
+        Scene preferencesScene = new Scene(preferencesLoader.load(), 800, 1000);
+        themeManager.register(preferencesScene);
+        viewController.addView("preferences", new SceneControllerPair(preferencesScene, preferencesLoader.getController()));
 
         FXMLLoader chatLoader = new FXMLLoader(getClass().getResource("chat-view.fxml"));
         chatLoader.setControllerFactory(controllerFactory);
-        viewController.addView("chat", new SceneControllerPair(new Scene(chatLoader.load(), 500, 400), chatLoader.getController()));
-
+        Scene chatScene = new Scene(chatLoader.load(), 500, 400);
+        themeManager.register(chatScene);
+        viewController.addView("chat", new SceneControllerPair(chatScene, chatLoader.getController()));
 
         FXMLLoader patientInfoLoader = new FXMLLoader(getClass().getResource("patient-info-view.fxml"));
         patientInfoLoader.setControllerFactory(controllerFactory);
-        viewController.addView("patient-info", new SceneControllerPair(new Scene(patientInfoLoader.load(), 500, 500), patientInfoLoader.getController()));
+        Scene patientInfoScene = new Scene(patientInfoLoader.load(), 500, 500);
+        themeManager.register(patientInfoScene);
+        viewController.addView("patient-info", new SceneControllerPair(patientInfoScene, patientInfoLoader.getController()));
 
         FXMLLoader appointmentInfoLoader = new FXMLLoader(getClass().getResource("appointment-info-view.fxml"));
         appointmentInfoLoader.setControllerFactory(controllerFactory);
-        viewController.addView("appointment-info", new SceneControllerPair(new Scene(appointmentInfoLoader.load(), 500, 500), appointmentInfoLoader.getController()));
+        Scene appointmentInfoScene = new Scene(appointmentInfoLoader.load(), 500, 500);
+        themeManager.register(appointmentInfoScene);
+        viewController.addView("appointment-info", new SceneControllerPair(appointmentInfoScene, appointmentInfoLoader.getController()));
 
-        // Send user to login page
+        // Ensure the persisted preferences from the last session are
+        // applied before the first Scene is shown.
+        themeManager.applyAll();
+
         viewController.activateView("login");
     }
 }

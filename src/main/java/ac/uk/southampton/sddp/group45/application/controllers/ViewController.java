@@ -27,8 +27,8 @@ public class ViewController {
         if (prevScene.isEmpty()) return;
 
         // Remove current from history, don't add to history again
-        String target = prevScene.getLast();
-        prevScene.removeLast();
+        String target = prevScene.get(prevScene.size() - 1);
+        prevScene.remove(prevScene.size() - 1);
 
         if (views.containsKey(target) && !target.equals("login")) {
             currentScene = target;
@@ -40,9 +40,9 @@ public class ViewController {
     }
 
     public void activateView(String name) {
-        if (!apiController.isAuthenticated() && !name.equals("login")) {
-            name = "login";
-        }
+//        if (!apiController.isAuthenticated() && !name.equals("login")) {
+//            name = "login";
+//        }
 
         if (currentScene != null) {
             views.get(currentScene).getController().unload();

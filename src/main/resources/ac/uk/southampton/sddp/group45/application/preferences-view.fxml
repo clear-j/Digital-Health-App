@@ -1,53 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
 <?import java.net.URL?>
 
-<?import javafx.scene.text.Text?>
-<?import javafx.scene.control.TextField?>
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="ac.uk.southampton.sddp.group45.application.controllers.PreferencesController"
-      spacing="0" style="-fx-background-color: #f0f4f8;">
-   <stylesheets>
-      <URL value="@global-style.css" />
-   </stylesheets>
+      spacing="0" styleClass="page-bg">
+    <stylesheets>
+        <URL value="@global-style.css" />
+    </stylesheets>
 
-   <fx:include source="menu-view.fxml" fx:id="menu" />
+    <fx:include source="menu-view.fxml" fx:id="menu" />
 
-   <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
+    <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
 
-      <Label text="Preferences"
-             style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
-      <Separator/>
+        <Label text="Settings" styleClass="text-title"/>
+        <Separator/>
 
-      <VBox style="-fx-background-color: white; -fx-border-color: #dce3ec;
-                     -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
-                     -fx-padding: 14 16 14 16;" spacing="12">
-         <Label text="YOUR PREFERENCES"
-                style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+        <!-- Personal details card -->
+        <VBox styleClass="card" spacing="12">
+            <Label text="YOUR DETAILS" styleClass="text-section-caption"/>
 
-         <HBox spacing="12" alignment="CENTER_LEFT">
-            <Label text="NHS Number:"
-                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
-            <TextField fx:id="nhsNumberBox" />
-         </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="NHS Number:" styleClass="text-body-muted" minWidth="160"/>
+                <TextField fx:id="nhsNumberBox" HBox.hgrow="ALWAYS"/>
+            </HBox>
 
-         <HBox spacing="12" alignment="CENTER_LEFT">
-            <Label text="Gender Identity:"
-                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
-            <ChoiceBox fx:id="genBox" prefWidth="180"/>
-         </HBox>
-      </VBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Gender Identity:" styleClass="text-body-muted" minWidth="160"/>
+                <ChoiceBox fx:id="genBox" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
 
-      <Button fx:id="saveButton" text="Save Preferences" onAction="#savePrefs"
-              maxWidth="Infinity" prefHeight="46"
-              styleClass="nhs-btn-primary"/>
-   </VBox>
+            <Button fx:id="saveButton" text="Save details"
+                    onAction="#savePrefs"
+                    maxWidth="Infinity"
+                    styleClass="btn-primary"/>
+        </VBox>
+
+        <!-- Display section of accessibility settings -->
+        <VBox styleClass="card" spacing="12">
+            <Label text="DISPLAY" styleClass="text-section-caption"/>
+
+            <VBox spacing="4">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Font size:" styleClass="text-body-muted" minWidth="160"/>
+                    <ChoiceBox fx:id="fontScaleBox" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+                <Label text="Makes all text bigger or smaller."
+                       styleClass="text-tiny" wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Spacing:" styleClass="text-body-muted" minWidth="160"/>
+                    <ChoiceBox fx:id="spacingBox" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+                <Label text="More space around buttons and cards makes them easier to tap."
+                       styleClass="text-tiny" wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Colour theme:" styleClass="text-body-muted" minWidth="160"/>
+                    <ChoiceBox fx:id="themeBox" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+                <Label text="Dark theme is easier on the eyes in low light."
+                       styleClass="text-tiny" wrapText="true"/>
+            </VBox>
+        </VBox>
+
+        <!-- Accessibility aids section -->
+        <VBox styleClass="card" spacing="12">
+            <Label text="ACCESSIBILITY AIDS" styleClass="text-section-caption"/>
+
+            <VBox spacing="4">
+                <CheckBox fx:id="dyslexiaCheck" text="Use dyslexia-friendly font"/>
+                <Label text="Switches to Verdana, which has clearer letter shapes."
+                       styleClass="text-tiny" wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <CheckBox fx:id="enhancedFocusCheck" text="Show enhanced keyboard focus"/>
+                <Label text="Adds a bigger, brighter outline around the selected control."
+                       styleClass="text-tiny" wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <CheckBox fx:id="reduceMotionCheck" text="Reduce motion"/>
+                <Label text="Disables animations and transitions."
+                       styleClass="text-tiny" wrapText="true"/>
+            </VBox>
+
+            <Button fx:id="resetButton" text="Reset accessibility to defaults"
+                    onAction="#resetAccessibility"
+                    maxWidth="Infinity"
+                    styleClass="btn-outline"/>
+
+            <Label text="Accessibility changes are saved automatically."
+                   styleClass="text-tiny" wrapText="true"/>
+        </VBox>
+    </VBox>
 </VBox>

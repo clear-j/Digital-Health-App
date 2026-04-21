@@ -1,0 +1,22 @@
+/* theme-light.css - default light theme. */
+
+.root {
+    -color-bg-page:        #f0f4f8;
+    -color-bg-surface:     #ffffff;
+    -color-bg-accent:      #005eb8;
+    -color-bg-accent-dark: #003087;
+    -color-bg-success:     #00703c;
+    -color-bg-danger:      #d32f2f;
+    -color-bg-notice:      #e8f0fe;
+    -color-bg-muted:       #54585a;
+
+    -color-text-primary:   #2c3e50;
+    -color-text-muted:     #7f8c8d;
+    -color-text-faint:     #95a5a6;
+    -color-text-on-accent: #ffffff;
+
+    -color-border:         #dce3ec;
+
+    -color-focus:          #ffbf00;
+    -color-focus-glow:     rgba(255, 191, 0, 0.45);
+}
