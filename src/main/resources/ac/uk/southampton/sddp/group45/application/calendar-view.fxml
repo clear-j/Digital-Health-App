@@ -90,6 +90,8 @@
                    -fx-font-weight: bold; -fx-font-size: 12px;
                    -fx-background-radius: 4; -fx-padding: 4 10 4 10;"/>
             </HBox>
+            <Button fx:id="appointmentNotesButton" text="View Appointment Notes" onMouseClicked="#goToAppointmentNotes" maxWidth="Infinity" prefHeight="45"
+                    styleClass="nhs-btn-primary"/>
         </VBox>
     </VBox>
 </VBox>

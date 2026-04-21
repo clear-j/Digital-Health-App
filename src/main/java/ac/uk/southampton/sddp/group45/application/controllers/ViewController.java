@@ -58,13 +58,13 @@ public class ViewController {
         stage.show();
     }
 
-    // Open second window with patient info
-    // Currently non-functional
-    public void openPatientView(String id) {
+    public void newWindow(String name) {
         Stage newStage = new Stage();
 
-        SceneControllerPair view = views.get("patient-info");
+        SceneControllerPair view = views.get(name);
         newStage.setScene(view.getScene());
+        view.getController().load();
 
+        newStage.show();
     }
 }

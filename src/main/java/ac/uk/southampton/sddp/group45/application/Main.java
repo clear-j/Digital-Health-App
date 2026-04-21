@@ -42,8 +42,8 @@ public class Main extends Application {
                 return new CalendarController(viewController, apiController, userModel, appointmentModel);
             } else if (type == PreferencesController.class) {
                 return new PreferencesController(viewController, apiController, userModel);
-            } else if (type == PatientInfoController.class) {
-                return new PatientInfoController(viewController, apiController);
+            } else if (type == AppointmentNotesController.class) {
+                return new AppointmentNotesController(viewController, apiController, userModel, appointmentModel);
             } else if (type == ChatController.class) {
                 return new ChatController(viewController, apiController, userModel, appointmentModel);
             } else if (type == AppointmentInformationController.class) {
@@ -97,9 +97,9 @@ public class Main extends Application {
         viewController.addView("chat", new SceneControllerPair(new Scene(chatLoader.load(), 500, 400), chatLoader.getController()));
 
 
-        FXMLLoader patientInfoLoader = new FXMLLoader(getClass().getResource("patient-info-view.fxml"));
-        patientInfoLoader.setControllerFactory(controllerFactory);
-        viewController.addView("patient-info", new SceneControllerPair(new Scene(patientInfoLoader.load(), 500, 500), patientInfoLoader.getController()));
+        FXMLLoader appointmentNotesLoader = new FXMLLoader(getClass().getResource("appointment-notes-view.fxml"));
+        appointmentNotesLoader.setControllerFactory(controllerFactory);
+        viewController.addView("appointment-notes", new SceneControllerPair(new Scene(appointmentNotesLoader.load(), 500, 500), appointmentNotesLoader.getController()));
 
         FXMLLoader appointmentInfoLoader = new FXMLLoader(getClass().getResource("appointment-info-view.fxml"));
         appointmentInfoLoader.setControllerFactory(controllerFactory);

@@ -180,6 +180,16 @@ public class CalendarController extends Controller{
     }
 
     @FXML
+    private void goToAppointmentNotes() {
+        if (appointmentModel.getSelectedAppointment() == null) {
+            showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
+            return;
+        }
+
+        viewController.newWindow("appointment-notes");
+    }
+
+    @FXML
     private void cancelAppointment() {
         if (appointmentModel.getSelectedAppointment() == null) {
             showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);

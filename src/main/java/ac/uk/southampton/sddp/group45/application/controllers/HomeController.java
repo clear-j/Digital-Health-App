@@ -76,10 +76,7 @@ public class HomeController extends Controller {
         );
         preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
 
-        patientInfoButton.visibleProperty().bind(
-                Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
-        );
-        patientInfoButton.managedProperty().bind(patientInfoButton.visibleProperty());
+
 
         name.textProperty().bind(userModel.nameProperty());
         email.textProperty().bind(userModel.emailProperty());
@@ -115,9 +112,6 @@ public class HomeController extends Controller {
     private void goToPreferences() {
         viewController.activateView("preferences");
     }
-
-    @FXML
-    private void goToPatientInfo() { viewController.activateView("patient-info"); }
 
 
     protected void load() {

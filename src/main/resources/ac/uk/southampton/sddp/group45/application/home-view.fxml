@@ -54,10 +54,6 @@
                 maxWidth="Infinity" prefHeight="45"
                 styleClass="nhs-btn-utility"/>
 
-        <Button text="Patient Info" fx:id="patientInfoButton" onAction="#goToPatientInfo"
-                maxWidth="Infinity" prefHeight="45"
-                styleClass="nhs-btn-utility"/>
-
         <Label text="Your health information is private and secure"
                style="-fx-font-size: 10px; -fx-text-fill: #95a5a6; -fx-font-style: italic;"/>
     </VBox>
