@@ -36,12 +36,6 @@ public class HomeController extends Controller {
     private MenuController menuController;
 
     @FXML
-    private Button clinicianBookedAppointmentsButton;
-
-    @FXML
-    private Button patientInfoButton;
-
-    @FXML
     private Text nextAppointmentInfo;
 
     private final UserModel userModel;
@@ -99,9 +93,6 @@ public class HomeController extends Controller {
         // TODO: Verify user is a clinician before allowing access
         viewController.activateView("clinician-availability");
     }
-
-    @FXML
-    private void goToClinicianCalendar() { viewController.activateView("clinician-calendar");}
 
     @FXML
     private void goToChat() {
