@@ -43,7 +43,9 @@ public class APIController {
     private String token = null;
 
     // API URL
-    private final String API_BASE_URL = "http://127.0.0.1:8081";
+    private final String API_SCHEME = "http";
+    private final String API_HOST = "127.0.0.1";
+    private final int API_PORT = 8081;
 
     public APIController() {
     }
@@ -53,9 +55,17 @@ public class APIController {
         return authentication.oauthLogin().thenAccept(this::setToken);
     }
 
+    private LocalDateTime getStartOfMonth(YearMonth yearMonth) {
+        return yearMonth.atDay(1).atTime(LocalTime.MIN);
+    }
+
+    private LocalDateTime getEndOfMonth(YearMonth yearMonth) {
+        return yearMonth.atDay(yearMonth.getMonth().length(Year.isLeap(yearMonth.getYear()))).atTime(LocalTime.MAX);
+    }
+
     // API request
-    private <T> APIResponse<T> makeGetRequest(String url, JavaType type) {
-        Request request = new Request.Builder().url(API_BASE_URL + url).header("Authorization", String.format("Bearer %s", token)).build();
+    private <T> APIResponse<T> makeGetRequest(HttpUrl url, JavaType type) {
+        Request request = new Request.Builder().url(url).header("Authorization", String.format("Bearer %s", token)).build();
 
         try (Response response = client.newCall(request).execute()) {
             if (response.code() != 200) {
@@ -74,8 +84,8 @@ public class APIController {
     }
 
     // API input
-    private <T> APIResponse<T> makePostRequest(String url, RequestBody body, JavaType type) {
-        Request request = new Request.Builder().url(API_BASE_URL + url).header("Authorization", String.format("Bearer %s", token)).post(body).build();
+    private <T> APIResponse<T> makePostRequest(HttpUrl url, RequestBody body, JavaType type) {
+        Request request = new Request.Builder().url(url).header("Authorization", String.format("Bearer %s", token)).post(body).build();
 
         try (Response response = client.newCall(request).execute()) {
             // Handle typing for deserialisation
@@ -92,123 +102,229 @@ public class APIController {
 
     // Current user
     public APIResponse<User> getUser() {
-        return makeGetRequest("/user", objectMapper.getTypeFactory().constructType(User.class));
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("user")
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructType(User.class));
     }
 
     // Fetch all open appointments
     public APIResponse<List<Appointment>> getAvailableAppointments() {
-        return makeGetRequest("/availableAppointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("availableAppointments")
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
     // Fetch all open appointments for a specific date
     public APIResponse<List<Appointment>> getAvailableAppointmentsByDate(LocalDate date) {
-        return makeGetRequest(String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                date.atStartOfDay(),
-                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("availableAppointmentsByDate")
+                .addQueryParameter("dateStart", date.atStartOfDay().toString())
+                .addQueryParameter("dateEnd", date.atTime(LocalTime.MAX).toString())
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
     public APIResponse<List<AppointmentType>> getAppointmentTypes() {
-        return makeGetRequest("/appointmentTypes", objectMapper.getTypeFactory().constructCollectionType(List.class, AppointmentType.class));
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("appointmentTypes")
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, AppointmentType.class));
     }
 
     // Fetch all appointments
-    public APIResponse<List<Appointment>> getAppointments() {
-        return makeGetRequest("/appointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    public APIResponse<List<Appointment>> getBookings() {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("bookings")
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
     // Book an appointment
     public APIResponse<Appointment> bookAppointment(Integer id, Integer appointmentType) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("bookAppointment")
+                .build();
+
         RequestBody requestBody = new FormBody.Builder()
                 .add("id", String.valueOf(id))
                 .add("type", String.valueOf(appointmentType))
                 .build();
 
-        return makePostRequest("/bookAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
+        return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
     }
 
     // Fetch all appointments for a specific date
-    public APIResponse<List<Appointment>> getAppointmentsByDate(LocalDate date) {
-        return makeGetRequest(String.format("/appointmentsByDate?dateStart=%s&dateEnd=%s",
-                date.atStartOfDay(),
-                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    public APIResponse<List<Appointment>> getBookingsByDate(LocalDate date) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("bookingsByDate")
+                .addQueryParameter("dateStart", date.atStartOfDay().toString())
+                .addQueryParameter("dateEnd", date.atTime(LocalTime.MAX).toString())
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
-    // Fetch user info
-    public APIResponse<UserInfo> getUserInfo() {
-        return makeGetRequest("/userInfo", objectMapper.getTypeFactory().constructType(UserInfo.class));
+    public APIResponse<List<Appointment>> getBookingsByMonth(YearMonth date) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("bookingsByDate")
+                .addQueryParameter("dateStart", getStartOfMonth(date).toString())
+                .addQueryParameter("dateEnd", getEndOfMonth(date).toString())
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
-    public APIResponse<UserInfo> updateUserInfo(String nhsNumber, Integer genderIdentity) {
+    public APIResponse<User> updateUserInfo(String nhsNumber, Integer genderIdentity) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("updateUserInfo")
+                .build();
+
         RequestBody requestBody = new FormBody.Builder()
                 .add("nhsNumber", nhsNumber)
                 .add("genderIdentity", String.valueOf(genderIdentity))
                 .build();
 
-        return makePostRequest("/updateUserInfo", requestBody, objectMapper.getTypeFactory().constructType(UserInfo.class));
+        return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(User.class));
     }
 
     // Add an appointment
-    public APIResponse<Appointment> addAppointment(LocalDateTime start, Integer duration) {
-        RequestBody requestBody = new FormBody.Builder()
-                .add("start", start.toString())
-                .add("duration", String.valueOf(duration))
+    public APIResponse<Appointment> addAppointment(LocalDateTime start, LocalDateTime end) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("addAppointment")
                 .build();
 
-        return makePostRequest("/addAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
+        RequestBody requestBody = new FormBody.Builder()
+                .add("start", start.toString())
+                .add("end", end.toString())
+                .build();
+
+        return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
     }
 
     // Fetch a currently ongoing appointment
-    public APIResponse<Appointment> getActiveAppointment() {
-        return makeGetRequest("/activeAppointment", objectMapper.getTypeFactory().constructType(Appointment.class));
+    public APIResponse<Appointment> getActiveBooking() {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("activeBooking")
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructType(Appointment.class));
     }
 
-    public APIResponse<Appointment> getNextAppointment() {
-        return makeGetRequest("/nextAppointment", objectMapper.getTypeFactory().constructType(Appointment.class));
-    }
+    public APIResponse<Appointment> getNextBooking() {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("nextBooking")
+                .build();
 
-    // Fetch all booked clinician appointments
-    public APIResponse<List<Appointment>> getBookedClinicianAppointments() {
-        return makeGetRequest("/bookedClinicianAppointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
-    }
-
-    // Fetch all booked clinician appointments for a specific date
-    public APIResponse<List<Appointment>> getBookedClinicianAppointmentsByDate(LocalDate date) {
-        return makeGetRequest(String.format("/bookedClinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                date.atStartOfDay(),
-                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructType(Appointment.class));
     }
 
     // Fetch all clinician appointments
-    public APIResponse<List<Appointment>> getClinicianAppointments() {
-        return makeGetRequest("/clinicianAppointments", objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    public APIResponse<List<Appointment>> getPhysicianAppointments() {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("physicianAppointments")
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
     // Fetch all clinician appointments for a specific date
-    public APIResponse<List<Appointment>> getClinicianAppointmentsByDate(LocalDate date) {
-        return makeGetRequest(String.format("/clinicianAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                date.atStartOfDay(),
-                date.atTime(LocalTime.MAX)), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    public APIResponse<List<Appointment>> getPhysicianAppointmentsByDate(LocalDate date) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("physicianAppointmentsByDate")
+                .addQueryParameter("dateStart", date.atStartOfDay().toString())
+                .addQueryParameter("dateEnd", date.atTime(LocalTime.MAX).toString())
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
     public APIResponse<List<GenderIdentity>> getGenderIdentities() {
-        return makeGetRequest("/genderIdentities", objectMapper.getTypeFactory().constructCollectionType(List.class, GenderIdentity.class));
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("genderIdentities")
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, GenderIdentity.class));
 
     }
 
-    public APIResponse<Appointment> cancelAppointment(Integer appointmentId) {
+    public APIResponse<Void> cancelBooking(Integer appointmentId) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("cancelBooking")
+                .build();
+
         RequestBody requestBody = new FormBody.Builder()
                 .add("id", String.valueOf(appointmentId))
                 .build();
 
-        return makePostRequest("/cancelAppointment", requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
+        return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(Void.class));
     }
 
-    public APIResponse<List<Appointment>> getAppointmentsByMonthYear(YearMonth date) {
-        return makeGetRequest(
-                String.format("/availableAppointmentsByDate?dateStart=%s&dateEnd=%s",
-                        LocalDateTime.of(date.getYear(), date.getMonth(), 1, 0, 0),
-                        LocalDateTime.of(date.getYear(), date.getMonth(), date.getMonth().length(Year.isLeap(date.getYear())), LocalDateTime.MAX.getHour(), LocalDateTime.MAX.getMinute())
-                ), objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+    public APIResponse<List<Appointment>> getAvailableAppointmentsInMonth(YearMonth date) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("availableAppointmentsByDate")
+                .addQueryParameter("dateStart", getStartOfMonth(date).toString())
+                .addQueryParameter("dateEnd", getEndOfMonth(date).toString())
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
     public boolean isAuthenticated() {

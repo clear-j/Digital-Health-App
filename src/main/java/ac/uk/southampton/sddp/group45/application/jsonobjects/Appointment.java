@@ -13,19 +13,16 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class Appointment {
     private Integer id;
-    private String physicianId;
-    private String patientId;
     private LocalDateTime start;
-    private Integer duration;
-    private Integer type;
+    private LocalDateTime end;
     private User physician;
-    private User patient;
+    private Booking booking;
 
     public String toString() {
         return physician.getName() +
                 " - " +
                 start.toString() +
                 " - " +
-                start.plusMinutes(duration).toString();
+                end.toString();
     }
 }

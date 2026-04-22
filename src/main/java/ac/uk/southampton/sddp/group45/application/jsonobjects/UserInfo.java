@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserInfo {
-    private String id;
+    private Integer id;
     private String nhsNumber;
     private Integer genderIdentity;
 }

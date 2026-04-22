@@ -2,6 +2,7 @@ package ac.uk.southampton.sddp.group45.application.models;
 
 import ac.uk.southampton.sddp.group45.application.controllers.APIController;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import lombok.Getter;
@@ -38,11 +39,11 @@ public class AppointmentModel extends Model {
     }
 
     public void updateCurrentAppointment() {
-        currentAppointment = apiController.getActiveAppointment().getResponse();
+        currentAppointment = apiController.getActiveBooking().getResponse();
     }
 
     public void updateNextAppointment() {
-        nextAppointment = apiController.getNextAppointment().getResponse();
+        nextAppointment = apiController.getNextBooking().getResponse();
     }
 
     public void updateByDate(LocalDate date) {

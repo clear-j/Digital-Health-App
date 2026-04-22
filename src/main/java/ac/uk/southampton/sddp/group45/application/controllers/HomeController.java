@@ -127,7 +127,7 @@ public class HomeController extends Controller {
         if (appointmentModel.getNextAppointment() != null) {
             String name;
             if (userModel.getType() == 1) {
-                name = appointmentModel.getNextAppointment().getPatient().getName();
+                name = appointmentModel.getNextAppointment().getBooking().getPatient().getName();
             } else {
                 name = appointmentModel.getNextAppointment().getPhysician().getName();
             }

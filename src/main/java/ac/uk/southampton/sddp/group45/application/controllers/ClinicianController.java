@@ -1,6 +1,7 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -200,11 +201,11 @@ public class ClinicianController extends Controller {
             return;
         }
 
-        List<Appointment> apts = apiController.getClinicianAppointmentsByDate(date).getResponse();
+        List<Appointment> apts = apiController.getPhysicianAppointmentsByDate(date).getResponse();
 
         for (Appointment apt : apts) {
             LocalTime aptStart = apt.getStart().toLocalTime();
-            LocalTime aptEnd = apt.getStart().plusMinutes(apt.getDuration()).toLocalTime();
+            LocalTime aptEnd = apt.getEnd().toLocalTime();
 
             if (startTime.isBefore(aptEnd) && endTime.isAfter(aptStart)) {
                 showAlert("Error", "Appointment already exists for this time", Alert.AlertType.ERROR);
@@ -213,9 +214,10 @@ public class ClinicianController extends Controller {
         }
 
         LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
+        LocalDateTime endDateTime = LocalDateTime.of(date, endTime);
 
         // Create appointment
-        if (apiController.addAppointment(startDateTime, (int) MINUTES.between(startTime, endTime)).isSuccessful()) {
+        if (apiController.addAppointment(startDateTime, endDateTime).isSuccessful()) {
             showAlert("Success", "Appointment successfully added", Alert.AlertType.INFORMATION);
         } else {
             showAlert("Failure", "Appointment could not be added", Alert.AlertType.ERROR);

@@ -1,9 +1,12 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import javafx.fxml.FXML;
 import javafx.scene.text.Text;
+
+import java.time.temporal.ChronoUnit;
 
 public class AppointmentInformationController extends Controller {
     @FXML
@@ -32,8 +35,8 @@ public class AppointmentInformationController extends Controller {
 
         physician.setText(selectedAppointment.getPhysician().getName());
         start.setText(selectedAppointment.getStart().toString());
-        end.setText(selectedAppointment.getStart().plusMinutes(selectedAppointment.getDuration()).toString());
-        duration.setText(String.valueOf(selectedAppointment.getDuration()) + " minutes");
+        end.setText(selectedAppointment.getEnd().toString());
+        duration.setText(ChronoUnit.MINUTES.between(selectedAppointment.getStart(), selectedAppointment.getEnd()) + " minutes");
     }
 
     @Override
