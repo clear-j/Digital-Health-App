@@ -11,9 +11,8 @@ import lombok.ToString;
 @EqualsAndHashCode
 public class Booking {
     private Integer id;
-
+    private Appointment appointment;
     private Integer type;
-
     private User patient;
 
     public Booking(User patient, Integer type) {

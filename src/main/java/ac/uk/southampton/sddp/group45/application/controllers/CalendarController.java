@@ -12,6 +12,7 @@ import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -28,7 +29,7 @@ public class CalendarController extends Controller{
     private Label monthLabel;
 
     @FXML
-    private ListView<Appointment> appointments;
+    private ListView<Booking> appointments;
 
     @FXML
     private GridPane calendarGrid;
@@ -44,14 +45,16 @@ public class CalendarController extends Controller{
 
     private final AppointmentModel appointmentModel;
     private final UserModel userModel;
+    private final BookingModel bookingModel;
 
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
-    public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
+    public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel, BookingModel bookingModel) {
         super(viewController, apiController);
 
         this.appointmentModel = appointmentModel;
+        this.bookingModel = bookingModel;
         this.userModel = userModel;
     }
 
@@ -60,7 +63,7 @@ public class CalendarController extends Controller{
         HBox.setHgrow(moreInfoButton, Priority.ALWAYS);
         HBox.setHgrow(cancelButton, Priority.ALWAYS);
 
-        appointments.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> appointmentModel.setSelectedAppointment(newValue));
+        appointments.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> bookingModel.setSelectedBooking(newValue));
     }
 
     @FXML
@@ -83,17 +86,17 @@ public class CalendarController extends Controller{
 
     private void fillCalendar(YearMonth yearMonth){
         // Fill calendar with dates and appointments
-        APIResponse<List<Appointment>> appointmentsResponse;
+        APIResponse<List<Booking>> bookingsResponse;
 
-        appointmentsResponse = apiController.getBookingsByMonth(selectedMonth);
+        bookingsResponse = apiController.getBookingsByMonth(selectedMonth);
 
-        if (!appointmentsResponse.isSuccessful()) {
+        if (!bookingsResponse.isSuccessful()) {
             viewController.activateView("home");
-            showAlert("Error", appointmentsResponse.getErrorMessage(), Alert.AlertType.ERROR);
+            showAlert("Error", bookingsResponse.getErrorMessage(), Alert.AlertType.ERROR);
         }
 
-        List<Appointment> appointments = appointmentsResponse.getResponse();
-        if (appointments == null) appointments = new ArrayList<>();
+        List<Booking> bookings = bookingsResponse.getResponse();
+        if (bookings == null) bookings = new ArrayList<>();
 
         int daysInMonth = yearMonth.lengthOfMonth();
         String monthName = yearMonth.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
@@ -125,8 +128,8 @@ public class CalendarController extends Controller{
             LocalDate date = yearMonth.atDay(day);
 
             // Check if there's any appointment on this specific day
-            boolean hasAppointment = appointments.stream()
-                    .anyMatch(apt -> apt.getStart().toLocalDate().equals(date));
+            boolean hasAppointment = bookings.stream()
+                    .anyMatch(booking -> booking.getAppointment().getStart().toLocalDate().equals(date));
 
             // Apply styles based on availability (avoiding the alarming red color for empty days)
             if (hasAppointment) {
@@ -156,7 +159,7 @@ public class CalendarController extends Controller{
 
         LocalDate date = LocalDate.of(yearMonth.getYear(), yearMonth.getMonthValue(), day);
 
-        APIResponse<List<Appointment>> appointmentsResponse;
+        APIResponse<List<Booking>> appointmentsResponse;
         appointmentsResponse = apiController.getBookingsByDate(date);
 
 
@@ -171,7 +174,7 @@ public class CalendarController extends Controller{
 
     @FXML
     private void goToMoreInfo() {
-        if (appointmentModel.getSelectedAppointment() == null) {
+        if (bookingModel.getSelectedBooking() == null) {
             showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
             return;
         }
@@ -181,7 +184,7 @@ public class CalendarController extends Controller{
 
     @FXML
     private void cancelAppointment() {
-        if (appointmentModel.getSelectedAppointment() == null) {
+        if (bookingModel.getSelectedBooking() == null) {
             showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
             return;
         }
@@ -192,7 +195,7 @@ public class CalendarController extends Controller{
             return;
         }
 
-        APIResponse<Void> response = apiController.cancelBooking(appointmentModel.getSelectedAppointment().getId());
+        APIResponse<Void> response = apiController.cancelBooking(bookingModel.getSelectedBooking().getId());
 
         if (!response.isSuccessful()) {
             showAlert("Error", response.getErrorMessage(), Alert.AlertType.ERROR);
