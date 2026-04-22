@@ -16,7 +16,6 @@ public class Appointment {
     private LocalDateTime start;
     private LocalDateTime end;
     private User physician;
-    private Booking booking;
 
     public String toString() {
         return physician.getName() +

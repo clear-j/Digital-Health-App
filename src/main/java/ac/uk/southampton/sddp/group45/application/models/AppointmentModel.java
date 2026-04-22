@@ -14,15 +14,6 @@ import java.util.List;
 public class AppointmentModel extends Model {
     private final ObservableList<Appointment> availableAppointments = FXCollections.observableArrayList();
 
-    @Getter
-    @Setter
-    private Appointment selectedAppointment = null;
-
-    @Getter
-    private Appointment currentAppointment;
-    @Getter
-    private Appointment nextAppointment;
-
     public AppointmentModel(APIController apiController) {
         super(apiController);
     }
@@ -36,14 +27,6 @@ public class AppointmentModel extends Model {
 
         availableAppointments.clear();
         availableAppointments.addAll(appointments);
-    }
-
-    public void updateCurrentAppointment() {
-        currentAppointment = apiController.getActiveBooking().getResponse();
-    }
-
-    public void updateNextAppointment() {
-        nextAppointment = apiController.getNextBooking().getResponse();
     }
 
     public void updateByDate(LocalDate date) {
