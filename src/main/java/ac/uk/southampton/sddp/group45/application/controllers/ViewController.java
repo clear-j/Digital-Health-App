@@ -1,11 +1,16 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.SceneControllerPair;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
+
+import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
 public class ViewController {
     private final HashMap<String, SceneControllerPair> views = new HashMap<>();
@@ -13,10 +18,12 @@ public class ViewController {
     private final APIController apiController;
     private final List<String> prevScene = new ArrayList<>();
     private String currentScene;
+    private final Stage secondStage = new Stage();
 
     public ViewController(Stage stage, APIController apiController) {
         this.stage = stage;
         this.apiController = apiController;
+        stage.setOnHidden(e -> {secondStage.close();});
     }
 
     public void addView(String name, SceneControllerPair view) {
@@ -58,13 +65,20 @@ public class ViewController {
         stage.show();
     }
 
-    public void newWindow(String name) {
-        Stage newStage = new Stage();
+    public void secondWindow(String name) {
+        if (secondStage.isShowing()) {
+            Optional<ButtonType> result = showAlert("Confirmation", "Appointment notes is already open, if you open a new page you will lose any unsaved notes.", Alert.AlertType.CONFIRMATION);
+
+            if(result.isEmpty() || !result.get().equals(ButtonType.OK)) {
+                return;
+            }
+        }
 
         SceneControllerPair view = views.get(name);
-        newStage.setScene(view.getScene());
+        secondStage.setScene(view.getScene());
         view.getController().load();
 
-        newStage.show();
+        secondStage.show();
+
     }
 }

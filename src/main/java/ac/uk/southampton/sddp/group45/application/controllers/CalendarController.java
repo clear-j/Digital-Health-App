@@ -10,7 +10,6 @@ import java.util.Optional;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.collections.FXCollections;
@@ -186,7 +185,7 @@ public class CalendarController extends Controller{
             return;
         }
 
-        viewController.newWindow("appointment-notes");
+        viewController.secondWindow("appointment-notes");
     }
 
     @FXML
