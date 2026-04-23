@@ -10,6 +10,7 @@ import java.util.Optional;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
@@ -42,17 +43,17 @@ public class CalendarController extends Controller{
     @FXML
     private Button cancelButton;
 
-    private final AppointmentModel appointmentModel;
+
     private final UserModel userModel;
     private final BookingModel bookingModel;
 
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
-    public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel, BookingModel bookingModel) {
+    public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, BookingModel bookingModel) {
         super(viewController, apiController);
 
-        this.appointmentModel = appointmentModel;
+
         this.bookingModel = bookingModel;
         this.userModel = userModel;
     }
@@ -183,7 +184,7 @@ public class CalendarController extends Controller{
 
     @FXML
     private void goToAppointmentNotes() {
-        if (appointmentModel.getSelectedAppointment() == null) {
+        if (bookingModel.getSelectedBooking() == null) {
             showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
             return;
         }

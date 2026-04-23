@@ -1,29 +1,31 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
-import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
-import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
+import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 public class AppointmentNotesController extends Controller {
-    public AppointmentNotesController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
+    public AppointmentNotesController(ViewController viewController, APIController apiController, UserModel userModel, BookingModel bookingModel) {
         super(viewController, apiController);
         this.userModel = userModel;
-        this.appointmentModel = appointmentModel;
+        this.bookingModel = bookingModel;
     }
 
     private UserModel userModel;
-    private AppointmentModel appointmentModel;
-    private Appointment appointment;
+    private BookingModel bookingModel;
+    private Booking booking;
 
     @FXML
     private Label patientName;
     @FXML
     private Label clinicianName;
     @FXML
-    private Label date;
+    private Label start;
+    @FXML
+    private Label end;
     @FXML
     private TextArea appointmentNotes;
     @FXML
@@ -31,10 +33,11 @@ public class AppointmentNotesController extends Controller {
 
     @Override
     public void load() {
-        appointment = appointmentModel.getSelectedAppointment();
-        patientName.setText(appointment.getBooking().getPatient().getName());
-        clinicianName.setText(appointment.getPhysician().getName());
-        date.setText(appointment.getStart().toString());
+        booking = bookingModel.getSelectedBooking();
+        patientName.setText(booking.getPatient().getName());
+        clinicianName.setText(booking.getAppointment().getPhysician().getName());
+        start.setText(booking.getAppointment().getStart().toString());
+        end.setText(booking.getAppointment().getEnd().toString());
         appointmentNotes.clear();
     }
 
