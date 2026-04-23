@@ -138,7 +138,7 @@ public class CalendarController extends Controller{
                 dayButton.getStyleClass().add("red-button");
             }
 
-            dayButton.setOnAction(_ -> {
+            dayButton.setOnAction( event -> {
                 selectedDay = Integer.parseInt(dayButton.getText());
                 updateInfo(selectedMonth, selectedDay);
             });
