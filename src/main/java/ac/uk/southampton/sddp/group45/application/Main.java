@@ -1,5 +1,5 @@
 package ac.uk.southampton.sddp.group45.application;
-
+import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.controllers.*;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
@@ -23,6 +23,7 @@ public class Main extends Application {
         APIController apiController = new APIController();
         ViewController viewController = new ViewController(stage, apiController);
         UserModel userModel = new UserModel(apiController);
+        BookingModel bookingModel = new BookingModel(apiController);
         AppointmentModel appointmentModel = new AppointmentModel(apiController);
 
         Callback<Class<?>, Object> controllerFactory = type -> {
@@ -33,23 +34,23 @@ public class Main extends Application {
             } else if (type == RegisterController.class) {
                 return new RegisterController(viewController, apiController);
             } else if (type == HomeController.class) {
-                return new HomeController(viewController, apiController, userModel, appointmentModel);
+                return new HomeController(viewController, apiController, userModel, bookingModel);
             } else if (type == BookingController.class) {
                 return new BookingController(viewController, apiController, userModel, appointmentModel);
             } else if (type == ClinicianController.class) {
                 return new ClinicianController(viewController, apiController, userModel);
             } else if (type == CalendarController.class) {
-                return new CalendarController(viewController, apiController, userModel, appointmentModel);
+                return new CalendarController(viewController, apiController, userModel, appointmentModel, bookingModel);
             } else if (type == PreferencesController.class) {
                 return new PreferencesController(viewController, apiController, userModel);
             } else if (type == PatientInfoController.class) {
                 return new PatientInfoController(viewController, apiController);
             } else if (type == ChatController.class) {
-                return new ChatController(viewController, apiController, userModel, appointmentModel);
+                return new ChatController(viewController, apiController, userModel, appointmentModel, bookingModel);
             } else if (type == AppointmentInformationController.class) {
-                return new AppointmentInformationController(viewController, apiController, appointmentModel);
+                return new AppointmentInformationController(viewController, apiController, bookingModel);
             }else if (type == AdminController.class) {
-                return new AdminController(viewController, apiController, userModel, appointmentModel);
+                return new AdminController(viewController, apiController, userModel, appointmentModel, bookingModel);
             } else {
                 try {
                     return type.getConstructor().newInstance();

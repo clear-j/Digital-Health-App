@@ -31,11 +31,13 @@
                 <columns>
                     <TableColumn fx:id="appointmentIdColumn" text="ID" prefWidth="52"
                                  sortable="false"/>
-                    <TableColumn fx:id="physicianColumn" text="Physician" prefWidth="130"
+                    <TableColumn fx:id="physicianColumn" text="Physician" prefWidth="110"
                                  sortable="true"/>
-                    <TableColumn fx:id="startTimeColumn" text="Start Time" prefWidth="120"
+                    <TableColumn fx:id="startTimeColumn" text="Start Time" prefWidth="100"
                                  sortable="true"/>
-                    <TableColumn fx:id="endTimeColumn" text="End Time" prefWidth="120"
+                    <TableColumn fx:id="endTimeColumn" text="End Time" prefWidth="100"
+                                 sortable="false"/>
+                    <TableColumn fx:id="bookedColumn" text="Booked?" prefWidth="60"
                                  sortable="false"/>
                 </columns>
                 <sortOrder>

@@ -12,7 +12,9 @@ import java.util.Optional;
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.AppointmentType;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -47,6 +49,9 @@ public class AdminController extends Controller{
     private TableColumn<Appointment, LocalDateTime> endTimeColumn;
 
     @FXML
+    private TableColumn<Appointment, String> bookedColumn;
+
+    @FXML
     private Button moreInfoButton;
 
     @FXML
@@ -55,12 +60,15 @@ public class AdminController extends Controller{
     private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm");
     private final AppointmentModel appointmentModel;
     private final UserModel userModel;
+    private final BookingModel bookingModel;
+    private List<Booking> bookings = new ArrayList<>();
 
-    public AdminController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
+    public AdminController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel, BookingModel bookingModel) {
         super(viewController, apiController);
 
         this.appointmentModel = appointmentModel;
         this.userModel = userModel;
+        this.bookingModel = bookingModel;
     }
 
     @FXML
@@ -69,6 +77,14 @@ public class AdminController extends Controller{
         physicianColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPhysician().getName()));
         startTimeColumn.setCellValueFactory(new PropertyValueFactory<>("start"));
         endTimeColumn.setCellValueFactory(new PropertyValueFactory<>("end"));
+        bookedColumn.setCellValueFactory(data -> {
+            for (Booking booking : bookings) {
+                if (booking.getAppointment().getId().equals(data.getValue().getId())) {
+                    return new SimpleStringProperty("Booked");
+                }
+            }
+            return new SimpleStringProperty("Available");
+        });
 
         startTimeColumn.setCellFactory(_ -> new TableCell<>() {
             @Override
@@ -99,15 +115,30 @@ public class AdminController extends Controller{
         appointmentTable.getSelectionModel().selectedItemProperty().addListener(
                 (_, _, newSelection) -> {
                     moreInfoButton.setDisable(newSelection == null);
-                    cancelButton.setDisable(newSelection == null);
-                    appointmentModel.setSelectedAppointment(newSelection);
+                    if (newSelection != null) {
+                        boolean found = false;
+                        for (Booking booking : bookings) {
+                            if (booking.getAppointment().getId() == newSelection.getId()) {
+                                bookingModel.setSelectedBooking(booking);
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found) {
+                            bookingModel.setSelectedBooking(null);
+                        }
+                    } else {
+                        bookingModel.setSelectedBooking(null);
+                    }
+                    moreInfoButton.setDisable(bookingModel.getSelectedBooking() == null);
+                    cancelButton.setDisable(bookingModel.getSelectedBooking() == null);
                 }
         );
     }
 
     @FXML
     private void goToMoreInfo() {
-        if (appointmentModel.getSelectedAppointment() == null) {
+        if (bookingModel.getSelectedBooking() == null) {
             showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
             return;
         }
@@ -117,7 +148,7 @@ public class AdminController extends Controller{
 
     @FXML
     private void cancelAppointment() {
-        if (appointmentModel.getSelectedAppointment() == null) {
+        if (bookingModel.getSelectedBooking() == null) {
             showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
             return;
         }
@@ -128,7 +159,7 @@ public class AdminController extends Controller{
             return;
         }
 
-        APIResponse<Void> response = apiController.cancelBooking(appointmentModel.getSelectedAppointment().getId());
+        APIResponse<Void> response = apiController.cancelBooking(bookingModel.getSelectedBooking().getId());
 
         if (!response.isSuccessful()) {
             showAlert("Error", response.getErrorMessage(), Alert.AlertType.ERROR);
@@ -138,20 +169,29 @@ public class AdminController extends Controller{
     }
 
     private void fillTable() {
-        APIResponse<List<Appointment>> response = apiController.getAvailableAppointments();
+        APIResponse<List<Appointment>> appointmentsResponse = apiController.getAvailableAppointments();
+        APIResponse<List<Booking>> bookingResponse = apiController.getAllBookings();
 
-        if (!response.isSuccessful()) {
+        if (!appointmentsResponse.isSuccessful() || !bookingResponse.isSuccessful()) {
             viewController.activateView("home");
-            showAlert("Error", response.getErrorMessage(), Alert.AlertType.ERROR);
+            showAlert("Error", "Failed to load appointments", Alert.AlertType.ERROR);
         }
 
-        List<Appointment> appointments = response.getResponse();
+        List<Appointment> appointments = appointmentsResponse.getResponse();
         if (appointments == null) appointments = new ArrayList<>();
+        bookings = bookingResponse.getResponse();
+        if (bookings == null) bookings = new ArrayList<>();
 
-        SortedList<Appointment> sortedAppointments = new SortedList<>(FXCollections.observableList(appointments));
+        List<Appointment> allAppointments = new ArrayList<>(appointments);
+        for (Booking booking : bookings) {
+            allAppointments.add(booking.getAppointment());
+        }
+
+        SortedList<Appointment> sortedAppointments = new SortedList<>(FXCollections.observableList(allAppointments));
         sortedAppointments.comparatorProperty().bind(appointmentTable.comparatorProperty());
         appointmentTable.setItems(sortedAppointments);
         appointmentTable.sort();
+        appointmentModel.update();
     }
 
     public void load()  {
