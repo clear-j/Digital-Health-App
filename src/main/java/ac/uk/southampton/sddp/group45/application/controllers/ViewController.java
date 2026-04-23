@@ -66,6 +66,7 @@ public class ViewController {
     }
 
     public void secondWindow(String name) {
+        // Checks if the second window is already showing
         if (secondStage.isShowing()) {
             Optional<ButtonType> result = showAlert("Confirmation", "Appointment notes is already open, if you open a new page you will lose any unsaved notes.", Alert.AlertType.CONFIRMATION);
 

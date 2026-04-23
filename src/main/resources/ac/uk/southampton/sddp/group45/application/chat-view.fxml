@@ -35,5 +35,7 @@
                 </styleClass>
             </Button>
         </HBox>
+        <Button fx:id="appointmentNotesButton" text="View Appointment Notes" onMouseClicked="#goToAppointmentNotes" maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-primary"/>
     </VBox>
 </VBox>

@@ -184,6 +184,7 @@ public class CalendarController extends Controller{
 
     @FXML
     private void goToAppointmentNotes() {
+        //Check if an appointment has been selected
         if (bookingModel.getSelectedBooking() == null) {
             showAlert("Error", "No appointment selected", Alert.AlertType.ERROR);
             return;

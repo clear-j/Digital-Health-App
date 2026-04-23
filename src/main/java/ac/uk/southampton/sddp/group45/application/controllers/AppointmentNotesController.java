@@ -46,6 +46,7 @@ public class AppointmentNotesController extends Controller {
 
     @FXML
     private void initialize() {
+        //Notes are only editable by a clinician
         saveButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
         );

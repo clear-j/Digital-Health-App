@@ -6,10 +6,12 @@ import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
@@ -32,6 +34,9 @@ public class ChatController extends Controller {
     @FXML
     TextField message;
 
+    @FXML
+    private Button appointmentNotesButton;
+
     private UserModel userModel;
     private AppointmentModel appointmentModel;
     private BookingModel bookingModel;
@@ -47,6 +52,11 @@ public class ChatController extends Controller {
     @FXML
     private void initialize() {
         chatMessages.setItems(messages);
+
+        appointmentNotesButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
+        );
+        appointmentNotesButton.managedProperty().bind(appointmentNotesButton.visibleProperty());
     }
 
     @FXML
@@ -95,6 +105,9 @@ public class ChatController extends Controller {
             return;
         }
 
+        // To allow AppointmentNotesController to select correct appointment
+        bookingModel.setSelectedBooking(bookingModel.getCurrentBooking());
+
         // Handle websocket connection
         session = apiController.connectWebsocket();
 
@@ -124,6 +137,11 @@ public class ChatController extends Controller {
                 });
             }
         });
+    }
+
+    @FXML
+    private void goToAppointmentNotes() {
+        viewController.secondWindow("appointment-notes");
     }
 
     @Override
