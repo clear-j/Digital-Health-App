@@ -2,7 +2,6 @@ package ac.uk.southampton.sddp.group45.application;
 
 import ac.uk.southampton.sddp.group45.application.controllers.*;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
-import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -24,7 +23,6 @@ public class Main extends Application {
         APIController apiController = new APIController();
         ViewController viewController = new ViewController(stage, apiController);
         UserModel userModel = new UserModel(apiController);
-        BookingModel bookingModel = new BookingModel(apiController);
         AppointmentModel appointmentModel = new AppointmentModel(apiController);
 
         Callback<Class<?>, Object> controllerFactory = type -> {
@@ -35,21 +33,23 @@ public class Main extends Application {
             } else if (type == RegisterController.class) {
                 return new RegisterController(viewController, apiController);
             } else if (type == HomeController.class) {
-                return new HomeController(viewController, apiController, userModel, bookingModel);
+                return new HomeController(viewController, apiController, userModel, appointmentModel);
             } else if (type == BookingController.class) {
                 return new BookingController(viewController, apiController, userModel, appointmentModel);
             } else if (type == ClinicianController.class) {
                 return new ClinicianController(viewController, apiController, userModel);
             } else if (type == CalendarController.class) {
-                return new CalendarController(viewController, apiController, userModel, appointmentModel, bookingModel);
+                return new CalendarController(viewController, apiController, userModel, appointmentModel);
             } else if (type == PreferencesController.class) {
                 return new PreferencesController(viewController, apiController, userModel);
             } else if (type == PatientInfoController.class) {
                 return new PatientInfoController(viewController, apiController);
             } else if (type == ChatController.class) {
-                return new ChatController(viewController, apiController, userModel, appointmentModel, bookingModel);
+                return new ChatController(viewController, apiController, userModel, appointmentModel);
             } else if (type == AppointmentInformationController.class) {
-                return new AppointmentInformationController(viewController, apiController, bookingModel);
+                return new AppointmentInformationController(viewController, apiController, appointmentModel);
+            }else if (type == AdminController.class) {
+                return new AdminController(viewController, apiController, userModel, appointmentModel);
             } else {
                 try {
                     return type.getConstructor().newInstance();
@@ -106,6 +106,10 @@ public class Main extends Application {
         FXMLLoader appointmentInfoLoader = new FXMLLoader(getClass().getResource("appointment-info-view.fxml"));
         appointmentInfoLoader.setControllerFactory(controllerFactory);
         viewController.addView("appointment-info", new SceneControllerPair(new Scene(appointmentInfoLoader.load(), 500, 500), appointmentInfoLoader.getController()));
+
+        FXMLLoader adminLoader = new FXMLLoader(getClass().getResource("admin-view.fxml"));
+        adminLoader.setControllerFactory(controllerFactory);
+        viewController.addView("admin", new SceneControllerPair(new Scene(adminLoader.load(), 500, 500), adminLoader.getController()));
 
         // Send user to login page
         viewController.activateView("login");
