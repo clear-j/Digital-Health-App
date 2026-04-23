@@ -2,13 +2,11 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 <?import java.net.URL?>
 
-<?import javafx.scene.Node?>
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="ac.uk.southampton.sddp.group45.application.controllers.CalendarController"
-      spacing="0" style="-fx-background-color: #f0f4f8;">
+      spacing="0" styleClass="page-bg">
     <stylesheets>
         <URL value="@global-style.css" />
     </stylesheets>
@@ -17,26 +15,17 @@
 
     <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
 
-        <Label text="Booked Appointments"
-               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Label text="Booked Appointments" styleClass="text-title"/>
 
         <Separator prefWidth="320"/>
 
         <HBox spacing="14">
-            <!-- Calendar Card -->
-            <VBox HBox.hgrow="ALWAYS" spacing="8"
-                  style="-fx-background-color: white; -fx-border-color: #dce3ec;
-                         -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
-                         -fx-padding: 12;">
+            <!-- Calendar card -->
+            <VBox HBox.hgrow="ALWAYS" spacing="8" styleClass="card">
                 <HBox alignment="CENTER" spacing="10">
-                    <Button onAction="#prevMonth" text="&lt;"
-                            style="-fx-background-color: #f0f4f8; -fx-border-color: #dce3ec;
-                                   -fx-border-radius: 4; -fx-background-radius: 4;"/>
-                    <Label fx:id="monthLabel" text="Month"
-                           style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
-                    <Button onAction="#nextMonth" text="&gt;"
-                            style="-fx-background-color: #f0f4f8; -fx-border-color: #dce3ec;
-                                   -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                    <Button onAction="#prevMonth" text="&lt;" styleClass="btn-outline"/>
+                    <Label fx:id="monthLabel" text="Month" styleClass="text-body"/>
+                    <Button onAction="#nextMonth" text="&gt;" styleClass="btn-outline"/>
                 </HBox>
 
                 <GridPane fx:id="calendarGrid" VBox.vgrow="ALWAYS">
@@ -59,36 +48,32 @@
                         <RowConstraints percentHeight="15.0"/>
                     </rowConstraints>
 
-                    <Label text="Mon" GridPane.columnIndex="0" GridPane.halignment="CENTER"/>
-                    <Label text="Tue" GridPane.columnIndex="1" GridPane.halignment="CENTER"/>
-                    <Label text="Wed" GridPane.columnIndex="2" GridPane.halignment="CENTER"/>
-                    <Label text="Thu" GridPane.columnIndex="3" GridPane.halignment="CENTER"/>
-                    <Label text="Fri" GridPane.columnIndex="4" GridPane.halignment="CENTER"/>
-                    <Label text="Sat" GridPane.columnIndex="5" GridPane.halignment="CENTER"/>
-                    <Label text="Sun" GridPane.columnIndex="6" GridPane.halignment="CENTER"/>
+                    <Label text="Mon" GridPane.columnIndex="0" GridPane.halignment="CENTER" styleClass="text-body"/>
+                    <Label text="Tue" GridPane.columnIndex="1" GridPane.halignment="CENTER" styleClass="text-body"/>
+                    <Label text="Wed" GridPane.columnIndex="2" GridPane.halignment="CENTER" styleClass="text-body"/>
+                    <Label text="Thu" GridPane.columnIndex="3" GridPane.halignment="CENTER" styleClass="text-body"/>
+                    <Label text="Fri" GridPane.columnIndex="4" GridPane.halignment="CENTER" styleClass="text-body"/>
+                    <Label text="Sat" GridPane.columnIndex="5" GridPane.halignment="CENTER" styleClass="text-body"/>
+                    <Label text="Sun" GridPane.columnIndex="6" GridPane.halignment="CENTER" styleClass="text-body"/>
                 </GridPane>
             </VBox>
         </HBox>
 
         <Separator prefWidth="320"/>
 
-        <!-- Appointment Info Card -->
-        <VBox style="-fx-background-color: white; -fx-border-color: #dce3ec;
-                     -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
-                     -fx-padding: 12 16 12 16;" spacing="8">
-            <Label fx:id="dateLabel" text="Day"
-                   style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <!-- Appointment info card -->
+        <VBox styleClass="card" spacing="8">
+            <Label fx:id="dateLabel" text="Day" styleClass="text-body"/>
             <Separator/>
-            <Label text="Appointments:"
-                   style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+            <Label text="Appointments:" styleClass="text-small"/>
             <ListView fx:id="appointments" prefHeight="120"/>
-            <HBox spacing="12" >
-                <Button fx:id="moreInfoButton" text="More info" onMouseClicked="#goToMoreInfo" maxWidth="Infinity" prefHeight="45"
-                        styleClass="nhs-btn-primary"/>
-                <Button fx:id="cancelButton" text="Cancel" onMouseClicked="#cancelAppointment" maxWidth="Infinity" prefHeight="45"
-                        styleClass="nhs-btn-primary" style="-fx-background-color: #d32f2f; -fx-text-fill: white;
-                   -fx-font-weight: bold; -fx-font-size: 12px;
-                   -fx-background-radius: 4; -fx-padding: 4 10 4 10;"/>
+            <HBox spacing="12">
+                <Button fx:id="moreInfoButton" text="More info" onMouseClicked="#goToMoreInfo"
+                        maxWidth="Infinity" minHeight="45" HBox.hgrow="ALWAYS"
+                        styleClass="btn-primary"/>
+                <Button fx:id="cancelButton" text="Cancel" onMouseClicked="#cancelAppointment"
+                        maxWidth="Infinity" minHeight="45" HBox.hgrow="ALWAYS"
+                        styleClass="btn-danger"/>
             </HBox>
         </VBox>
     </VBox>

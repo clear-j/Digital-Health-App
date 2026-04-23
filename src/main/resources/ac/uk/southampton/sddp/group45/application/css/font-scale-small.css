@@ -1,0 +1,25 @@
+/* font-scale-small.css - smaller text.
+ * We set the size on individual controls too, not just on .root,
+ * because JavaFX's built-in styles have their own sizes that would
+ * otherwise win.
+ */
+
+.root { -fx-font-size: 11px; }
+
+.label, .text, .button, .toggle-button,
+.check-box, .check-box .text,
+.radio-button, .radio-button .text,
+.hyperlink,
+.text-field, .password-field,
+.text-area, .text-area .content,
+.combo-box, .combo-box-base,
+.combo-box .list-cell, .combo-box-popup .list-cell,
+.choice-box, .choice-box .label,
+.date-picker, .date-picker .date-picker-display-node,
+.spinner, .spinner .text-field,
+.list-view, .list-cell,
+.table-view, .table-cell, .table-column .label,
+.menu-item .label, .tooltip,
+.titled-pane > .title, .tab-label {
+    -fx-font-size: 11px;
+}

@@ -1,0 +1,21 @@
+/* font-scale-medium.css - default text size. */
+
+.root { -fx-font-size: 13px; }
+
+.label, .text, .button, .toggle-button,
+.check-box, .check-box .text,
+.radio-button, .radio-button .text,
+.hyperlink,
+.text-field, .password-field,
+.text-area, .text-area .content,
+.combo-box, .combo-box-base,
+.combo-box .list-cell, .combo-box-popup .list-cell,
+.choice-box, .choice-box .label,
+.date-picker, .date-picker .date-picker-display-node,
+.spinner, .spinner .text-field,
+.list-view, .list-cell,
+.table-view, .table-cell, .table-column .label,
+.menu-item .label, .tooltip,
+.titled-pane > .title, .tab-label {
+    -fx-font-size: 13px;
+}

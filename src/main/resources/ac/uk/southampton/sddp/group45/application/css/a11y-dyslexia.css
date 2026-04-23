@@ -1,0 +1,12 @@
+/* a11y-dyslexia.css - switches everything to Verdana, which has
+ * clearer letter shapes for readers with dyslexia.
+ */
+
+.root {
+    -fx-font-family: "Verdana", "Tahoma", sans-serif;
+}
+
+.label, .text, .button, .text-field, .text-area,
+.list-cell, .combo-box, .choice-box {
+    -fx-font-family: "Verdana", "Tahoma", sans-serif;
+}
