@@ -16,6 +16,7 @@ import com.sun.javafx.scene.control.DatePickerContent;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
@@ -51,7 +52,7 @@ public class BookingController extends Controller {
     private void updateDatePickerAppointments(YearMonth date) {
         APIResponse<List<Appointment>> response = apiController.getAvailableAppointmentsInMonth(date);
 
-        datesWithAppointments = response.getResponse().stream().map(a -> LocalDate.from(a.getStart())).distinct().toList();
+        datesWithAppointments = response.getResponse().stream().map( a -> LocalDate.from(a.getStart())).distinct().collect(Collectors.toList());
     }
 
     @Override

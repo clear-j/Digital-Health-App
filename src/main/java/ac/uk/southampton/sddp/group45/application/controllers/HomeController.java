@@ -1,6 +1,7 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
@@ -39,13 +40,13 @@ public class HomeController extends Controller {
     private Text nextAppointmentInfo;
 
     private final UserModel userModel;
-    private final AppointmentModel appointmentModel;
+    private final BookingModel bookingModel;
 
-    public HomeController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
+    public HomeController(ViewController viewController, APIController apiController, UserModel userModel, BookingModel bookingModel) {
         super(viewController, apiController);
 
         this.userModel = userModel;
-        this.appointmentModel = appointmentModel;
+        this.bookingModel = bookingModel;
     }
 
     @FXML
@@ -107,17 +108,17 @@ public class HomeController extends Controller {
 
     protected void load() {
         userModel.update();
-        appointmentModel.updateNextAppointment();
+        bookingModel.updateNextBooking();
 
-        if (appointmentModel.getNextAppointment() != null) {
+        if (bookingModel.getNextBooking() != null) {
             String name;
             if (userModel.getType() == 1) {
-                name = appointmentModel.getNextAppointment().getBooking().getPatient().getName();
+                name = bookingModel.getNextBooking().getPatient().getName();
             } else {
-                name = appointmentModel.getNextAppointment().getPhysician().getName();
+                name = bookingModel.getNextBooking().getAppointment().getPhysician().getName();
             }
 
-            nextAppointmentInfo.setText(String.format("Your next appointment is at %s with %s", appointmentModel.getNextAppointment().getStart(), name));
+            nextAppointmentInfo.setText(String.format("Your next appointment is at %s with %s", bookingModel.getNextBooking().getAppointment().getStart(), name));
         } else {
             nextAppointmentInfo.setText("You have no upcoming appointments");
         }

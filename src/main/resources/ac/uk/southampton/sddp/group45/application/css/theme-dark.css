@@ -1,0 +1,105 @@
+/* theme-dark.css - black backgrounds, white text.
+ * The top nav bar stays blue because that colour is hard-coded in
+ * menu-view.fxml's inline style.
+ */
+
+.root {
+    -color-bg-page:        #000000;
+    -color-bg-surface:     #000000;
+    -color-bg-accent:      #005eb8;
+    -color-bg-accent-dark: #000000;
+    -color-bg-success:     #000000;
+    -color-bg-danger:      #b00020;
+    -color-bg-notice:      #000000;
+    -color-bg-muted:       #000000;
+
+    -color-text-primary:   #ffffff;
+    -color-text-muted:     #ffffff;
+    -color-text-faint:     #cccccc;
+    -color-text-on-accent: #ffffff;
+
+    -color-border:         #ffffff;
+
+    -color-focus:          #ffff00;
+    -color-focus-glow:     rgba(255, 255, 0, 0.55);
+}
+
+.card, .notice-card {
+    -fx-background-color: #000000;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 1;
+}
+
+.button,
+.btn-primary, .btn-success, .btn-danger, .btn-outline, .btn-utility,
+.nhs-btn-primary, .nhs-btn-success, .nhs-btn-secondary-dark,
+.nhs-btn-utility, .nhs-btn-outline,
+.blue-button, .green-button, .red-button, .gray-button {
+    -fx-background-color: #000000;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 1.5;
+}
+.button:hover {
+    -fx-background-color: #1a1a1a;
+}
+
+.text-field, .text-area, .combo-box, .choice-box,
+.date-picker, .spinner {
+    -fx-background-color: #000000;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #888888;
+    -fx-border-color: #ffffff;
+}
+.text-field .text, .text-area .text {
+    -fx-fill: #ffffff;
+}
+
+.list-view {
+    -fx-background-color: #000000;
+    -fx-border-color: #ffffff;
+}
+.list-cell {
+    -fx-background-color: #000000;
+    -fx-text-fill: #ffffff;
+    -fx-control-inner-background: #000000;
+}
+.list-cell:filled:selected {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+}
+
+.separator .line {
+    -fx-border-color: #ffffff;
+}
+
+/* dropdown popups live outside the main window, so they need their
+ * own rules - the .root colours don't reach them
+ */
+.tooltip, .context-menu, .menu-item {
+    -fx-background-color: #000000;
+    -fx-text-fill: #ffffff;
+}
+.combo-box-popup .list-view,
+.choice-box .context-menu {
+    -fx-background-color: #000000;
+    -fx-border-color: #ffffff;
+}
+.date-picker-popup {
+    -fx-background-color: #000000;
+    -fx-border-color: #ffffff;
+}
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #005eb8;
+}
+
+.check-box {
+    -fx-text-fill: #ffffff;
+}
+.check-box .box {
+    -fx-background-color: #000000;
+    -fx-border-color: #ffffff;
+}
+.check-box:selected .mark {
+    -fx-background-color: #ffffff;
+}

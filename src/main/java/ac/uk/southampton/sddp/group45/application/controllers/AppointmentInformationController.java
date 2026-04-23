@@ -3,6 +3,7 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import javafx.fxml.FXML;
 import javafx.scene.text.Text;
 
@@ -21,22 +22,22 @@ public class AppointmentInformationController extends Controller {
     @FXML
     private Text duration;
 
-    private final AppointmentModel appointmentModel;
+    private final BookingModel bookingModel;
 
-    public AppointmentInformationController(ViewController viewController, APIController apiController, AppointmentModel appointmentModel) {
+    public AppointmentInformationController(ViewController viewController, APIController apiController, BookingModel bookingModel) {
         super(viewController, apiController);
 
-        this.appointmentModel = appointmentModel;
+        this.bookingModel = bookingModel;
     }
 
     @Override
     protected void load() {
-        Appointment selectedAppointment = appointmentModel.getSelectedAppointment();
+        Booking selectedAppointment = bookingModel.getSelectedBooking();
 
-        physician.setText(selectedAppointment.getPhysician().getName());
-        start.setText(selectedAppointment.getStart().toString());
-        end.setText(selectedAppointment.getEnd().toString());
-        duration.setText(ChronoUnit.MINUTES.between(selectedAppointment.getStart(), selectedAppointment.getEnd()) + " minutes");
+        physician.setText(selectedAppointment.getAppointment().getPhysician().getName());
+        start.setText(selectedAppointment.getAppointment().getStart().toString());
+        end.setText(selectedAppointment.getAppointment().getEnd().toString());
+        duration.setText(ChronoUnit.MINUTES.between(selectedAppointment.getAppointment().getStart(), selectedAppointment.getAppointment().getEnd()) + " minutes");
     }
 
     @Override

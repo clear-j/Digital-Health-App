@@ -1,0 +1,22 @@
+/* spacing-spacious.css - looser spacing, helps users with reduced
+ * motor control avoid clicking the wrong thing.
+ */
+
+.card, .notice-card {
+    -fx-padding: 22 26 22 26;
+}
+
+.accent-banner {
+    -fx-padding: 20 26 20 26;
+}
+
+.accent-dark-banner, .success-banner {
+    -fx-padding: 24 28 24 28;
+}
+
+.btn-primary, .btn-success, .btn-danger, .btn-outline, .btn-utility,
+.nhs-btn-primary, .nhs-btn-success, .nhs-btn-secondary-dark,
+.nhs-btn-utility, .nhs-btn-outline {
+    -fx-padding: 0.8em 1.6em;
+    -fx-min-height: 3.4em;
+}

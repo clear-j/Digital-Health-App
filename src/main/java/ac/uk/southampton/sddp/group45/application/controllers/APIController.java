@@ -15,6 +15,7 @@ import org.springframework.web.socket.messaging.WebSocketStompClient;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
 
+import java.awt.print.Book;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
@@ -158,7 +159,7 @@ public class APIController {
                 .addPathSegment("bookings")
                 .build();
 
-        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
     // Book an appointment
@@ -171,7 +172,7 @@ public class APIController {
                 .build();
 
         RequestBody requestBody = new FormBody.Builder()
-                .add("id", String.valueOf(id))
+                .add("appointmentId", String.valueOf(id))
                 .add("type", String.valueOf(appointmentType))
                 .build();
 
@@ -179,7 +180,7 @@ public class APIController {
     }
 
     // Fetch all appointments for a specific date
-    public APIResponse<List<Appointment>> getBookingsByDate(LocalDate date) {
+    public APIResponse<List<Booking>> getBookingsByDate(LocalDate date) {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
                 .host(API_HOST)
@@ -189,10 +190,10 @@ public class APIController {
                 .addQueryParameter("dateEnd", date.atTime(LocalTime.MAX).toString())
                 .build();
 
-        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
-    public APIResponse<List<Appointment>> getBookingsByMonth(YearMonth date) {
+    public APIResponse<List<Booking>> getBookingsByMonth(YearMonth date) {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
                 .host(API_HOST)
@@ -202,7 +203,7 @@ public class APIController {
                 .addQueryParameter("dateEnd", getEndOfMonth(date).toString())
                 .build();
 
-        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
     }
 
     public APIResponse<User> updateUserInfo(String nhsNumber, Integer genderIdentity) {
@@ -239,7 +240,7 @@ public class APIController {
     }
 
     // Fetch a currently ongoing appointment
-    public APIResponse<Appointment> getActiveBooking() {
+    public APIResponse<Booking> getActiveBooking() {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
                 .host(API_HOST)
@@ -247,10 +248,10 @@ public class APIController {
                 .addPathSegment("activeBooking")
                 .build();
 
-        return makeGetRequest(url, objectMapper.getTypeFactory().constructType(Appointment.class));
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructType(Booking.class));
     }
 
-    public APIResponse<Appointment> getNextBooking() {
+    public APIResponse<Booking> getNextBooking() {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
                 .host(API_HOST)
@@ -258,7 +259,7 @@ public class APIController {
                 .addPathSegment("nextBooking")
                 .build();
 
-        return makeGetRequest(url, objectMapper.getTypeFactory().constructType(Appointment.class));
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructType(Booking.class));
     }
 
     // Fetch all clinician appointments
@@ -299,7 +300,7 @@ public class APIController {
 
     }
 
-    public APIResponse<Void> cancelBooking(Integer appointmentId) {
+    public APIResponse<Void> cancelBooking(Integer bookingId) {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
                 .host(API_HOST)
@@ -308,7 +309,7 @@ public class APIController {
                 .build();
 
         RequestBody requestBody = new FormBody.Builder()
-                .add("id", String.valueOf(appointmentId))
+                .add("id", String.valueOf(bookingId))
                 .build();
 
         return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(Void.class));

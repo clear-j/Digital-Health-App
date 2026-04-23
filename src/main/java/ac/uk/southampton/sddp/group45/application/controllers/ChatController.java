@@ -1,7 +1,9 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.ChatMessage;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
+import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -10,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
 import org.springframework.messaging.simp.stomp.StompHeaders;
 import org.springframework.messaging.simp.stomp.StompSession;
@@ -29,14 +32,16 @@ public class ChatController extends Controller {
     @FXML
     TextField message;
 
-    UserModel userModel;
-    AppointmentModel appointmentModel;
+    private UserModel userModel;
+    private AppointmentModel appointmentModel;
+    private BookingModel bookingModel;
 
-    public ChatController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel) {
+    public ChatController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel, BookingModel bookingModel) {
         super(viewController, apiController);
 
         this.userModel = userModel;
         this.appointmentModel = appointmentModel;
+        this.bookingModel = bookingModel;
     }
 
     @FXML
@@ -51,11 +56,11 @@ public class ChatController extends Controller {
 
         // Decide who to send messages to based on whether the user is a physician or patient
         if (userModel.getType() == 0) {
-            from = appointmentModel.getCurrentAppointment().getBooking().getPatient().getId();
-            to = appointmentModel.getCurrentAppointment().getPhysician().getId();
+            from = bookingModel.getCurrentBooking().getPatient().getId();
+            to = bookingModel.getCurrentBooking().getAppointment().getPhysician().getId();
         } else {
-            from = appointmentModel.getCurrentAppointment().getPhysician().getId();
-            to = appointmentModel.getCurrentAppointment().getBooking().getPatient().getId();
+            from = bookingModel.getCurrentBooking().getAppointment().getPhysician().getId();
+            to = bookingModel.getCurrentBooking().getPatient().getId();
         }
 
         // Send chat message to other user
@@ -66,16 +71,25 @@ public class ChatController extends Controller {
 
         // Clear message box ready for next message
         message.clear();
+
+        // Scroll to bottom od messages
+        chatMessages.scrollTo(messages.size());
     }
 
     @Override
     protected void load() {
+        viewController.getView("chat").getScene().setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ENTER) {
+                onSend();
+            }
+        });
+
         // Update models
         userModel.update();
-        appointmentModel.updateCurrentAppointment();
+        bookingModel.updateCurrentBooking();
 
         // If the user is not currently in an appointment, send them back to the home screen
-        if (appointmentModel.getCurrentAppointment() == null) {
+        if (bookingModel.getCurrentBooking() == null) {
             viewController.activateView("home");
             showAlert("No active appointment", "You do not have an active appointment at the moment", Alert.AlertType.INFORMATION);
             return;
@@ -98,23 +112,26 @@ public class ChatController extends Controller {
 
                 // Decide whether to label received messages with the physician's or the patient's name
                 if (userModel.getType() == 1) {
-                    name = appointmentModel.getCurrentAppointment().getBooking().getPatient().getName();
+                    name = bookingModel.getCurrentBooking().getPatient().getName();
                 } else {
-                    name = appointmentModel.getCurrentAppointment().getPhysician().getName();
+                    name = bookingModel.getCurrentBooking().getAppointment().getPhysician().getName();
                 }
 
                 // Display received message
-                Platform.runLater(() -> messages.add(name + " - " + message.getContent()));
+                Platform.runLater(() -> {
+                    messages.add(name + " - " + message.getContent());
+                    chatMessages.scrollTo(messages.size());
+                });
             }
         });
     }
 
     @Override
     protected void unload() {
-        appointmentModel.updateCurrentAppointment();
+        bookingModel.updateCurrentBooking();
 
         // Disconnect from websocket session on exit from chat
-        if (appointmentModel.getCurrentAppointment() != null && session != null) {
+        if (bookingModel.getCurrentBooking() != null && session != null) {
             session.disconnect();
             session = null;
 

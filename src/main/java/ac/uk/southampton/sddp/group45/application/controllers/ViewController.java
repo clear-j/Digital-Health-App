@@ -48,7 +48,7 @@ public class ViewController {
 
     public void activateView(String name) {
         if (!apiController.isAuthenticated() && !name.equals("login")) {
-            name = "login";
+           name = "login";
         }
 
         if (currentScene != null) {
@@ -80,5 +80,9 @@ public class ViewController {
 
         secondStage.show();
 
+    }
+
+    public SceneControllerPair getView(String name) {
+        return views.get(name);
     }
 }
