@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<?import javafx.scene.Node?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ac.uk.southampton.sddp.group45.application.controllers.AdminController"
+      spacing="0" style="-fx-background-color: #f0f4f8;">
+    <stylesheets>
+        <URL value="@global-style.css" />
+    </stylesheets>
+
+    <fx:include source="menu-view.fxml" />
+
+    <VBox spacing="14" style="-fx-padding: 18 20 18 20;">
+        <Separator prefWidth="320"/>
+
+        <!-- Appointments Table Card -->
+        <VBox style="-fx-background-color: white; -fx-border-color: #dce3ec;
+                     -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
+                     -fx-padding: 12 16 12 16;" spacing="8" VBox.vgrow="ALWAYS">
+
+            <Label text="Appointments:"
+                   style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+
+            <TableView fx:id="appointmentTable" VBox.vgrow="ALWAYS" prefHeight="420"
+                       style="-fx-border-color: #dce3ec; -fx-border-radius: 4;">
+                <columns>
+                    <TableColumn fx:id="appointmentIdColumn" text="ID" prefWidth="52"
+                                 sortable="false"/>
+                    <TableColumn fx:id="physicianColumn" text="Physician" prefWidth="110"
+                                 sortable="true"/>
+                    <TableColumn fx:id="startTimeColumn" text="Start Time" prefWidth="100"
+                                 sortable="true"/>
+                    <TableColumn fx:id="endTimeColumn" text="End Time" prefWidth="100"
+                                 sortable="false"/>
+                    <TableColumn fx:id="bookedColumn" text="Booked?" prefWidth="60"
+                                 sortable="false"/>
+                </columns>
+                <sortOrder>
+                    <fx:reference source="startTimeColumn"/>
+                </sortOrder>
+                <placeholder>
+                    <Label text="No appointments found."
+                           style="-fx-text-fill: #7f8c8d; -fx-font-style: italic;"/>
+                </placeholder>
+            </TableView>
+
+            <HBox spacing="12">
+                <Button fx:id="moreInfoButton" text="More Info" onMouseClicked="#goToMoreInfo"
+                        maxWidth="Infinity" prefHeight="45" HBox.hgrow="ALWAYS"
+                        styleClass="nhs-btn-primary"/>
+                <Button fx:id="cancelButton" text="Cancel" onMouseClicked="#cancelAppointment"
+                        maxWidth="Infinity" prefHeight="45" HBox.hgrow="ALWAYS"
+                        styleClass="nhs-btn-primary"
+                        style="-fx-background-color: #d32f2f; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-font-size: 12px;
+                               -fx-background-radius: 4; -fx-padding: 4 10 4 10;"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</VBox>

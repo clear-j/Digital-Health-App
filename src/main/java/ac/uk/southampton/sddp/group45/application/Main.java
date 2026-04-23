@@ -1,8 +1,7 @@
 package ac.uk.southampton.sddp.group45.application;
-
+import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.controllers.*;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
-import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import ac.uk.southampton.sddp.group45.application.services.ThemeManager;
 import javafx.application.Application;
@@ -51,6 +50,8 @@ public class Main extends Application {
                 return new ChatController(viewController, apiController, userModel, appointmentModel, bookingModel);
             } else if (type == AppointmentInformationController.class) {
                 return new AppointmentInformationController(viewController, apiController, bookingModel);
+            }else if (type == AdminController.class) {
+                return new AdminController(viewController, apiController, userModel, appointmentModel, bookingModel);
             } else {
                 try {
                     return type.getConstructor().newInstance();
@@ -129,6 +130,10 @@ public class Main extends Application {
 
         // Apply the saved accessibility settings before the first Scene is shown
         themeManager.applyAll();
+
+        FXMLLoader adminLoader = new FXMLLoader(getClass().getResource("admin-view.fxml"));
+        adminLoader.setControllerFactory(controllerFactory);
+        viewController.addView("admin", new SceneControllerPair(new Scene(adminLoader.load(), 500, 500), adminLoader.getController()));
 
         // Send user to login page
         viewController.activateView("login");

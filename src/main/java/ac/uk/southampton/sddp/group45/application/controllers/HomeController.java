@@ -43,6 +43,9 @@ public class HomeController extends Controller {
     private Button patientInfoButton;
 
     @FXML
+    private Button adminButton;
+
+    @FXML
     private Text nextAppointmentInfo;
 
     private final UserModel userModel;
@@ -82,6 +85,18 @@ public class HomeController extends Controller {
         );
         patientInfoButton.managedProperty().bind(patientInfoButton.visibleProperty());
 
+        adminButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 2, userModel.typeProperty())
+        );
+        adminButton.managedProperty().bind(adminButton.visibleProperty());
+
+        chatButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0 || userModel.getType() == 1, userModel.typeProperty())
+        );
+        chatButton.managedProperty().bind(chatButton.visibleProperty());
+
+
+
         name.textProperty().bind(userModel.nameProperty());
         email.textProperty().bind(userModel.emailProperty());
         nhsNumber.textProperty().bind(userModel.getUserInfoModel().nhsNumberProperty());
@@ -120,6 +135,8 @@ public class HomeController extends Controller {
     @FXML
     private void goToPatientInfo() { viewController.activateView("patient-info"); }
 
+    @FXML
+    private void goToAdmin() { viewController.activateView("admin"); }
 
     protected void load() {
         userModel.update();
