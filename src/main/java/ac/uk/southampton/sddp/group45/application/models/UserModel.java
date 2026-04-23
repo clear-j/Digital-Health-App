@@ -16,7 +16,6 @@ public class UserModel extends Model {
     private final StringProperty name = new SimpleStringProperty();
     private final StringProperty email = new SimpleStringProperty();
     private final IntegerProperty type = new SimpleIntegerProperty();
-    private final StringProperty nhsNumber = new SimpleStringProperty();
     private UserInfoModel userInfoModel = new UserInfoModel();
 
     public UserModel(APIController apiController) {
@@ -69,18 +68,6 @@ public class UserModel extends Model {
 
     public void setType(int type) {
         this.type.set(type);
-    }
-
-    public String getNhsNumber() {
-        return nhsNumber.get();
-    }
-
-    public StringProperty nhsNumberProperty() {
-        return nhsNumber;
-    }
-
-    public void setNhsNumber(String nhsNumber) {
-        this.nhsNumber.set(nhsNumber);
     }
 
     public void update() {

@@ -41,7 +41,7 @@ public class Main extends Application {
             } else if (type == ClinicianController.class) {
                 return new ClinicianController(viewController, apiController, userModel);
             } else if (type == CalendarController.class) {
-                return new CalendarController(viewController, apiController, userModel, appointmentModel, bookingModel);
+                return new CalendarController(viewController, apiController, userModel, bookingModel);
             } else if (type == PreferencesController.class) {
                 return new PreferencesController(viewController, apiController, userModel);
             } else if (type == PatientInfoController.class) {

@@ -43,17 +43,15 @@ public class CalendarController extends Controller{
     @FXML
     private Button cancelButton;
 
-    private final AppointmentModel appointmentModel;
     private final UserModel userModel;
     private final BookingModel bookingModel;
 
     private YearMonth selectedMonth = YearMonth.now();
     private int selectedDay = 1;
 
-    public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, AppointmentModel appointmentModel, BookingModel bookingModel) {
+    public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, BookingModel bookingModel) {
         super(viewController, apiController);
 
-        this.appointmentModel = appointmentModel;
         this.bookingModel = bookingModel;
         this.userModel = userModel;
     }
