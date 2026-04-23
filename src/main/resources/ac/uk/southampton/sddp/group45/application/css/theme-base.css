@@ -1,0 +1,197 @@
+/* theme-base.css - shared styles for all themes. Colour values come
+ * from theme-light.css or theme-dark.css (whichever is active).
+ * Padding / min-height for buttons and cards is set by the active
+ * spacing-*.css file, not here.
+ */
+
+.root {
+    -color-bg-page:        #f0f4f8;
+    -color-bg-surface:     #ffffff;
+    -color-bg-accent:      #005eb8;
+    -color-bg-accent-dark: #003087;
+    -color-bg-success:     #00703c;
+    -color-bg-danger:      #d32f2f;
+    -color-bg-notice:      #e8f0fe;
+    -color-bg-muted:       #54585a;
+
+    -color-text-primary:   #2c3e50;
+    -color-text-muted:     #7f8c8d;
+    -color-text-faint:     #95a5a6;
+    -color-text-on-accent: #ffffff;
+
+    -color-border:         #dce3ec;
+
+    -color-focus:          #ffbf00;
+    -color-focus-glow:     rgba(255, 191, 0, 0.45);
+
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-background-color: -color-bg-page;
+}
+
+
+.text-title {
+    -fx-font-size: 1.4em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text-primary;
+}
+.text-body {
+    -fx-font-size: 1em;
+    -fx-text-fill: -color-text-primary;
+}
+.text-body-muted {
+    -fx-font-size: 0.95em;
+    -fx-text-fill: -color-text-muted;
+}
+.text-small {
+    -fx-font-size: 0.85em;
+    -fx-text-fill: -color-text-muted;
+}
+.text-tiny {
+    -fx-font-size: 0.78em;
+    -fx-text-fill: -color-text-faint;
+    -fx-font-style: italic;
+}
+.text-section-caption {
+    -fx-font-size: 0.85em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text-muted;
+}
+.text-on-accent {
+    -fx-text-fill: -color-text-on-accent;
+}
+
+
+/* make form controls inherit the current font size */
+.combo-box, .choice-box, .text-field, .text-area,
+.date-picker, .spinner, .check-box, .radio-button,
+.list-view, .list-cell, .label, .button {
+    -fx-font-size: 1em;
+}
+
+
+.page-bg {
+    -fx-background-color: -color-bg-page;
+}
+
+.card {
+    -fx-background-color: -color-bg-surface;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.notice-card {
+    -fx-background-color: -color-bg-notice;
+    -fx-border-color: -color-bg-accent;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.accent-banner {
+    -fx-background-color: -color-bg-accent;
+}
+.accent-dark-banner {
+    -fx-background-color: -color-bg-accent-dark;
+    -fx-background-radius: 8;
+}
+.success-banner {
+    -fx-background-color: -color-bg-success;
+    -fx-background-radius: 8;
+}
+
+
+.btn-primary {
+    -fx-background-color: -color-bg-accent;
+    -fx-text-fill: -color-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+.btn-success {
+    -fx-background-color: -color-bg-success;
+    -fx-text-fill: -color-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+.btn-danger {
+    -fx-background-color: -color-bg-danger;
+    -fx-text-fill: -color-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+.btn-outline {
+    -fx-background-color: -color-bg-surface;
+    -fx-text-fill: -color-bg-accent;
+    -fx-border-color: -color-bg-accent;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+}
+.btn-utility {
+    -fx-background-color: -color-bg-muted;
+    -fx-text-fill: -color-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+
+
+.text-field, .text-area, .combo-box, .choice-box,
+.date-picker, .spinner {
+    -fx-background-color: -color-bg-surface;
+    -fx-text-fill: -color-text-primary;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+
+/* glow around the control that has keyboard focus */
+.button:focused,
+.text-field:focused, .text-area:focused,
+.combo-box:focused, .choice-box:focused,
+.date-picker:focused, .spinner:focused,
+.list-view:focused, .check-box:focused {
+    -fx-effect: dropshadow(three-pass-box, -color-focus-glow, 4, 0.6, 0, 0);
+}
+
+
+/* old class names that some FXML files still use */
+.nhs-btn-primary {
+    -fx-background-color: -color-bg-accent;
+    -fx-text-fill: -color-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+.nhs-btn-success {
+    -fx-background-color: -color-bg-success;
+    -fx-text-fill: -color-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+.nhs-btn-secondary-dark {
+    -fx-background-color: -color-bg-accent-dark;
+    -fx-text-fill: -color-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+.nhs-btn-utility {
+    -fx-background-color: -color-bg-muted;
+    -fx-text-fill: -color-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+.nhs-btn-outline {
+    -fx-background-color: -color-bg-surface;
+    -fx-text-fill: -color-bg-accent;
+    -fx-border-color: -color-bg-accent;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+}
+
+.blue-button  { -fx-background-color: -color-bg-accent;  -fx-text-fill: -color-text-on-accent; }
+.green-button { -fx-background-color: -color-bg-success; -fx-text-fill: -color-text-on-accent; }
+.red-button   { -fx-background-color: -color-bg-danger;  -fx-text-fill: -color-text-on-accent; }
+.gray-button  { -fx-background-color: -color-bg-muted;   -fx-text-fill: -color-text-on-accent; }

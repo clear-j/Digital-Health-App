@@ -41,7 +41,7 @@ public class ViewController {
 
     public void activateView(String name) {
         if (!apiController.isAuthenticated() && !name.equals("login")) {
-            name = "login";
+           name = "login";
         }
 
         if (currentScene != null) {
