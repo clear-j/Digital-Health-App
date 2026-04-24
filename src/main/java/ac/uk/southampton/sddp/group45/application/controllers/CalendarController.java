@@ -43,7 +43,6 @@ public class CalendarController extends Controller{
     @FXML
     private Button cancelButton;
 
-
     private final UserModel userModel;
     private final BookingModel bookingModel;
 
@@ -52,7 +51,6 @@ public class CalendarController extends Controller{
 
     public CalendarController(ViewController viewController, APIController apiController, UserModel userModel, BookingModel bookingModel) {
         super(viewController, apiController);
-
 
         this.bookingModel = bookingModel;
         this.userModel = userModel;
