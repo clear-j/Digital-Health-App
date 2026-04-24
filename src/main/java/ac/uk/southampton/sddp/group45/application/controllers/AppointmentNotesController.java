@@ -8,6 +8,7 @@ import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.text.Text;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
@@ -23,13 +24,13 @@ public class AppointmentNotesController extends Controller {
     private Booking booking;
 
     @FXML
-    private Label patientName;
+    private Text patientName;
     @FXML
-    private Label clinicianName;
+    private Text physicianName;
     @FXML
-    private Label start;
+    private Text start;
     @FXML
-    private Label end;
+    private Text end;
     @FXML
     private TextArea appointmentNotes;
     @FXML
@@ -39,7 +40,7 @@ public class AppointmentNotesController extends Controller {
     public void load() {
         booking = bookingModel.getSelectedBooking();
         patientName.setText(booking.getPatient().getName());
-        clinicianName.setText(booking.getAppointment().getPhysician().getName());
+        physicianName.setText(booking.getAppointment().getPhysician().getName());
         start.setText(booking.getAppointment().getStart().toString());
         end.setText(booking.getAppointment().getEnd().toString());
         appointmentNotes.setText(booking.getAppointment().getNotes());
