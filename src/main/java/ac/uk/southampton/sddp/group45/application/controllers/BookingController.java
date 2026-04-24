@@ -2,8 +2,7 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.AppointmentType;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.BookingType;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.fxml.FXML;
@@ -30,7 +29,7 @@ public class BookingController extends Controller {
     private Label patientNameField;
 
     @FXML
-    private ComboBox<AppointmentType> appointmentTypeComboBox;
+    private ComboBox<BookingType> appointmentTypeComboBox;
 
     @FXML
     private DatePicker datePicker;
@@ -59,7 +58,7 @@ public class BookingController extends Controller {
     protected void load() {
         updateDatePickerAppointments(YearMonth.now());
 
-        APIResponse<List<AppointmentType>> typesResponse = apiController.getAppointmentTypes();
+        APIResponse<List<BookingType>> typesResponse = apiController.getAppointmentTypes();
 
         if (!typesResponse.isSuccessful()) {
             viewController.activateView("home");
@@ -90,7 +89,7 @@ public class BookingController extends Controller {
                     @Override public void updateItem(LocalDate item, boolean empty) {
                         super.updateItem(item, empty);
 
-                        if (datesWithAppointments.contains(item)) {
+                        if (datesWithAppointments.contains(item) && (item.isAfter(LocalDate.now()) || item.equals(LocalDate.now()))) {
                             setStyle("-fx-background-color: #00a03c;");
                         }
 
@@ -128,9 +127,9 @@ public class BookingController extends Controller {
     @FXML
     private void onBookSlot() {
         Appointment selectedAppointment = slotListView.getSelectionModel().getSelectedItem();
-        AppointmentType selectedAppointmentType = appointmentTypeComboBox.getSelectionModel().getSelectedItem();
+        BookingType selectedBookingType = appointmentTypeComboBox.getSelectionModel().getSelectedItem();
 
-        if (selectedAppointmentType == null) {
+        if (selectedBookingType == null) {
             showAlert("Error", "Please select an appointment type", Alert.AlertType.ERROR);
             return;
         }
@@ -140,7 +139,7 @@ public class BookingController extends Controller {
             return;
         }
 
-        APIResponse<Appointment> bookingResponse = apiController.bookAppointment(selectedAppointment.getId(), selectedAppointmentType.getId());
+        APIResponse<Appointment> bookingResponse = apiController.bookAppointment(selectedAppointment.getId(), selectedBookingType.getId());
 
         if (bookingResponse.isSuccessful()) {
             showAlert("Success", "Booking succeeded", Alert.AlertType.INFORMATION);

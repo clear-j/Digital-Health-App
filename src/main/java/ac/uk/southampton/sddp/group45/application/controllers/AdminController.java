@@ -1,17 +1,13 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
 import java.time.LocalDateTime;
-import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
-import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
-import ac.uk.southampton.sddp.group45.application.jsonobjects.AppointmentType;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.AppointmentModel;
 import ac.uk.southampton.sddp.group45.application.models.BookingModel;
@@ -20,14 +16,8 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.util.Callback;
-import org.springframework.beans.PropertyValue;
 
 import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 

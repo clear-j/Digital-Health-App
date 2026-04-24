@@ -30,6 +30,12 @@
                      -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;
                      -fx-padding: 14 16 14 16;" spacing="12">
             <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Type:"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
+                <Text fx:id="type" />
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
                 <Label text="Physician:"
                        style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-min-width: 180;"/>
                 <Text fx:id="physician" />

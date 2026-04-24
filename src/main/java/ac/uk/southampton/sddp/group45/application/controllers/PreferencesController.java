@@ -2,6 +2,7 @@ package ac.uk.southampton.sddp.group45.application.controllers;
 
 import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.GenderIdentity;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.User;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import ac.uk.southampton.sddp.group45.application.services.AccessibilitySettings;
 import ac.uk.southampton.sddp.group45.application.services.AccessibilitySettings.FontScale;
@@ -81,14 +82,17 @@ public class PreferencesController extends Controller {
 
     @FXML
     private void savePrefs() {
-        showAlert("Saved", "Your details have been updated successfully.", Alert.AlertType.INFORMATION);
-
-        apiController.updateUserInfo(
+        APIResponse<User> updateUserInfoResponse = apiController.updateUserInfo(
                 nhsNumberBox.getText(),
                 genBox.getSelectionModel().getSelectedItem().getId()
         );
 
-        viewController.activateView("home");
+        if (updateUserInfoResponse.isSuccessful()) {
+            showAlert("Success", "Successfullyu updated user info", Alert.AlertType.INFORMATION);
+            viewController.activateView("home");
+        } else {
+            showAlert("Error", updateUserInfoResponse.getErrorMessage(), Alert.AlertType.ERROR);
+        }
     }
 
     @FXML

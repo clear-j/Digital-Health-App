@@ -11,6 +11,9 @@ import java.time.temporal.ChronoUnit;
 
 public class AppointmentInformationController extends Controller {
     @FXML
+    private Text type;
+
+    @FXML
     private Text physician;
 
     @FXML
@@ -34,6 +37,7 @@ public class AppointmentInformationController extends Controller {
     protected void load() {
         Booking selectedAppointment = bookingModel.getSelectedBooking();
 
+        type.setText(selectedAppointment.getBookingType().getName());
         physician.setText(selectedAppointment.getAppointment().getPhysician().getName());
         start.setText(selectedAppointment.getAppointment().getStart().toString());
         end.setText(selectedAppointment.getAppointment().getEnd().toString());

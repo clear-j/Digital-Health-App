@@ -18,10 +18,6 @@ public class Appointment {
     private User physician;
 
     public String toString() {
-        return physician.getName() +
-                " - " +
-                start.toString() +
-                " - " +
-                end.toString();
+        return "Appointment with " + physician.getName() + " starting at " + start.toLocalTime().toString();
     }
 }

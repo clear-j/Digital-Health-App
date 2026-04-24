@@ -15,7 +15,6 @@ import org.springframework.web.socket.messaging.WebSocketStompClient;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
 
-import java.awt.print.Book;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.security.NoSuchAlgorithmException;
@@ -138,7 +137,7 @@ public class APIController {
         return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Appointment.class));
     }
 
-    public APIResponse<List<AppointmentType>> getAppointmentTypes() {
+    public APIResponse<List<BookingType>> getAppointmentTypes() {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
                 .host(API_HOST)
@@ -146,7 +145,7 @@ public class APIController {
                 .addPathSegment("appointmentTypes")
                 .build();
 
-        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, AppointmentType.class));
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, BookingType.class));
     }
 
     // All Bookings
