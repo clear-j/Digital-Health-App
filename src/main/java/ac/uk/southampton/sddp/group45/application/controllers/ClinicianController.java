@@ -1,5 +1,6 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.APIResponse;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
@@ -216,11 +217,13 @@ public class ClinicianController extends Controller {
         LocalDateTime startDateTime = LocalDateTime.of(date, startTime);
         LocalDateTime endDateTime = LocalDateTime.of(date, endTime);
 
+        APIResponse<Appointment> addAppointmentResponse = apiController.addAppointment(startDateTime, endDateTime);
+
         // Create appointment
-        if (apiController.addAppointment(startDateTime, endDateTime).isSuccessful()) {
+        if (addAppointmentResponse.isSuccessful()) {
             showAlert("Success", "Appointment successfully added", Alert.AlertType.INFORMATION);
         } else {
-            showAlert("Failure", "Appointment could not be added", Alert.AlertType.ERROR);
+            showAlert("Failure", addAppointmentResponse.getErrorMessage(), Alert.AlertType.ERROR);
         }
 
         clearFields();

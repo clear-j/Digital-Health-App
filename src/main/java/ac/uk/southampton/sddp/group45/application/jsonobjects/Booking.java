@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 @Data
-@ToString(exclude = "patient")
 @NoArgsConstructor
 @EqualsAndHashCode
 public class Booking {
@@ -14,6 +13,7 @@ public class Booking {
     private Appointment appointment;
     private Integer type;
     private User patient;
+    private BookingType bookingType;
 
     public Booking(User patient, Integer type) {
         this.patient = patient;
@@ -24,6 +24,10 @@ public class Booking {
         this.id = id;
         this.patient = patient;
         this.type = type;
+    }
+
+    public String toString() {
+        return bookingType.getName() + " starting at " + appointment.getStart().toLocalTime() + " with " + appointment.getPhysician().getName();
     }
 }
 
