@@ -1,11 +1,15 @@
 package ac.uk.southampton.sddp.group45.application.controllers;
 
+import ac.uk.southampton.sddp.group45.application.APIResponse;
+import ac.uk.southampton.sddp.group45.application.jsonobjects.Appointment;
 import ac.uk.southampton.sddp.group45.application.jsonobjects.Booking;
 import ac.uk.southampton.sddp.group45.application.models.BookingModel;
 import ac.uk.southampton.sddp.group45.application.models.UserModel;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+
+import static ac.uk.southampton.sddp.group45.application.Utils.showAlert;
 
 public class AppointmentNotesController extends Controller {
     public AppointmentNotesController(ViewController viewController, APIController apiController, UserModel userModel, BookingModel bookingModel) {
@@ -38,7 +42,7 @@ public class AppointmentNotesController extends Controller {
         clinicianName.setText(booking.getAppointment().getPhysician().getName());
         start.setText(booking.getAppointment().getStart().toString());
         end.setText(booking.getAppointment().getEnd().toString());
-        appointmentNotes.clear();
+        appointmentNotes.setText(booking.getAppointment().getNotes());
     }
 
     @Override
@@ -59,6 +63,15 @@ public class AppointmentNotesController extends Controller {
     }
 
     @FXML
-    private void save() {}
+    private void save() {
+        APIResponse<Appointment> notesResponse = apiController.updateAppointmentNotes(booking.getAppointment().getId(), appointmentNotes.getText());
+
+        if (notesResponse.isSuccessful()) {
+            showAlert("Success", "Appointment notes saved", Alert.AlertType.INFORMATION);
+        } else {
+            showAlert("Error", notesResponse.getErrorMessage(), Alert.AlertType.ERROR);
+        }
+
+    }
 
 }

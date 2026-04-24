@@ -234,6 +234,22 @@ public class APIController {
         return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(User.class));
     }
 
+    public APIResponse<Appointment> updateAppointmentNotes(Integer id, String notes) {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("updateAppointmentNotes")
+                .build();
+
+        RequestBody requestBody = new FormBody.Builder()
+                .add("appointmentId", String.valueOf(id))
+                .add("notes", notes)
+                .build();
+
+        return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(Appointment.class));
+    }
+
     // Add an appointment
     public APIResponse<Appointment> addAppointment(LocalDateTime start, LocalDateTime end) {
         HttpUrl url = new HttpUrl.Builder()
