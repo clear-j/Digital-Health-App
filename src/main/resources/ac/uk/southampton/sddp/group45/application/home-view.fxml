@@ -55,6 +55,10 @@
                 maxWidth="Infinity" minHeight="45"
                 styleClass="btn-utility"/>
 
+        <Button text="All Appointments" fx:id="adminButton" onAction="#goToAdmin"
+                maxWidth="Infinity" prefHeight="45"
+                styleClass="nhs-btn-utility"/>
+
         <Label text="Your health information is private and secure"
                styleClass="text-tiny"/>
     </VBox>

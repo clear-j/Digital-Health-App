@@ -112,7 +112,6 @@ public class APIController {
 
         return makeGetRequest(url, objectMapper.getTypeFactory().constructType(User.class));
     }
-
     // Fetch all open appointments
     public APIResponse<List<Appointment>> getAvailableAppointments() {
         HttpUrl url = new HttpUrl.Builder()
@@ -149,6 +148,19 @@ public class APIController {
 
         return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, AppointmentType.class));
     }
+
+    // All Bookings
+    public APIResponse<List<Booking>> getAllBookings() {
+        HttpUrl url = new HttpUrl.Builder()
+                .scheme(API_SCHEME)
+                .host(API_HOST)
+                .port(API_PORT)
+                .addPathSegment("allBookings")
+                .build();
+
+        return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
+    }
+
 
     // Fetch all appointments
     public APIResponse<List<Appointment>> getBookings() {
@@ -309,7 +321,7 @@ public class APIController {
                 .build();
 
         RequestBody requestBody = new FormBody.Builder()
-                .add("id", String.valueOf(bookingId))
+                .add("bookingId", String.valueOf(bookingId))
                 .build();
 
         return makePostRequest(url, requestBody, objectMapper.getTypeFactory().constructType(Void.class));

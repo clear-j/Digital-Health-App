@@ -37,6 +37,9 @@ public class HomeController extends Controller {
     private MenuController menuController;
 
     @FXML
+    private Button adminButton;
+
+    @FXML
     private Text nextAppointmentInfo;
 
     private final UserModel userModel;
@@ -70,6 +73,16 @@ public class HomeController extends Controller {
                 Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
         );
         preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
+
+        adminButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 2, userModel.typeProperty())
+        );
+        adminButton.managedProperty().bind(adminButton.visibleProperty());
+
+        chatButton.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0 || userModel.getType() == 1, userModel.typeProperty())
+        );
+        chatButton.managedProperty().bind(chatButton.visibleProperty());
 
 
 
@@ -105,6 +118,8 @@ public class HomeController extends Controller {
         viewController.activateView("preferences");
     }
 
+    @FXML
+    private void goToAdmin() { viewController.activateView("admin"); }
 
     protected void load() {
         userModel.update();
