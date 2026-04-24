@@ -16,6 +16,7 @@ public class Appointment {
     private LocalDateTime start;
     private LocalDateTime end;
     private User physician;
+    private String notes;
 
     public String toString() {
         return "Appointment with " + physician.getName() + " starting at " + start.toLocalTime().toString();

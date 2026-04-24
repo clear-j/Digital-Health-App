@@ -46,8 +46,8 @@ public class Main extends Application {
                 return new CalendarController(viewController, apiController, userModel, bookingModel);
             } else if (type == PreferencesController.class) {
                 return new PreferencesController(viewController, apiController, userModel);
-            } else if (type == PatientInfoController.class) {
-                return new PatientInfoController(viewController, apiController);
+            } else if (type == AppointmentNotesController.class) {
+                return new AppointmentNotesController(viewController, apiController, userModel, bookingModel);
             } else if (type == ChatController.class) {
                 return new ChatController(viewController, apiController, userModel, appointmentModel, bookingModel);
             } else if (type == AppointmentInformationController.class) {
@@ -118,11 +118,11 @@ public class Main extends Application {
         themeManager.register(chatScene);
         viewController.addView("chat", new SceneControllerPair(chatScene, chatLoader.getController()));
 
-        FXMLLoader patientInfoLoader = new FXMLLoader(getClass().getResource("patient-info-view.fxml"));
-        patientInfoLoader.setControllerFactory(controllerFactory);
-        Scene patientInfoScene = new Scene(patientInfoLoader.load(), WIDTH, 600);
-        themeManager.register(patientInfoScene);
-        viewController.addView("patient-info", new SceneControllerPair(patientInfoScene, patientInfoLoader.getController()));
+        FXMLLoader appointmentNotesLoader = new FXMLLoader(getClass().getResource("appointment-notes-view.fxml"));
+        appointmentNotesLoader.setControllerFactory(controllerFactory);
+        Scene appointmentNotesScene = new Scene(appointmentNotesLoader.load(), 500, 600);
+        themeManager.register(appointmentNotesScene);
+        viewController.addView("appointment-notes", new SceneControllerPair(appointmentNotesScene, appointmentNotesLoader.getController()));
 
         FXMLLoader appointmentInfoLoader = new FXMLLoader(getClass().getResource("appointment-info-view.fxml"));
         appointmentInfoLoader.setControllerFactory(controllerFactory);

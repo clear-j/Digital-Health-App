@@ -55,10 +55,6 @@
                 maxWidth="Infinity" minHeight="45"
                 styleClass="btn-utility"/>
 
-        <Button text="Patient Info" fx:id="patientInfoButton" onAction="#goToPatientInfo"
-                maxWidth="Infinity" minHeight="45"
-                styleClass="btn-utility"/>
-
         <Button text="All Appointments" fx:id="adminButton" onAction="#goToAdmin"
                 maxWidth="Infinity" prefHeight="45"
                 styleClass="nhs-btn-utility"/>

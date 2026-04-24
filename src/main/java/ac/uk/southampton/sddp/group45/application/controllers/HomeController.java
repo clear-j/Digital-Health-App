@@ -37,12 +37,6 @@ public class HomeController extends Controller {
     private MenuController menuController;
 
     @FXML
-    private Button clinicianBookedAppointmentsButton;
-
-    @FXML
-    private Button patientInfoButton;
-
-    @FXML
     private Button adminButton;
 
     @FXML
@@ -80,11 +74,6 @@ public class HomeController extends Controller {
         );
         preferencesButton.managedProperty().bind(preferencesButton.visibleProperty());
 
-        patientInfoButton.visibleProperty().bind(
-                Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
-        );
-        patientInfoButton.managedProperty().bind(patientInfoButton.visibleProperty());
-
         adminButton.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 2, userModel.typeProperty())
         );
@@ -120,9 +109,6 @@ public class HomeController extends Controller {
     }
 
     @FXML
-    private void goToClinicianCalendar() { viewController.activateView("clinician-calendar");}
-
-    @FXML
     private void goToChat() {
         viewController.activateView("chat");
     }
@@ -131,9 +117,6 @@ public class HomeController extends Controller {
     private void goToPreferences() {
         viewController.activateView("preferences");
     }
-
-    @FXML
-    private void goToPatientInfo() { viewController.activateView("patient-info"); }
 
     @FXML
     private void goToAdmin() { viewController.activateView("admin"); }
