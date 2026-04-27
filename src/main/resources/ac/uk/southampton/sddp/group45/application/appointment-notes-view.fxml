@@ -54,7 +54,8 @@
 
         <Separator />
         <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Appointment Notes" />
-        <TextArea fx:id="appointmentNotes" prefHeight="200.0" prefWidth="200.0" />
+        <TextArea fx:id="appointmentNotesC" styleClass="text-body" prefHeight="200.0" prefWidth="200.0" />
+        <TextArea fx:id="appointmentNotesP" />
         <Button fx:id="saveButton" onAction="#save" prefHeight="35.0" prefWidth="125.0" styleClass="green-button" text="Save" />
     </VBox>
 </VBox>

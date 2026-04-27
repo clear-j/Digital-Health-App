@@ -32,7 +32,9 @@ public class AppointmentNotesController extends Controller {
     @FXML
     private Text end;
     @FXML
-    private TextArea appointmentNotes;
+    private TextArea appointmentNotesC;
+    @FXML
+    private TextArea appointmentNotesP;
     @FXML
     private Button saveButton;
 
@@ -43,7 +45,8 @@ public class AppointmentNotesController extends Controller {
         physicianName.setText(booking.getAppointment().getPhysician().getName());
         start.setText(booking.getAppointment().getStart().toString());
         end.setText(booking.getAppointment().getEnd().toString());
-        appointmentNotes.setText(booking.getAppointment().getNotes());
+        appointmentNotesC.setText(booking.getAppointment().getNotes());
+        appointmentNotesP.setText(booking.getAppointment().getNotes());
     }
 
     @Override
@@ -57,15 +60,24 @@ public class AppointmentNotesController extends Controller {
         );
         saveButton.managedProperty().bind(saveButton.visibleProperty());
 
-        appointmentNotes.editableProperty().bind(
+        appointmentNotesC.visibleProperty().bind(
                 Bindings.createBooleanBinding(() -> userModel.getType() == 1, userModel.typeProperty())
         );
-        appointmentNotes.managedProperty().bind(appointmentNotes.editableProperty());
+        appointmentNotesC.managedProperty().bind(appointmentNotesC.visibleProperty());
+
+        appointmentNotesP.visibleProperty().bind(
+                Bindings.createBooleanBinding(() -> userModel.getType() == 0, userModel.typeProperty())
+        );
+        appointmentNotesP.managedProperty().bind(appointmentNotesP.visibleProperty());
+
+        appointmentNotesC.setWrapText(true);
+        appointmentNotesP.setWrapText(true);
+
     }
 
     @FXML
     private void save() {
-        APIResponse<Appointment> notesResponse = apiController.updateAppointmentNotes(booking.getAppointment().getId(), appointmentNotes.getText());
+        APIResponse<Appointment> notesResponse = apiController.updateAppointmentNotes(booking.getAppointment().getId(), appointmentNotesC.getText());
 
         if (notesResponse.isSuccessful()) {
             showAlert("Success", "Appointment notes saved", Alert.AlertType.INFORMATION);
