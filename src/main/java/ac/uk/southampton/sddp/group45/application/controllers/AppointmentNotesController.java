@@ -72,6 +72,7 @@ public class AppointmentNotesController extends Controller {
 
         appointmentNotesC.setWrapText(true);
         appointmentNotesP.setWrapText(true);
+        appointmentNotesP.setEditable(false);
 
     }
 
