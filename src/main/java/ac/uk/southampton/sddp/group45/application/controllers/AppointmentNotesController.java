@@ -81,6 +81,7 @@ public class AppointmentNotesController extends Controller {
 
         if (notesResponse.isSuccessful()) {
             showAlert("Success", "Appointment notes saved", Alert.AlertType.INFORMATION);
+            booking.getAppointment().setNotes(appointmentNotesC.getText());
         } else {
             showAlert("Error", notesResponse.getErrorMessage(), Alert.AlertType.ERROR);
         }
