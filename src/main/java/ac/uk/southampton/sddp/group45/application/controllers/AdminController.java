@@ -82,6 +82,8 @@ public class AdminController extends Controller{
                 super.updateItem(item, empty);
                 if (item != null) {
                     setText(item.format(formatter));
+                } else {
+                    setText(null);
                 }
             }
         });
@@ -92,6 +94,8 @@ public class AdminController extends Controller{
                 super.updateItem(item, empty);
                 if (item != null) {
                     setText(item.format(formatter));
+                } else {
+                    setText(null);
                 }
             }
         });
@@ -160,7 +164,7 @@ public class AdminController extends Controller{
 
     private void fillTable() {
         APIResponse<List<Appointment>> appointmentsResponse = apiController.getAvailableAppointments();
-        APIResponse<List<Booking>> bookingResponse = apiController.getAllBookings();
+        APIResponse<List<Booking>> bookingResponse = apiController.getAllCurrentBookings();
 
         if (!appointmentsResponse.isSuccessful() || !bookingResponse.isSuccessful()) {
             viewController.activateView("home");

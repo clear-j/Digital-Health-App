@@ -149,12 +149,12 @@ public class APIController {
     }
 
     // All Bookings
-    public APIResponse<List<Booking>> getAllBookings() {
+    public APIResponse<List<Booking>> getAllCurrentBookings() {
         HttpUrl url = new HttpUrl.Builder()
                 .scheme(API_SCHEME)
                 .host(API_HOST)
                 .port(API_PORT)
-                .addPathSegment("allBookings")
+                .addPathSegment("allCurrentBookings")
                 .build();
 
         return makeGetRequest(url, objectMapper.getTypeFactory().constructCollectionType(List.class, Booking.class));
